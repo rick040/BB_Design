@@ -30,7 +30,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-#bb-home{
+/* Volle breedte in Oxygen: het Code Block mag niet smaller zijn dan het scherm.
+   Witte strook boven het eerste scherm? Zet dan hieronder --bb-header-offset (telefoon) en
+   --bb-header-offset-desktop op de hoogte van die strook, bijvoorbeeld 90px en 165px. Het blauw loopt dan
+   achter je zwevende menubalk door. Valt de menubalk daardoor weg achter het blauw, zet ze terug op 0px. */
+.ct-code-block:has(> #bb-home),.ct-code-block:has(#bb-home){display:block!important;width:100%!important;max-width:none!important;padding:0!important}
+#bb-home{width:100%;--bb-header-offset:0px;--bb-header-offset-desktop:0px;
   --blue:#013bff;--blue-d:#0026a8;--soft:#b6c7ff;--onblue:#dfe6ff;--ink:#111827;--muted:#646b78;--faint:#9aa1ad;
   --bg:#f6f7f9;--line:#e6e8ee;--tint:#e8eeff;--tint2:#f1f4ff;--yellow:#ffce31;--red:#c2185b;
   font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;
@@ -64,7 +69,7 @@
 
 
 /* HERO */
-#bb-home .hero{background:var(--blue);color:#fff;padding:32px 0 48px;overflow:hidden}
+#bb-home .hero{background:var(--blue);color:#fff;padding:calc(var(--bb-header-offset) + 32px) 0 48px;margin-top:calc(-1 * var(--bb-header-offset));overflow:hidden}
 #bb-home .hero-in{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
 #bb-home .hero-copy{display:flex;flex-direction:column;gap:18px;max-width:560px}
 #bb-home .hero h1{font-size:clamp(34px,8.6vw,60px);line-height:1.04;font-weight:600;letter-spacing:-.045em}
@@ -169,7 +174,7 @@
 @media (min-width:900px){
   #bb-home .w{padding:0 32px}
   #bb-home .sec{padding:96px 0}
-  #bb-home .hero{padding:64px 0 80px}
+  #bb-home .hero{padding:calc(var(--bb-header-offset-desktop) + 64px) 0 80px;margin-top:calc(-1 * var(--bb-header-offset-desktop))}
   #bb-home .hero-in{grid-template-columns:1.15fr .85fr;gap:56px}
   #bb-home .ctas{flex-direction:row;flex-wrap:wrap}
   #bb-home .hero .btn--white{flex:1 1 300px}
