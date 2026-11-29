@@ -1,0 +1,3 @@
+# Remotion render cache (Chrome Headless Shell), not part of the project
+.remotion/
+.claude/worktrees/
