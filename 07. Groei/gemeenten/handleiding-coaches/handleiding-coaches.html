@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handleiding voor coaches</title>
+<!--
+  Betaalbuddy: handleiding voor coaches (A4) plus vier inwonerkaartjes (A6).
+
+  Printen: open in Chrome, Ctrl/Cmd+P, papier A4, marges "Geen", achtergrondafbeeldingen aan.
+  Code vooraf invullen: voeg aan de URL toe  ?code=VERDER-7K2Q&tot=31-12-2027
+  Zonder die waarden blijven de vakjes leeg om met de hand in te vullen.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #013bff;
+    --blue-d: #0026a8;
+    --ink: #111827;
+    --tint: #e8eeff;
+    --soft: #b6c7ff;
+    --muted: #5b6170;
+    --line: #e3e7ef;
+    --bg: #f6f7f9;
+    --green: #0f8a4b;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #d9dce3;
+    color: var(--ink);
+    font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 9pt;
+    line-height: 1.36;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 10mm auto;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  @media screen { .page { box-shadow: 0 6px 30px rgba(17,24,39,.18); } }
+
+  /* ---------- Pagina 1: handleiding ---------- */
+  .p1 { padding: 12mm 14mm 10mm; display: flex; flex-direction: column; }
+  .p1 > * { flex-shrink: 0; }
+  .p1 > .cols { flex: 1 1 auto; min-height: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15pt; letter-spacing: -.04em; color: var(--blue); }
+  .brand svg { width: 26px; height: 28px; }
+  .tag { font-size: 8.5pt; font-weight: 600; color: var(--blue); background: var(--tint); padding: 4px 10px; border-radius: 999px; }
+  h1 { font-size: 20pt; line-height: 1.08; letter-spacing: -.03em; margin: 6mm 0 2mm; }
+  h1 em { font-style: normal; color: var(--blue); }
+  .lead { font-size: 9.8pt; color: var(--muted); margin: 0 0 4.5mm; }
+
+  .codebox {
+    display: grid; grid-template-columns: 1.35fr 1fr 1.25fr; gap: 0;
+    border: 1.5px solid var(--blue); border-radius: 12px; overflow: hidden; margin-bottom: 5mm;
+  }
+  .codebox > div { padding: 3mm 4mm; }
+  .codebox > div + div { border-left: 1px solid var(--soft); }
+  .codebox .lbl { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .codebox .val { font-size: 15pt; font-weight: 700; letter-spacing: .02em; color: var(--blue); min-height: 8mm; margin-top: 1mm; border-bottom: 1px dashed var(--soft); }
+  .codebox .val.small { font-size: 11pt; }
+  .codebox .contact { background: var(--tint); }
+  .codebox .contact .val { font-size: 9.4pt; font-weight: 600; letter-spacing: 0; border: 0; color: var(--ink); line-height: 1.35; }
+
+  .cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 7mm; flex: 1; }
+  h2 { font-size: 11pt; letter-spacing: -.01em; margin: 0 0 2mm; display: flex; align-items: center; gap: 6px; }
+  h2 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); display: inline-block; }
+  section { margin-bottom: 3.6mm; }
+  p { margin: 0 0 1.6mm; }
+  .muted { color: var(--muted); }
+  code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 8.8pt; background: var(--tint); color: var(--blue-d); padding: 0 3px; border-radius: 4px; white-space: nowrap; }
+
+  ul.check { list-style: none; margin: 0; padding: 0; }
+  ul.check li { padding-left: 17px; position: relative; margin-bottom: 1.2mm; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 2px; width: 10px; height: 10px; border: 1.5px solid var(--blue); border-radius: 3px; }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 2mm 9mm; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 6mm; height: 6mm; border-radius: 50%; background: var(--blue); color: #fff;
+    font-weight: 700; font-size: 8.6pt; display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps li:not(:last-child)::after { content: ""; position: absolute; left: 2.9mm; top: 6.5mm; bottom: .6mm; width: 1px; background: var(--soft); }
+  ol.steps b { display: block; font-size: 10pt; }
+  .tip { font-size: 8.6pt; color: var(--muted); }
+
+  .gets { background: var(--bg); border-radius: 10px; padding: 3mm 4mm; }
+  .gets ul { margin: 0; padding-left: 4mm; }
+  .gets li { margin-bottom: 1mm; }
+
+  dl.faq { margin: 0; }
+  dl.faq dt { font-weight: 700; margin-top: 2mm; }
+  dl.faq dt:first-child { margin-top: 0; }
+  dl.faq dd { margin: .4mm 0 0; }
+
+  .privacy { border-left: 3px solid var(--blue); padding: 1mm 0 1mm 3.5mm; }
+
+  .foot { margin-top: 3mm; padding-top: 3mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 6mm; font-size: 8pt; color: var(--muted); }
+  .foot b { color: var(--ink); }
+
+  /* ---------- Pagina 2: kaartjes ---------- */
+  .p2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .p2::before, .p2::after { content: ""; position: absolute; border: 0 dashed #9aa3b2; pointer-events: none; }
+  .p2::before { left: 50%; top: 0; bottom: 0; border-left-width: 1px; }
+  .p2::after { top: 50%; left: 0; right: 0; border-top-width: 1px; }
+  .card { padding: 9mm 9mm 8mm; display: flex; flex-direction: column; }
+  .card .brand { font-size: 12pt; }
+  .card .brand svg { width: 20px; height: 22px; }
+  .card h3 { font-size: 14pt; letter-spacing: -.02em; line-height: 1.1; margin: 4mm 0 3mm; }
+  .card ol { margin: 0; padding: 0; list-style: none; counter-reset: k; }
+  .card ol li { counter-increment: k; position: relative; padding-left: 7mm; margin-bottom: 2.4mm; font-size: 9.2pt; }
+  .card ol li::before { content: counter(k); position: absolute; left: 0; top: 0; width: 5mm; height: 5mm; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 7.6pt; display: flex; align-items: center; justify-content: center; }
+  .card .codefield { margin: .8mm 0 0; padding: 2mm 3mm; border: 1.5px solid var(--blue); border-radius: 8px; font-size: 12.5pt; font-weight: 700; color: var(--blue); letter-spacing: .03em; min-height: 9mm; }
+  .card .fill { border-bottom: 1px dashed #9aa3b2; height: 6.5mm; margin-top: .5mm; }
+  .card .krijg { background: var(--tint); border-radius: 8px; padding: 2.6mm 3.2mm; font-size: 8.4pt; margin-top: 1mm; }
+  .card .krijg b:first-child { display: block; color: var(--blue); margin-bottom: .8mm; }
+  .card .krijg ul { margin: 0 0 1.2mm; padding-left: 4mm; }
+  .card .coach { margin-top: 3.4mm; font-size: 8.8pt; display: flex; gap: 2mm; align-items: flex-end; }
+  .card .coach span { flex: 1; border-bottom: 1px dashed #9aa3b2; height: 5mm; }
+  .card .small { font-size: 7.8pt; color: var(--muted); margin-top: auto; padding-top: 2mm; line-height: 1.35; }
+  .card .small b { color: var(--ink); }
+  .scissors { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #fff; padding: 1px 4px; font-size: 9pt; color: #9aa3b2; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGINA 1: HANDLEIDING ======================= -->
+<div class="page p1">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 79.31 86.43" aria-hidden="true"><path fill="#013bff" d="M33.57,49.27c11.39-2.07,17.36-9.46,20.14-19.93,12.46-2.24,24.74,8.68,25.54,22.51,1.14,19.63-12.1,34.1-31.77,34.46-11.47.21-22.96.11-34.43.02-7.69-.06-12.78-4.81-12.86-12.47C-.02,55.16-.07,36.47.12,17.78.2,9.47,4.79,4.17,12.93,1.96c9.39-2.55,18.73-3.07,27.81,1.24,9.72,4.61,11.44,13.31,11,22.72-.36,7.81-6.4,10.87-12.69,13.31-6.69,2.59-6.71,2.53-5.49,10.05Z"/><ellipse fill="#fff" cx="16.5" cy="17.94" rx="6.5" ry="9"/><circle fill="#013bff" cx="16" cy="24.94" r="3"/><ellipse fill="#fff" cx="36.5" cy="17.94" rx="6.5" ry="9"/><circle fill="#013bff" cx="37" cy="24.94" r="3"/></svg>
+      betaalbuddy
+    </div>
+    <div class="tag">Handleiding voor coaches</div>
+  </div>
+
+  <h1>Samen instellen, <em>in tien minuten.</em></h1>
+  <p class="lead">De inwoner stuurt rekeningen die per mail binnenkomen door naar een eigen adres en krijgt op tijd een seintje. Geen app, geen wachtwoord, geen bankkoppeling. Betalen doet de inwoner zelf, net als altijd.</p>
+
+  <div class="codebox">
+    <div>
+      <div class="lbl">Jullie code</div>
+      <div class="val" data-fill="code"></div>
+    </div>
+    <div>
+      <div class="lbl">Geldig tot</div>
+      <div class="val small" data-fill="tot"></div>
+    </div>
+    <div class="contact">
+      <div class="lbl">Vragen over de code</div>
+      <div class="val">Rick, Betaalbuddy<br>rick@prjct.agency</div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <section>
+        <h2><span class="dot"></span>Neem mee</h2>
+        <ul class="check">
+          <li>De inwoner, met telefoon of laptop.</li>
+          <li>Het wachtwoord van de eigen mail van de inwoner.</li>
+          <li>Eén rekening die per mail binnenkwam, liefst nog open.</li>
+          <li>De code hierboven en een kaartje voor de inwoner (achterkant).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>Zo stel je het samen in</h2>
+        <ol class="steps">
+          <li><b>Mail naar <code>start@in.betaalbuddy.nl</code></b>
+            Vanaf het eigen mailadres van de inwoner. Zet de code in het onderwerp. Kleine letters of een spatie in plaats van het streepje mag.</li>
+          <li><b>Klik op "Ja, dit is mijn adres"</b>
+            Die mail komt binnen een paar minuten. De link werkt 60 minuten. <span class="tip">Niets binnen? Kijk in spam of reclame.</span></li>
+          <li><b>Bewaar de welkomstmail</b>
+            Daarin staan het persoonlijke doorstuuradres en de agendalink. Zet het adres in de contacten als "Betaalbuddy" en schrijf het op het kaartje.</li>
+          <li><b>Stuur samen één rekening door</b>
+            Gewoon doorsturen naar dat persoonlijke adres. Er komt geen bevestiging terug; mist er iets, dan stelt Buddy een vraag per mail.</li>
+          <li><b>Zet de agendalink in de agenda</b>
+            Als <b style="display:inline">abonnement</b>, niet als import. Google: Andere agenda's, Via URL. iPhone: Instellingen, Agenda, Accounts, Andere, Agenda-abonnement. Outlook: Agenda toevoegen, Abonneren via internet. <span class="tip">Een nieuwe rekening kan er een paar uur over doen.</span></li>
+        </ol>
+        <p class="tip">Nog makkelijker: de welkomstmail legt uit hoe je mails met "factuur" vanzelf laat doorsturen. Alleen als de inwoner dat wil.</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="gets">
+        <h2><span class="dot"></span>Wat de inwoner daarna krijgt</h2>
+        <ul>
+          <li><b>7 en 2 dagen voor de vervaldatum</b> een mail met bedrag, rekeningnummer en kenmerk of betaallink.</li>
+          <li>Een knop <b>"Deze is al betaald"</b>, dan verdwijnt de rekening.</li>
+          <li>Elke <b>maandag</b> een kort overzicht van wat er open staat.</li>
+          <li>Kan Buddy iets niet lezen, dan komt er een <b>vraag per mail</b>. Gewoon antwoorden met het bedrag of de datum.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>Lukt het niet?</h2>
+        <dl class="faq">
+          <dt>"Deze code werkt niet"</dt>
+          <dd>Check of alle letters en cijfers kloppen en mail opnieuw. Verlopen of vol? Neem contact op met de contactpersoon hierboven.</dd>
+          <dt>Geen mail ontvangen</dt>
+          <dd>Kijk in spam of reclame. Nog steeds niets? Wacht een uur en mail opnieuw met de code.</dd>
+          <dt>Een papieren rekening</dt>
+          <dd>Werkt nog niet. Buddy leest alleen rekeningen die per mail binnenkomen, als pdf of in de mail zelf. Een foto werkt ook niet.</dd>
+          <dt>De inwoner wil stoppen</dt>
+          <dd>Mail "stop" naar <code>stop@in.betaalbuddy.nl</code>. Alles is direct weg en de plek komt vrij voor iemand anders.</dd>
+        </dl>
+      </section>
+
+      <section class="privacy">
+        <h2><span class="dot"></span>Wat jij en je organisatie zien</h2>
+        <p>Niets van de inwoner. Geen rekeningen, geen bedragen, geen namen of mailadressen. De organisatie krijgt per kwartaal alleen aantallen: hoeveel mensen het gebruiken en hoeveel herinneringen er uitgingen.</p>
+        <p class="muted">Zelf zien wat er bewaard is? De inwoner mailt "gegevens" naar <code>gegevens@in.betaalbuddy.nl</code>. Er leest geen AI mee; een betaalde rekening verdwijnt.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div><b>Na de einddatum van de code</b> stopt de toegang. De gegevens blijven nog 30 dagen staan; de inwoner kan dan zelf verder voor €3,49 per maand, of alles verdwijnt vanzelf.</div>
+    <div style="text-align:right;white-space:nowrap">Geldzorgen? <b>Geldfit 0800-8115</b><br>betaalbuddy.nl</div>
+  </div>
+</div>
+
+<!-- ======================= PAGINA 2: KAARTJES ======================= -->
+<div class="page p2">
+  <span class="scissors">✂</span>
+</div>
+
+<template id="kaart">
+  <div class="card">
+    <div class="brand">
+      <svg viewBox="0 0 79.31 86.43" aria-hidden="true"><path fill="#013bff" d="M33.57,49.27c11.39-2.07,17.36-9.46,20.14-19.93,12.46-2.24,24.74,8.68,25.54,22.51,1.14,19.63-12.1,34.1-31.77,34.46-11.47.21-22.96.11-34.43.02-7.69-.06-12.78-4.81-12.86-12.47C-.02,55.16-.07,36.47.12,17.78.2,9.47,4.79,4.17,12.93,1.96c9.39-2.55,18.73-3.07,27.81,1.24,9.72,4.61,11.44,13.31,11,22.72-.36,7.81-6.4,10.87-12.69,13.31-6.69,2.59-6.71,2.53-5.49,10.05Z"/><ellipse fill="#fff" cx="16.5" cy="17.94" rx="6.5" ry="9"/><circle fill="#013bff" cx="16" cy="24.94" r="3"/><ellipse fill="#fff" cx="36.5" cy="17.94" rx="6.5" ry="9"/><circle fill="#013bff" cx="37" cy="24.94" r="3"/></svg>
+      betaalbuddy
+    </div>
+    <h3>Zo begin je met Betaalbuddy</h3>
+    <ol>
+      <li>Mail naar <b>start@in.betaalbuddy.nl</b> met deze code in het onderwerp:
+        <div class="codefield" data-fill="code"></div></li>
+      <li>Klik binnen 60 minuten op de link in de mail die je terugkrijgt.</li>
+      <li>Stuur je rekeningen door naar je eigen <span style="white-space:nowrap">Buddy-adres</span>:
+        <div class="fill"></div></li>
+    </ol>
+    <div class="krijg">
+      <b>Wat je krijgt</b>
+      <ul>
+        <li>7 en 2 dagen voor de vervaldatum een mail</li>
+        <li>De datum in je agenda</li>
+        <li>Elke maandag een kort overzicht</li>
+      </ul>
+      Al betaald? Klik in de mail op <b>"Deze is al betaald"</b>. Betalen doe je zelf, zoals altijd.
+    </div>
+    <div class="coach">Mijn coach: <span></span></div>
+    <div class="small">
+      Alleen rekeningen die per mail komen. Papier werkt nog niet.<br>
+      <b>Stoppen:</b> mail "stop" naar stop@in.betaalbuddy.nl. Alles is dan weg.
+    </div>
+  </div>
+</template>
+
+<script>
+  (function () {
+    var kaarten = document.querySelector('.p2');
+    var t = document.getElementById('kaart');
+    for (var i = 0; i < 4; i++) kaarten.appendChild(t.content.cloneNode(true));
+    var q = new URLSearchParams(location.search);
+    document.querySelectorAll('[data-fill]').forEach(function (el) {
+      var v = q.get(el.getAttribute('data-fill'));
+      if (v) el.textContent = el.getAttribute('data-fill') === 'code' ? v.toUpperCase() : v;
+    });
+  })();
+</script>
+</body>
+</html>
