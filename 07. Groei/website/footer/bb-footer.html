@@ -1,0 +1,254 @@
+<!-- ===================== START KOPIEREN VANAF HIER ===================== -->
+<!--
+  BETAALBUDDY FOOTER v2 (29 nov 2026), de algemene footer onder elke pagina.
+  Plak alles tussen START en EINDE in een Oxygen Code Block in de footer-template (vervang de oude footer).
+  Alles staat onder #bb-foot; er is geen Tailwind of ander script nodig.
+
+  Wat er anders is dan v1:
+  - Rustiger: kleinere navigatie in vier groepen (Product, Organisaties, Hulp, Juridisch) in plaats van vijf
+    grote links. Op mobiel klappen de groepen onder elkaar.
+  - Duidelijke knop "Start met Buddy" naast de socials.
+  - Vertrouwensbalk: geen bankkoppeling, geen AI, niemand leest je inbox; de betaalmethodes die je echt
+    accepteert (iDEAL | Wero, PayPal, Bancontact) via Mollie; en "je betaalt aan PRJCT Agency".
+  - "Werkt met elke mailbox": Gmail, Outlook, iCloud, Proton en de rest.
+  - Onderregel met bedrijfsgegevens (KvK, adres) en juridische links in leesbaar contrast.
+  - Meting: elke klik stuurt footer_click naar dataLayer (en Meta Pixel als trackCustom) met link en group.
+    Op mobiel ook footer_group_open als iemand een groep openklapt. Zet footer_click en footer_group_open
+    in de regex van de Tag Manager-trigger (zie 06. Onboarding/METEN.md).
+  - Op mobiel (tot 560 px) zijn de vier groepen uitklapbare regels, zodat de footer kort blijft.
+
+  CHECK voor het live zetten: de adressen met CHECK hieronder, postcode en btw-nummer.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#bb-foot{
+  --blue:#013bff;--blue-2:#2a4bff;--ink:#111827;--muted:#5B6170;--on:#ffffff;--on-2:rgba(255,255,255,.78);--on-3:rgba(255,255,255,.6);
+  --line:rgba(255,255,255,.16);--chip:rgba(255,255,255,.1);
+  box-sizing:border-box;max-width:1280px;margin:0 auto;padding:48px 20px 24px;
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;color:var(--ink);text-align:left;
+  -webkit-font-smoothing:antialiased
+}
+#bb-foot *,#bb-foot *::before,#bb-foot *::after{box-sizing:border-box}
+#bb-foot p,#bb-foot h2,#bb-foot ul{margin:0;padding:0}
+#bb-foot li{list-style:none;margin:0}
+#bb-foot a{color:inherit;text-decoration:none}
+#bb-foot :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+#bb-foot .bf-card{max-width:100%;background:var(--blue);color:var(--on);border-radius:24px;padding:40px 40px 28px;display:flex;flex-direction:column;gap:32px;overflow:hidden;position:relative}
+#bb-foot .bf-card::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0));pointer-events:none}
+#bb-foot .bf-top{display:grid;grid-template-columns:minmax(240px,1.1fr) 2.4fr;gap:40px;position:relative;z-index:1}
+#bb-foot .bf-brand{display:flex;flex-direction:column;gap:18px}
+#bb-foot .bf-logo{display:flex;align-items:center;gap:12px;color:var(--on)}
+#bb-foot .bf-logo svg{flex:none}
+#bb-foot .bf-word{font-weight:700;font-size:30px;line-height:.86;letter-spacing:-.04em}
+#bb-foot .bf-tag{font-size:17px;line-height:1.4;color:var(--on);max-width:280px}
+#bb-foot .bf-promise{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--on-2)}
+#bb-foot .bf-promise li{display:flex;align-items:center;gap:8px}
+#bb-foot .bf-promise svg{flex:none}
+#bb-foot .bf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#bb-foot .bf-soc{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+#bb-foot .bf-soc:hover{transform:translateY(-2px)}
+#bb-foot .bf-cta{height:40px;padding:0 14px 0 16px;border-radius:999px;background:#fff;color:var(--blue);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;transition:transform .15s,box-shadow .15s}
+#bb-foot .bf-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+#bb-foot .bf-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;min-width:0}
+#bb-foot .bf-col{min-width:0}
+#bb-foot .bf-col summary{list-style:none;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#bb-foot .bf-col summary::-webkit-details-marker{display:none}
+#bb-foot .bf-chev{display:none;color:var(--on-2);transition:transform .2s}
+#bb-foot .bf-col li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#bb-foot .bf-col a{overflow-wrap:anywhere}
+#bb-foot .bf-col h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-3);margin-bottom:12px}
+#bb-foot .bf-col ul{display:flex;flex-direction:column;gap:9px}
+#bb-foot .bf-col a{font-size:15.5px;font-weight:500;color:var(--on);background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .2s}
+#bb-foot .bf-col a:hover{background-size:100% 1.5px}
+#bb-foot .bf-new{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--blue);background:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px}
+#bb-foot .bf-trust{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--on-2)}
+#bb-foot .bf-trust h3{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-3)}
+#bb-foot .bf-pays{display:flex;flex-wrap:wrap;gap:6px}
+#bb-foot .bf-pays li{height:28px;padding:0 8px;border-radius:7px;background:#fff;color:#111827;display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;white-space:nowrap}
+#bb-foot .bf-pl-ideal b{color:#CC0066}
+#bb-foot .bf-pl-wero{background:#FFF100;border-radius:4px;padding:1px 5px}
+#bb-foot .bf-pl-sep{color:#9AA1AD;font-weight:400}
+#bb-foot .bf-pl-paypal{color:#003087!important}
+#bb-foot .bf-pl-paypal i{font-style:normal;color:#0070E0}
+#bb-foot .bf-pl-bancontact{color:#005498!important}
+#bb-foot .bf-mollie{margin-top:8px;font-size:12px;color:var(--on-3)}
+#bb-foot .bf-mollie b{color:var(--on);font-weight:700;letter-spacing:-.01em}
+#bb-foot .bf-mails{display:flex;flex-wrap:wrap;gap:6px}
+#bb-foot .bf-mails li{height:28px;padding:0 10px;border-radius:999px;background:var(--chip);color:var(--on);display:flex;align-items:center;font-size:12.5px;font-weight:500}
+#bb-foot .bf-payee{color:var(--on-2)}
+#bb-foot .bf-payee b{color:var(--on);font-weight:600}
+#bb-foot .bf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:16px 4px 0;font-size:12.5px;color:var(--muted)}
+#bb-foot .bf-bottom nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+#bb-foot .bf-bottom a{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(91,97,112,.35);text-underline-offset:3px}
+#bb-foot .bf-bottom a:hover{color:var(--ink);text-decoration-color:currentColor}
+@media (max-width:980px){
+  #bb-foot .bf-top{grid-template-columns:1fr}
+  #bb-foot .bf-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  #bb-foot .bf-trust{grid-template-columns:1fr 1fr}
+  #bb-foot .bf-trust .bf-t-payee{grid-column:1 / -1}
+}
+@media (max-width:560px){
+  #bb-foot{padding:24px 12px 20px}
+  #bb-foot .bf-card{padding:26px 18px 20px;border-radius:20px;gap:24px}
+  #bb-foot .bf-word{font-size:26px}
+  #bb-foot .bf-tag{font-size:16px}
+  #bb-foot .bf-top{gap:26px}
+  /* Op mobiel: elke groep is een uitklapbare regel */
+  #bb-foot .bf-nav{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  #bb-foot .bf-col{border-bottom:1px solid var(--line)}
+  #bb-foot .bf-col summary{pointer-events:auto;cursor:pointer;min-height:52px;-webkit-tap-highlight-color:transparent}
+  #bb-foot .bf-col summary h2{margin:0;font-size:13px;color:var(--on)}
+  #bb-foot .bf-chev{display:block}
+  #bb-foot .bf-col[open] .bf-chev{transform:rotate(180deg)}
+  #bb-foot .bf-col ul{padding:0 0 16px;gap:12px}
+  #bb-foot .bf-col a{font-size:16px}
+  #bb-foot .bf-promise{font-size:13px}
+  #bb-foot .bf-trust{border-top:0;padding-top:4px}
+  #bb-foot .bf-trust{grid-template-columns:1fr}
+  #bb-foot .bf-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){#bb-foot *{transition:none!important}}
+</style>
+
+<footer id="bb-foot" aria-label="Footer">
+  <div class="bf-card">
+    <div class="bf-top">
+      <div class="bf-brand">
+        <a class="bf-logo" href="/" data-bf="logo" aria-label="Betaalbuddy, naar de homepage">
+          <svg width="46" height="50" viewBox="0 0 3873 4220" aria-hidden="true">
+            <g transform="matrix(1,0,0,1,9186.987051,-25072.455291)"><g transform="matrix(8.333333,0,0,8.333333,-7548.125173,26836.679167)"><path fill="currentColor" fill-rule="evenodd" d="M0,76.937C66.71,64.831 101.712,21.523 117.981,-39.823C191.008,-52.964 262.925,11.028 267.628,92.048C274.306,207.082 196.76,291.851 81.472,293.93C14.247,295.143 -53.02,294.591 -120.262,294.057C-165.33,293.7 -195.15,265.9 -195.627,220.979C-196.791,111.474 -197.064,1.943 -195.984,-107.561C-195.504,-156.236 -168.585,-187.292 -120.885,-200.235C-65.876,-215.163 -11.166,-218.206 42.023,-192.979C98.947,-165.981 109.042,-114.992 106.5,-59.889C104.39,-14.153 69.023,3.8 32.175,18.078C-7.016,33.263 -7.159,32.894 0,76.937Z"/></g></g>
+          </svg>
+          <span class="bf-word">betaal<br>buddy</span>
+        </a>
+        <p class="bf-tag">Je rekeningen op tijd betaald. Zonder dat iemand je inbox leest.</p>
+        <ul class="bf-promise">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen bankkoppeling</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen AI, vaste regels</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Niemand leest je inbox</li>
+        </ul>
+        <div class="bf-actions">
+          <a class="bf-soc" href="https://www.instagram.com/betaalbuddy/" target="_blank" rel="noopener" data-bf="instagram" aria-label="Betaalbuddy op Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          </a>
+          <a class="bf-soc" href="https://www.linkedin.com/company/betaal-buddy/" target="_blank" rel="noopener" data-bf="linkedin" aria-label="Betaalbuddy op LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+          </a>
+          <a class="bf-cta" href="/start-met-betaalbuddy/?utm_source=site&amp;utm_medium=footer&amp;utm_content=direct" data-bf="start">
+            Start met Buddy
+            <svg class="bf-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="bf-nav" aria-label="Footer-navigatie">
+        <details class="bf-col" open>
+          <summary><h2>Product</h2><svg class="bf-chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul>
+            <li><a href="/#hoehetwerkt" data-bf="hoe_het_werkt">Hoe het werkt</a></li>
+            <li><a href="/#oplost" data-bf="wat_het_oplost">Wat het oplost</a></li>
+            <li><a href="/#privacy" data-bf="privacy_sectie">Privacy</a></li>
+            <li><a href="/#prijzen" data-bf="prijzen">Prijzen</a></li>
+            <li><a href="/start-met-betaalbuddy/?try=1&amp;utm_source=site&amp;utm_medium=footer&amp;utm_content=try" data-bf="gratis_proberen">Gratis uitproberen</a></li>
+          </ul>
+        </details>
+        <details class="bf-col" open>
+          <summary><h2>Organisaties</h2><svg class="bf-chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul>
+            <li><a href="/betaalbuddy-voor-gemeenten/" data-bf="gemeenten">Voor gemeenten</a><span class="bf-new">Nieuw</span></li>
+            <li><a href="/betaalbuddy-voor-gemeenten/#gem-s4" data-bf="schuldhulp">Schuldhulp en coaching</a></li>
+            <li><a href="/betaalbuddy-voor-gemeenten/#contact" data-bf="kennismaken">Kennismaken</a></li>
+          </ul>
+        </details>
+        <details class="bf-col" open>
+          <summary><h2>Hulp</h2><svg class="bf-chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul>
+            <li><a href="/#faq" data-bf="faq">Veelgestelde vragen</a></li>
+            <li><a href="/docs/" data-bf="documentatie">Documentatie</a></li>
+            <!-- CHECK: adres van de changelog -->
+            <li><a href="/changelog/" data-bf="changelog">Wat is er nieuw</a></li>
+            <li><a href="/vrienden/" data-bf="referral">Vriend mee, maand gratis</a></li>
+            <!-- CHECK: contactpagina -->
+            <li><a href="/contact/" data-bf="contact">Contact</a></li>
+          </ul>
+        </details>
+        <details class="bf-col" open>
+          <summary><h2>Juridisch</h2><svg class="bf-chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul>
+            <li><a href="/privacy/" data-bf="privacyverklaring">Privacyverklaring</a></li>
+            <li><a href="/voorwaarden/" data-bf="voorwaarden">Algemene voorwaarden</a></li>
+            <!-- CHECK: cookiepagina (Complianz) -->
+            <li><a href="/cookies/" data-bf="cookies">Cookies</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+
+    <div class="bf-trust">
+      <div class="bf-t-payee">
+        <h3>Je betaalt aan PRJCT Agency</h3>
+        <p class="bf-payee">Betaalbuddy is een product van <b>PRJCT Agency</b>. Daarom staat die naam bij Mollie en op je bankafschrift. 30 dagen niet blij? Geld terug. Opzeggen met één mail.</p>
+      </div>
+      <div>
+        <h3>Veilig betalen</h3>
+        <ul class="bf-pays" aria-label="Betaalmethodes: iDEAL | Wero, PayPal, Bancontact">
+          <li class="bf-pl-ideal" aria-label="iDEAL | Wero"><svg width="17" height="15" viewBox="0 0 18 16" aria-hidden="true"><rect x="0.5" y="0.5" width="17" height="15" rx="2.5" fill="#fff" stroke="#111"/><rect x="3" y="6.5" width="2.4" height="6" fill="#111"/><circle cx="4.2" cy="4.4" r="1.3" fill="#111"/><path d="M7 3.5h3.2c2.6 0 4 1.6 4 4.5s-1.4 4.5-4 4.5H7z" fill="#CC0066"/></svg><span>i<b>DEAL</b></span><span class="bf-pl-sep" aria-hidden="true">|</span><span class="bf-pl-wero">wero</span></li>
+          <li class="bf-pl-paypal" aria-label="PayPal"><span>Pay<i>Pal</i></span></li>
+          <li class="bf-pl-bancontact" aria-label="Bancontact"><svg width="20" height="11" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 2h9l-3 8H1z" fill="#1E3764"/><path d="M12 2h9v8h-12z" fill="#FFD800"/></svg>Bancontact</li>
+        </ul>
+        <p class="bf-mollie">Betalingen via <b>mollie</b></p>
+      </div>
+      <div>
+        <h3>Werkt met elke mailbox</h3>
+        <ul class="bf-mails">
+          <li>Gmail</li><li>Outlook</li><li>iCloud</li><li>Proton</li><li>en meer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf-bottom">
+    <!-- CHECK: postcode en btw-nummer aanvullen -->
+    <p>© <span data-bf-year>2026</span> Betaalbuddy, een product van PRJCT Agency · Griendstraat 46, Geldrop · KvK 89078802</p>
+    <nav aria-label="Juridisch">
+      <a href="/privacy/" data-bf="privacyverklaring_onder">Privacyverklaring</a>
+      <a href="/voorwaarden/" data-bf="voorwaarden_onder">Algemene voorwaarden</a>
+      <a href="/cookies/" data-bf="cookies_onder">Cookies</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  function bbFootStart() {
+    var root = document.getElementById('bb-foot');
+    if (!root || root.getAttribute('data-bf-init')) return;
+    root.setAttribute('data-bf-init', '1');
+    var y = root.querySelector('[data-bf-year]'); if (y) y.textContent = String(new Date().getFullYear());
+    // Groepen: op desktop altijd open, op mobiel dicht tot je erop tikt
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 560px)') : { matches: false };
+    var cols = Array.prototype.slice.call(root.querySelectorAll('details.bf-col'));
+    var setCols = function () { cols.forEach(function (d) { d.open = !mq.matches; }); };
+    setCols();
+    if (mq.addEventListener) mq.addEventListener('change', setCols); else if (mq.addListener) mq.addListener(setCols);
+    cols.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!mq.matches || !d.open) return;
+        var h = d.querySelector('h2');
+        try { (window.dataLayer = window.dataLayer || []).push({ event: 'footer_group_open', group: h ? h.textContent.trim().toLowerCase() : '', page: location.pathname }); } catch (err) {}
+      });
+    });
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-bf]'); if (!a) return;
+      var col = a.closest('.bf-col'), h = col && col.querySelector('h2');
+      var data = { link: a.getAttribute('data-bf'), group: h ? h.textContent.trim().toLowerCase() : 'footer', page: location.pathname };
+      try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: 'footer_click' }, data)); } catch (err) {}
+      try { if (typeof window.fbq === 'function') window.fbq('trackCustom', 'footer_click', data); } catch (err) {}
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bbFootStart); else bbFootStart();
+})();
+</script>
+<!-- ===================== EINDE KOPIEREN ===================== -->

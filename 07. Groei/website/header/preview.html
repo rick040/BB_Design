@@ -1,0 +1,210 @@
+<!doctype html><html lang=nl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"></head><body style="margin:0"><div style="background:#2a44ff;height:1600px"><!-- ===================== START KOPIEREN VANAF HIER ===================== -->
+<!--
+  BETAALBUDDY MENU v2 (29 nov 2026), het hoofdmenu bovenaan elke pagina.
+  Plak alles tussen START en EINDE in een Oxygen Code Block in de header-template (vervang het oude menu).
+  Alles staat onder #bb-head; geen Tailwind of ander script nodig.
+
+  Wat er anders is dan v1:
+  - Zelfde logo en stijl als de footer en de onboarding.
+  - Het account-icoontje is weg: Betaalbuddy heeft geen account en geen inlog, dus het wekte een verkeerde
+    verwachting. Wie zijn gegevens wil zien, mailt "gegevens" (staat in de footer en elke mail).
+  - De knop heeft een pijltje in plaats van het logo (niet twee keer het logo naast elkaar).
+  - Twee keuzes rechts: "Gratis proberen" (zonder betalen) en de knop "Start met Buddy". Beide met utm-tags,
+    zodat je in GA4 ziet hoeveel aanmeldingen uit het menu komen.
+  - "Voor organisaties" als aparte link, rechts van de rest.
+  - Blijft bovenaan staan bij scrollen en krijgt dan een schaduw. Op de homepage licht het menu-item op van
+    het blok waar je bent.
+  - Op mobiel: een menuknop die een paneel opent met alle links, beide knoppen en de belofte (geen
+    bankkoppeling, geen AI, niemand leest je inbox). Esc of buiten tikken sluit het.
+  - Meting: nav_click (link, where = bar of mobile) en nav_menu_open. Zet beide in de regex van de
+    Tag Manager-trigger (zie 06. Onboarding/METEN.md).
+
+  Tip: geef de blokken op de homepage scroll-margin-top: 96px, zodat een link niet onder het menu landt.
+  Dat staat hieronder al voor de ids hoehetwerkt, oplost, privacy, prijzen en faq.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#bb-head{
+  --blue:#013bff;--blue-d:#0026a8;--ink:#111827;--muted:#5B6170;--tint:#E8EEFF;--line:#E6E8EE;
+  position:sticky;top:0;z-index:1000;box-sizing:border-box;padding:14px 20px 0;
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.4;color:var(--ink);text-align:left;
+  -webkit-font-smoothing:antialiased;pointer-events:none
+}
+#bb-head *,#bb-head *::before,#bb-head *::after{box-sizing:border-box}
+#bb-head [hidden]{display:none!important}
+#bb-head ul{margin:0;padding:0}
+#bb-head li{list-style:none;margin:0}
+#bb-head a{color:inherit;text-decoration:none}
+#bb-head button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bb-head :is(a,button):focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:10px}
+#bb-head .bh-bar{pointer-events:auto;max-width:1280px;margin:0 auto;height:68px;background:#fff;border-radius:20px;padding:0 10px 0 20px;display:flex;align-items:center;gap:16px;box-shadow:0 1px 0 rgba(17,24,39,.04);transition:box-shadow .2s,height .2s}
+#bb-head.is-scrolled .bh-bar{height:60px;box-shadow:0 10px 30px rgba(17,24,39,.14)}
+#bb-head .bh-logo{display:flex;align-items:center;gap:9px;color:var(--blue);flex:none}
+#bb-head .bh-word{font-weight:700;font-size:19px;line-height:.86;letter-spacing:-.04em;color:var(--blue)}
+#bb-head .bh-links{display:flex;align-items:center;gap:2px;margin:0 auto}
+#bb-head .bh-links a{position:relative;padding:8px 12px;border-radius:10px;font-weight:500;font-size:15px;color:#2B3240;transition:background .15s,color .15s}
+#bb-head .bh-links a:hover{background:#F3F5FA;color:var(--ink)}
+#bb-head .bh-links a[aria-current="true"]{color:var(--blue)}
+#bb-head .bh-links a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--blue)}
+#bb-head .bh-org{color:var(--muted)!important}
+#bb-head .bh-right{display:flex;align-items:center;gap:6px;flex:none}
+#bb-head .bh-try{padding:10px 12px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--blue);transition:background .15s}
+#bb-head .bh-try:hover{background:var(--tint)}
+#bb-head .bh-cta{height:46px;padding:0 16px 0 18px;border-radius:14px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;box-shadow:0 6px 16px rgba(1,59,255,.25);transition:background .15s,transform .15s}
+#bb-head .bh-cta:hover{background:var(--blue-d);transform:translateY(-1px)}
+#bb-head .bh-short{display:none}
+#bb-head .bh-arrow{transition:transform .15s}
+#bb-head .bh-cta:hover .bh-arrow{transform:translateX(2px)}
+#bb-head .bh-burger{display:none;width:46px;height:46px;border:0;border-radius:14px;background:var(--tint);color:var(--blue);align-items:center;justify-content:center}
+#bb-head .bh-burger svg{display:block}
+#bb-head .bh-burger .bh-x{display:none}
+#bb-head.is-open .bh-burger .bh-x{display:block}
+#bb-head.is-open .bh-burger .bh-lines{display:none}
+/* Mobiel paneel */
+#bb-head .bh-panel{pointer-events:auto;max-width:1280px;margin:8px auto 0;background:#fff;border-radius:20px;padding:10px 12px 16px;box-shadow:0 16px 40px rgba(17,24,39,.18);display:flex;flex-direction:column;gap:12px;animation:bhIn .22s cubic-bezier(.32,.72,0,1) both}
+@keyframes bhIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#bb-head .bh-panel ul{display:flex;flex-direction:column}
+#bb-head .bh-panel li a{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 10px;border-radius:12px;font-weight:500;font-size:17px;border-bottom:1px solid #F0F2F6}
+#bb-head .bh-panel li:last-child a{border-bottom:0}
+#bb-head .bh-panel li a:active{background:#F3F5FA}
+#bb-head .bh-panel .bh-cta{width:100%;justify-content:center;height:54px;font-size:16px}
+#bb-head .bh-panel .bh-try{display:block;text-align:center;padding:12px}
+#bb-head .bh-promise{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:12.5px;color:var(--muted)}
+#bb-head .bh-promise span{display:inline-flex;align-items:center;gap:5px}
+#bb-head .bh-promise svg{color:var(--blue)}
+#bb-head .bh-backdrop{pointer-events:auto;position:fixed;inset:0;background:rgba(17,24,39,.35);z-index:-1}
+@media (max-width:1100px){#bb-head .bh-org{display:none}}
+@media (max-width:960px){
+  #bb-head .bh-links,#bb-head .bh-bar .bh-try{display:none}
+  #bb-head .bh-burger{display:inline-flex}
+  #bb-head .bh-bar{padding:0 8px 0 16px}
+  #bb-head .bh-right{margin-left:auto}
+}
+@media (max-width:420px){
+  #bb-head{padding:10px 10px 0}
+  #bb-head .bh-bar .bh-cta .bh-long{display:none}
+  #bb-head .bh-bar .bh-cta .bh-short{display:inline}
+  #bb-head .bh-bar .bh-cta{padding:0 14px 0 16px}
+}
+@media (min-width:961px){#bb-head .bh-panel,#bb-head .bh-backdrop{display:none!important}}
+@media (prefers-reduced-motion:reduce){#bb-head *{transition:none!important;animation:none!important}}
+/* Homepage: blokken niet onder het menu laten landen */
+#hoehetwerkt,#oplost,#privacy,#prijzen,#faq,#bb-gem [id^="gem-s"],#bb-gem #contact,#bb-gem #vragen{scroll-margin-top:96px}
+</style>
+
+<header id="bb-head">
+  <nav class="bh-bar" aria-label="Hoofdmenu">
+    <a class="bh-logo" href="/" data-bh="logo" aria-label="Betaalbuddy, naar de homepage">
+      <svg width="28" height="31" viewBox="0 0 3873 4220" aria-hidden="true"><g transform="matrix(1,0,0,1,9186.987051,-25072.455291)"><g transform="matrix(8.333333,0,0,8.333333,-7548.125173,26836.679167)"><path fill="currentColor" fill-rule="evenodd" d="M0,76.937C66.71,64.831 101.712,21.523 117.981,-39.823C191.008,-52.964 262.925,11.028 267.628,92.048C274.306,207.082 196.76,291.851 81.472,293.93C14.247,295.143 -53.02,294.591 -120.262,294.057C-165.33,293.7 -195.15,265.9 -195.627,220.979C-196.791,111.474 -197.064,1.943 -195.984,-107.561C-195.504,-156.236 -168.585,-187.292 -120.885,-200.235C-65.876,-215.163 -11.166,-218.206 42.023,-192.979C98.947,-165.981 109.042,-114.992 106.5,-59.889C104.39,-14.153 69.023,3.8 32.175,18.078C-7.016,33.263 -7.159,32.894 0,76.937Z"/></g></g></svg>
+      <span class="bh-word">betaal<br>buddy</span>
+    </a>
+
+    <ul class="bh-links">
+      <li><a href="/#hoehetwerkt" data-bh="hoe_het_werkt" data-bh-spy="hoehetwerkt">Hoe het werkt</a></li>
+      <li><a href="/#oplost" data-bh="wat_het_oplost" data-bh-spy="oplost">Wat het oplost</a></li>
+      <li><a href="/#privacy" data-bh="privacy" data-bh-spy="privacy">Privacy</a></li>
+      <li><a href="/#prijzen" data-bh="prijzen" data-bh-spy="prijzen">Prijzen</a></li>
+      <li><a href="/#faq" data-bh="faq" data-bh-spy="faq">Vragen</a></li>
+      <li><a class="bh-org" href="/betaalbuddy-voor-gemeenten/" data-bh="organisaties">Voor organisaties</a></li>
+    </ul>
+
+    <div class="bh-right">
+      <a class="bh-try" href="/start-met-betaalbuddy/?try=1&amp;utm_source=site&amp;utm_medium=menu&amp;utm_content=try" data-bh="gratis_proberen">Gratis proberen</a>
+      <a class="bh-cta" href="/start-met-betaalbuddy/?utm_source=site&amp;utm_medium=menu&amp;utm_content=direct" data-bh="start">
+        <span class="bh-long">Start met Buddy</span><span class="bh-short">Start nu</span>
+        <svg class="bh-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button type="button" class="bh-burger" data-bh-burger aria-expanded="false" aria-controls="bh-panel" aria-label="Menu openen">
+        <svg class="bh-lines" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <svg class="bh-x" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="bh-backdrop" data-bh-backdrop hidden></div>
+  <div class="bh-panel" id="bh-panel" data-bh-panel hidden>
+    <ul>
+      <li><a href="/#hoehetwerkt" data-bh="hoe_het_werkt">Hoe het werkt<span aria-hidden="true">›</span></a></li>
+      <li><a href="/#oplost" data-bh="wat_het_oplost">Wat het oplost<span aria-hidden="true">›</span></a></li>
+      <li><a href="/#privacy" data-bh="privacy">Privacy<span aria-hidden="true">›</span></a></li>
+      <li><a href="/#prijzen" data-bh="prijzen">Prijzen<span aria-hidden="true">›</span></a></li>
+      <li><a href="/#faq" data-bh="faq">Veelgestelde vragen<span aria-hidden="true">›</span></a></li>
+      <li><a href="/betaalbuddy-voor-gemeenten/" data-bh="organisaties">Voor organisaties<span aria-hidden="true">›</span></a></li>
+    </ul>
+    <a class="bh-cta" href="/start-met-betaalbuddy/?utm_source=site&amp;utm_medium=menu_mobiel&amp;utm_content=direct" data-bh="start">Start met Buddy · €3,49 per maand</a>
+    <a class="bh-try" href="/start-met-betaalbuddy/?try=1&amp;utm_source=site&amp;utm_medium=menu_mobiel&amp;utm_content=try" data-bh="gratis_proberen">Eerst gratis proberen</a>
+    <p class="bh-promise">
+      <span><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen bankkoppeling</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen AI</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Niemand leest je inbox</span>
+    </p>
+  </div>
+</header>
+
+<script>
+(function () {
+  'use strict';
+  function bbHeadStart() {
+    var root = document.getElementById('bb-head');
+    if (!root || root.getAttribute('data-bh-init')) return;
+    root.setAttribute('data-bh-init', '1');
+    var burger = root.querySelector('[data-bh-burger]'), panel = root.querySelector('[data-bh-panel]'), backdrop = root.querySelector('[data-bh-backdrop]');
+
+    function track(name, data) {
+      data = Object.assign({ page: location.pathname }, data || {});
+      try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, data)); } catch (e) {}
+      try { if (typeof window.fbq === 'function') window.fbq('trackCustom', name, data); } catch (e) {}
+    }
+
+    // Schaduw en iets lager menu zodra je scrolt
+    var onScroll = function () { root.classList.toggle('is-scrolled', window.pageYOffset > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Mobiel paneel
+    function setOpen(open, how) {
+      root.classList.toggle('is-open', open);
+      panel.hidden = !open; backdrop.hidden = !open;
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+      if (open) { track('nav_menu_open', { how: how || 'tap' }); var first = panel.querySelector('a'); if (first) first.focus({ preventScroll: true }); }
+    }
+    burger.addEventListener('click', function () { setOpen(burger.getAttribute('aria-expanded') !== 'true'); });
+    backdrop.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('is-open')) { setOpen(false); burger.focus(); } });
+
+    // Klikken meten; in het paneel sluit een link het paneel
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-bh]'); if (!a) return;
+      var inPanel = !!a.closest('[data-bh-panel]');
+      track('nav_click', { link: a.getAttribute('data-bh'), where: inPanel ? 'mobile' : 'bar' });
+      if (inPanel) setOpen(false);
+    });
+
+    // Op de homepage: menu-item van het blok waar je bent oplichten
+    var spyLinks = Array.prototype.slice.call(root.querySelectorAll('[data-bh-spy]'));
+    var sections = spyLinks.map(function (a) { return document.getElementById(a.getAttribute('data-bh-spy')); }).filter(Boolean);
+    if (sections.length && 'IntersectionObserver' in window) {
+      var current = '';
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) current = en.target.id; });
+        spyLinks.forEach(function (a) { if (a.getAttribute('data-bh-spy') === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach(function (s) { io.observe(s); });
+      // Links naar een blok op dezelfde pagina: zonder herladen erheen scrollen
+      spyLinks.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var t = document.getElementById(a.getAttribute('data-bh-spy')); if (!t) return;
+          e.preventDefault();
+          t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          history.replaceState(null, '', '#' + t.id);
+        });
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bbHeadStart); else bbHeadStart();
+})();
+</script>
+<!-- ===================== EINDE KOPIEREN ===================== -->
+<section id="hoehetwerkt" style="height:600px;margin-top:200px"></section><section id="oplost" style="height:600px"></section></div></body></html>
