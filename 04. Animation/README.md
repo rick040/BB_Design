@@ -34,6 +34,12 @@ Voor mensen die hun rekeningen (weer) zelf doen. Rustig en waardig: geen rood, g
 | G2 · warm | "Zo vroeg als jij wilt" ([`CONCEPT-G2.md`](./CONCEPT-G2.md)) (`BB_G2_Draaiknop`) | `BB-G2Draaiknop-Reel` / `BB-G2Draaiknop-Feed` | 9:16 / 4:5 | 11.8 s |
 | G7 · koud | "Zet je rekeningen waar je toch al kijkt" ([`CONCEPT-G7.md`](./CONCEPT-G7.md)) (`BB_G7_Verjaardagskalender`) | `BB-G7Verjaardag-Reel` / `BB-G7Verjaardag-Feed` | 9:16 / 4:5 | 12.8 s |
 | G5 · koud | "Je portemonnee blijft dicht" ([`CONCEPT-G5.md`](./CONCEPT-G5.md)) (`BB_G5_Portemonnee`) | `BB-G5Portemonnee-Reel` / `BB-G5Portemonnee-Feed` | 9:16 / 4:5 | 12.1 s |
+| G1 · koud | "Jij rijdt, Buddy kijkt vooruit" ([`CONCEPT-G1.md`](./CONCEPT-G1.md)) (`BB_G1_Navi`) | `BB-G1Navi-Reel` / `BB-G1Navi-Feed` | 9:16 / 4:5 | 12.0 s |
+| G3 · koud | "Die mail mag even dicht blijven" ([`CONCEPT-G3.md`](./CONCEPT-G3.md)) (`BB_G3_Wolkje`) | `BB-G3Wolkje-Reel` / `BB-G3Wolkje-Feed` | 9:16 / 4:5 | 13.8 s |
+| G4 · warm | "Gewoon duidelijk" ([`CONCEPT-G4.md`](./CONCEPT-G4.md)) (`BB_G4_Prijskaartje`) | `BB-G4Prijskaartje-Reel` / `BB-G4Prijskaartje-Feed` | 9:16 / 4:5 | 13.8 s |
+| G6 · organisch | "Seintje. Betalen. Weer een maand." ([`CONCEPT-G6.md`](./CONCEPT-G6.md)) (`BB_G6_Plantje`) | `BB-G6Plantje-Reel` / `BB-G6Plantje-Feed` | 9:16 / 4:5 | 14.0 s |
+| G9 · koud | "Een zacht seintje. Op tijd." ([`CONCEPT-G9.md`](./CONCEPT-G9.md)) (`BB_G9_ZachtSeintje`) | `BB-G9ZachtSeintje-Reel` / `BB-G9ZachtSeintje-Feed` | 9:16 / 4:5 | 12.2 s |
+| G12 · koud | "Zie hem op tijd aankomen" ([`CONCEPT-G12.md`](./CONCEPT-G12.md)) (`BB_G12_Domino`) | `BB-G12Domino-Reel` / `BB-G12Domino-Feed` | 9:16 / 4:5 | 11.9 s |
 <!-- rustig-rows -->
 
 **adSafeZone** (prop in deze concepten, default aan): in een betaalde Reel legt Meta de CTA-knop en de advertentietekst over de onderkant van het beeld. Met `adSafeZone` aan blijven koppen, bedragen en de knop in 9:16 tussen y=280 en y=1250. Zet hem uit voor een organische Reel. De Feed-versie verandert niet.
@@ -109,6 +115,24 @@ npm run still:verjaardagskalender # G7 cover → out/BB-G7Verjaardag-Reel-cover.
 npm run render:portemonnee       # G5 → out/BB-G5Portemonnee-Reel.mp4 (9:16)
 npm run render:portemonnee:feed  # G5 → out/BB-G5Portemonnee-Feed.mp4 (4:5)
 npm run still:portemonnee        # G5 cover → out/BB-G5Portemonnee-Reel-cover.png
+npm run render:navi-seintje      # G1 → out/BB-G1Navi-Reel.mp4 (9:16)
+npm run render:navi-seintje:feed # G1 → out/BB-G1Navi-Feed.mp4 (4:5)
+npm run still:navi-seintje       # G1 cover → out/BB-G1Navi-Reel-cover.png
+npm run render:wolkje            # G3 → out/BB-G3Wolkje-Reel.mp4 (9:16)
+npm run render:wolkje:feed       # G3 → out/BB-G3Wolkje-Feed.mp4 (4:5)
+npm run still:wolkje             # G3 cover → out/BB-G3Wolkje-Reel-cover.png
+npm run render:prijskaartje      # G4 → out/BB-G4Prijskaartje-Reel.mp4 (9:16)
+npm run render:prijskaartje:feed # G4 → out/BB-G4Prijskaartje-Feed.mp4 (4:5)
+npm run still:prijskaartje       # G4 cover → out/BB-G4Prijskaartje-Reel-cover.png
+npm run render:plantje           # G6 → out/BB-G6Plantje-Reel.mp4 (9:16)
+npm run render:plantje:feed      # G6 → out/BB-G6Plantje-Feed.mp4 (4:5)
+npm run still:plantje            # G6 cover → out/BB-G6Plantje-Reel-cover.png
+npm run render:zacht-seintje     # G9 → out/BB-G9ZachtSeintje-Reel.mp4 (9:16)
+npm run render:zacht-seintje:feed # G9 → out/BB-G9ZachtSeintje-Feed.mp4 (4:5)
+npm run still:zacht-seintje      # G9 cover → out/BB-G9ZachtSeintje-Reel-cover.png
+npm run render:domino            # G12 → out/BB-G12Domino-Reel.mp4 (9:16)
+npm run render:domino:feed       # G12 → out/BB-G12Domino-Feed.mp4 (4:5)
+npm run still:domino             # G12 cover → out/BB-G12Domino-Reel-cover.png
 npm run render:all             # everything
 npm run still                  # concept 1 cover → out/BB-Ad-Reel-cover.png
 npm run still:countdown        # concept 2 cover → out/BB-Countdown-Reel-cover.png
