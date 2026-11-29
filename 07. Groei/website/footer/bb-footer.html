@@ -13,7 +13,9 @@
   - "Werkt met elke mailbox": Gmail, Outlook, iCloud, Proton en de rest.
   - Onderregel met bedrijfsgegevens (KvK, adres) en juridische links in leesbaar contrast.
   - Meting: elke klik stuurt footer_click naar dataLayer (en Meta Pixel als trackCustom) met link en group.
-    Zet footer_click in de regex van de Tag Manager-trigger (zie 06. Onboarding/METEN.md).
+    Op mobiel ook footer_group_open als iemand een groep openklapt. Zet footer_click en footer_group_open
+    in de regex van de Tag Manager-trigger (zie 06. Onboarding/METEN.md).
+  - Op mobiel (tot 560 px) zijn de vier groepen uitklapbare regels, zodat de footer kort blijft.
 
   CHECK voor het live zetten: de adressen met CHECK hieronder, postcode en btw-nummer.
 -->
@@ -33,7 +35,7 @@
 #bb-foot li{list-style:none;margin:0}
 #bb-foot a{color:inherit;text-decoration:none}
 #bb-foot :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
-#bb-foot .bf-card{background:var(--blue);color:var(--on);border-radius:24px;padding:40px 40px 28px;display:flex;flex-direction:column;gap:32px;overflow:hidden;position:relative}
+#bb-foot .bf-card{max-width:100%;background:var(--blue);color:var(--on);border-radius:24px;padding:40px 40px 28px;display:flex;flex-direction:column;gap:32px;overflow:hidden;position:relative}
 #bb-foot .bf-card::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0));pointer-events:none}
 #bb-foot .bf-top{display:grid;grid-template-columns:minmax(240px,1.1fr) 2.4fr;gap:40px;position:relative;z-index:1}
 #bb-foot .bf-brand{display:flex;flex-direction:column;gap:18px}
@@ -49,12 +51,18 @@
 #bb-foot .bf-soc:hover{transform:translateY(-2px)}
 #bb-foot .bf-cta{height:40px;padding:0 16px 0 12px;border-radius:999px;background:#fff;color:var(--blue);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;transition:transform .15s,box-shadow .15s}
 #bb-foot .bf-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
-#bb-foot .bf-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#bb-foot .bf-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;min-width:0}
+#bb-foot .bf-col{min-width:0}
+#bb-foot .bf-col summary{list-style:none;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#bb-foot .bf-col summary::-webkit-details-marker{display:none}
+#bb-foot .bf-chev{display:none;color:var(--on-2);transition:transform .2s}
+#bb-foot .bf-col li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#bb-foot .bf-col a{overflow-wrap:anywhere}
 #bb-foot .bf-col h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-3);margin-bottom:12px}
 #bb-foot .bf-col ul{display:flex;flex-direction:column;gap:9px}
 #bb-foot .bf-col a{font-size:15.5px;font-weight:500;color:var(--on);background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .2s}
 #bb-foot .bf-col a:hover{background-size:100% 1.5px}
-#bb-foot .bf-new{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--blue);background:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px}
+#bb-foot .bf-new{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--blue);background:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px}
 #bb-foot .bf-trust{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--on-2)}
 #bb-foot .bf-trust h3{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-3)}
 #bb-foot .bf-pays{display:flex;flex-wrap:wrap;gap:6px}
@@ -82,8 +90,22 @@
   #bb-foot .bf-trust .bf-t-payee{grid-column:1 / -1}
 }
 @media (max-width:560px){
-  #bb-foot{padding:32px 12px 20px}
-  #bb-foot .bf-card{padding:28px 20px 22px;border-radius:20px;gap:28px}
+  #bb-foot{padding:24px 12px 20px}
+  #bb-foot .bf-card{padding:26px 18px 20px;border-radius:20px;gap:24px}
+  #bb-foot .bf-word{font-size:26px}
+  #bb-foot .bf-tag{font-size:16px}
+  #bb-foot .bf-top{gap:26px}
+  /* Op mobiel: elke groep is een uitklapbare regel */
+  #bb-foot .bf-nav{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  #bb-foot .bf-col{border-bottom:1px solid var(--line)}
+  #bb-foot .bf-col summary{pointer-events:auto;cursor:pointer;min-height:52px;-webkit-tap-highlight-color:transparent}
+  #bb-foot .bf-col summary h2{margin:0;font-size:13px;color:var(--on)}
+  #bb-foot .bf-chev{display:block}
+  #bb-foot .bf-col[open] .bf-chev{transform:rotate(180deg)}
+  #bb-foot .bf-col ul{padding:0 0 16px;gap:12px}
+  #bb-foot .bf-col a{font-size:16px}
+  #bb-foot .bf-promise{font-size:13px}
+  #bb-foot .bf-trust{border-top:0;padding-top:4px}
   #bb-foot .bf-trust{grid-template-columns:1fr}
   #bb-foot .bf-bottom{flex-direction:column;align-items:flex-start}
 }
@@ -121,27 +143,27 @@
       </div>
 
       <nav class="bf-nav" aria-label="Footer-navigatie">
-        <div class="bf-col">
-          <h2>Product</h2>
+        <details class="bf-col" open>
+          <summary><h2>Product</h2><svg class="bf-chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <ul>
             <li><a href="/#hoehetwerkt" data-bf="hoe_het_werkt">Hoe het werkt</a></li>
             <li><a href="/#oplost" data-bf="wat_het_oplost">Wat het oplost</a></li>
-            <li><a href="/#privacy" data-bf="privacy_sectie">Zo blijft je mail van jou</a></li>
+            <li><a href="/#privacy" data-bf="privacy_sectie">Privacy</a></li>
             <li><a href="/#prijzen" data-bf="prijzen">Prijzen</a></li>
             <li><a href="/start-met-betaalbuddy/?try=1&amp;utm_source=site&amp;utm_medium=footer&amp;utm_content=try" data-bf="gratis_proberen">Gratis uitproberen</a></li>
           </ul>
-        </div>
-        <div class="bf-col">
-          <h2>Organisaties</h2>
+        </details>
+        <details class="bf-col" open>
+          <summary><h2>Organisaties</h2><svg class="bf-chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <ul>
             <!-- CHECK: slug van de gemeentenpagina -->
-            <li><a href="/voor-gemeenten/" data-bf="gemeenten" style="white-space:nowrap">Voor gemeenten<span class="bf-new">Nieuw</span></a></li>
-            <li><a href="/voor-gemeenten/#hoe-het-werkt" data-bf="schuldhulp">Schuldhulp en budgetcoaching</a></li>
+            <li><a href="/voor-gemeenten/" data-bf="gemeenten">Voor gemeenten</a><span class="bf-new">Nieuw</span></li>
+            <li><a href="/voor-gemeenten/#hoe-het-werkt" data-bf="schuldhulp">Schuldhulp en coaching</a></li>
             <li><a href="/voor-gemeenten/#contact" data-bf="kennismaken">Kennismaken</a></li>
           </ul>
-        </div>
-        <div class="bf-col">
-          <h2>Hulp</h2>
+        </details>
+        <details class="bf-col" open>
+          <summary><h2>Hulp</h2><svg class="bf-chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <ul>
             <li><a href="/#faq" data-bf="faq">Veelgestelde vragen</a></li>
             <li><a href="/docs/" data-bf="documentatie">Documentatie</a></li>
@@ -151,16 +173,16 @@
             <!-- CHECK: contactpagina -->
             <li><a href="/contact/" data-bf="contact">Contact</a></li>
           </ul>
-        </div>
-        <div class="bf-col">
-          <h2>Juridisch</h2>
+        </details>
+        <details class="bf-col" open>
+          <summary><h2>Juridisch</h2><svg class="bf-chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <ul>
             <li><a href="/privacy/" data-bf="privacyverklaring">Privacyverklaring</a></li>
             <li><a href="/voorwaarden/" data-bf="voorwaarden">Algemene voorwaarden</a></li>
             <!-- CHECK: cookiepagina (Complianz) -->
             <li><a href="/cookies/" data-bf="cookies">Cookies</a></li>
           </ul>
-        </div>
+        </details>
       </nav>
     </div>
 
@@ -206,6 +228,19 @@
     if (!root || root.getAttribute('data-bf-init')) return;
     root.setAttribute('data-bf-init', '1');
     var y = root.querySelector('[data-bf-year]'); if (y) y.textContent = String(new Date().getFullYear());
+    // Groepen: op desktop altijd open, op mobiel dicht tot je erop tikt
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 560px)') : { matches: false };
+    var cols = Array.prototype.slice.call(root.querySelectorAll('details.bf-col'));
+    var setCols = function () { cols.forEach(function (d) { d.open = !mq.matches; }); };
+    setCols();
+    if (mq.addEventListener) mq.addEventListener('change', setCols); else if (mq.addListener) mq.addListener(setCols);
+    cols.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!mq.matches || !d.open) return;
+        var h = d.querySelector('h2');
+        try { (window.dataLayer = window.dataLayer || []).push({ event: 'footer_group_open', group: h ? h.textContent.trim().toLowerCase() : '', page: location.pathname }); } catch (err) {}
+      });
+    });
     root.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-bf]'); if (!a) return;
       var col = a.closest('.bf-col'), h = col && col.querySelector('h2');
