@@ -8,6 +8,7 @@
   - Zelfde logo en stijl als de footer en de onboarding.
   - Het account-icoontje is weg: Betaalbuddy heeft geen account en geen inlog, dus het wekte een verkeerde
     verwachting. Wie zijn gegevens wil zien, mailt "gegevens" (staat in de footer en elke mail).
+  - De knop heeft een pijltje in plaats van het logo (niet twee keer het logo naast elkaar).
   - Twee keuzes rechts: "Gratis proberen" (zonder betalen) en de knop "Start met Buddy". Beide met utm-tags,
     zodat je in GA4 ziet hoeveel aanmeldingen uit het menu komen.
   - "Voor organisaties" als aparte link, rechts van de rest.
@@ -52,9 +53,11 @@
 #bb-head .bh-right{display:flex;align-items:center;gap:6px;flex:none}
 #bb-head .bh-try{padding:10px 12px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--blue);transition:background .15s}
 #bb-head .bh-try:hover{background:var(--tint)}
-#bb-head .bh-cta{height:46px;padding:0 18px 0 14px;border-radius:14px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;box-shadow:0 6px 16px rgba(1,59,255,.25);transition:background .15s,transform .15s}
+#bb-head .bh-cta{height:46px;padding:0 16px 0 18px;border-radius:14px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;box-shadow:0 6px 16px rgba(1,59,255,.25);transition:background .15s,transform .15s}
 #bb-head .bh-cta:hover{background:var(--blue-d);transform:translateY(-1px)}
 #bb-head .bh-short{display:none}
+#bb-head .bh-arrow{transition:transform .15s}
+#bb-head .bh-cta:hover .bh-arrow{transform:translateX(2px)}
 #bb-head .bh-burger{display:none;width:46px;height:46px;border:0;border-radius:14px;background:var(--tint);color:var(--blue);align-items:center;justify-content:center}
 #bb-head .bh-burger svg{display:block}
 #bb-head .bh-burger .bh-x{display:none}
@@ -84,7 +87,7 @@
   #bb-head{padding:10px 10px 0}
   #bb-head .bh-bar .bh-cta .bh-long{display:none}
   #bb-head .bh-bar .bh-cta .bh-short{display:inline}
-  #bb-head .bh-bar .bh-cta{padding:0 14px 0 12px}
+  #bb-head .bh-bar .bh-cta{padding:0 14px 0 16px}
 }
 @media (min-width:961px){#bb-head .bh-panel,#bb-head .bh-backdrop{display:none!important}}
 @media (prefers-reduced-motion:reduce){#bb-head *{transition:none!important;animation:none!important}}
@@ -112,8 +115,8 @@
     <div class="bh-right">
       <a class="bh-try" href="/start-met-betaalbuddy/?try=1&amp;utm_source=site&amp;utm_medium=menu&amp;utm_content=try" data-bh="gratis_proberen">Gratis proberen</a>
       <a class="bh-cta" href="/start-met-betaalbuddy/?utm_source=site&amp;utm_medium=menu&amp;utm_content=direct" data-bh="start">
-        <svg width="16" height="17" viewBox="0 0 3873 4220" aria-hidden="true"><g transform="matrix(1,0,0,1,9186.987051,-25072.455291)"><g transform="matrix(8.333333,0,0,8.333333,-7548.125173,26836.679167)"><path fill="currentColor" d="M0,76.937C66.71,64.831 101.712,21.523 117.981,-39.823C191.008,-52.964 262.925,11.028 267.628,92.048C274.306,207.082 196.76,291.851 81.472,293.93C14.247,295.143 -53.02,294.591 -120.262,294.057C-165.33,293.7 -195.15,265.9 -195.627,220.979C-196.791,111.474 -197.064,1.943 -195.984,-107.561C-195.504,-156.236 -168.585,-187.292 -120.885,-200.235C-65.876,-215.163 -11.166,-218.206 42.023,-192.979C98.947,-165.981 109.042,-114.992 106.5,-59.889C104.39,-14.153 69.023,3.8 32.175,18.078C-7.016,33.263 -7.159,32.894 0,76.937Z"/></g></g></svg>
-        <span class="bh-long">Start met Buddy</span><span class="bh-short">Start</span>
+        <span class="bh-long">Start met Buddy</span><span class="bh-short">Start nu</span>
+        <svg class="bh-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <button type="button" class="bh-burger" data-bh-burger aria-expanded="false" aria-controls="bh-panel" aria-label="Menu openen">
         <svg class="bh-lines" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
