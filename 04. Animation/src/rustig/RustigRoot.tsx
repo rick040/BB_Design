@@ -12,6 +12,9 @@ import {
 import { DraaiknopAd } from "../draaiknop/DraaiknopAd";
 import { type DraaiknopProps, defaultDraaiknopProps, draaiknopSchema, draaiknopTotal } from "../draaiknop/schema";
 
+import { VerjaardagAd } from "../verjaardagskalender/VerjaardagAd";
+import { defaultVerjaardagProps, type VerjaardagProps, verjaardagSchema, verjaardagTotal } from "../verjaardagskalender/schema";
+
 // Campagne "Rustig op tijd" (PM-151). One Folder per video, Reel + Feed.
 
 const vliegtuigjeMetadata: CalculateMetadataFunction<VliegtuigjeProps> = ({ props }) => ({
@@ -20,6 +23,10 @@ const vliegtuigjeMetadata: CalculateMetadataFunction<VliegtuigjeProps> = ({ prop
 
 const draaiknopMetadata: CalculateMetadataFunction<DraaiknopProps> = ({ props }) => ({
   durationInFrames: draaiknopTotal(props.timing),
+});
+
+const verjaardagMetadata: CalculateMetadataFunction<VerjaardagProps> = ({ props }) => ({
+  durationInFrames: verjaardagTotal(props.timing),
 });
 
 export const RustigCompositions: React.FC = () => (
@@ -69,6 +76,31 @@ export const RustigCompositions: React.FC = () => (
         defaultProps={defaultDraaiknopProps}
         calculateMetadata={draaiknopMetadata}
         durationInFrames={draaiknopTotal(defaultDraaiknopProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+    </Folder>
+    {/* G7 · De verjaardagskalender (koud) */}
+    <Folder name="Rustig-G7-Verjaardagskalender">
+      <Composition
+        id="BB-G7Verjaardag-Reel"
+        component={VerjaardagAd}
+        schema={verjaardagSchema}
+        defaultProps={defaultVerjaardagProps}
+        calculateMetadata={verjaardagMetadata}
+        durationInFrames={verjaardagTotal(defaultVerjaardagProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BB-G7Verjaardag-Feed"
+        component={VerjaardagAd}
+        schema={verjaardagSchema}
+        defaultProps={defaultVerjaardagProps}
+        calculateMetadata={verjaardagMetadata}
+        durationInFrames={verjaardagTotal(defaultVerjaardagProps.timing)}
         fps={FPS}
         width={1080}
         height={1350}
