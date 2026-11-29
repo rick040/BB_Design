@@ -19,7 +19,6 @@
   - Meting: nav_click (link, where = bar of mobile) en nav_menu_open. Zet beide in de regex van de
     Tag Manager-trigger (zie 06. Onboarding/METEN.md).
 
-  CHECK: staat de pagina voor gemeenten op /voor-gemeenten/?
   Tip: geef de blokken op de homepage scroll-margin-top: 96px, zodat een link niet onder het menu landt.
   Dat staat hieronder al voor de ids hoehetwerkt, oplost, privacy, prijzen en faq.
 -->
@@ -92,7 +91,7 @@
 @media (min-width:961px){#bb-head .bh-panel,#bb-head .bh-backdrop{display:none!important}}
 @media (prefers-reduced-motion:reduce){#bb-head *{transition:none!important;animation:none!important}}
 /* Homepage: blokken niet onder het menu laten landen */
-#hoehetwerkt,#oplost,#privacy,#prijzen,#faq{scroll-margin-top:96px}
+#hoehetwerkt,#oplost,#privacy,#prijzen,#faq,#bb-gem [id^="gem-s"],#bb-gem #contact,#bb-gem #vragen{scroll-margin-top:96px}
 </style>
 
 <header id="bb-head">
@@ -108,8 +107,7 @@
       <li><a href="/#privacy" data-bh="privacy" data-bh-spy="privacy">Privacy</a></li>
       <li><a href="/#prijzen" data-bh="prijzen" data-bh-spy="prijzen">Prijzen</a></li>
       <li><a href="/#faq" data-bh="faq" data-bh-spy="faq">Vragen</a></li>
-      <!-- CHECK: slug van de gemeentenpagina -->
-      <li><a class="bh-org" href="/voor-gemeenten/" data-bh="organisaties">Voor organisaties</a></li>
+      <li><a class="bh-org" href="/betaalbuddy-voor-gemeenten/" data-bh="organisaties">Voor organisaties</a></li>
     </ul>
 
     <div class="bh-right">
@@ -133,7 +131,7 @@
       <li><a href="/#privacy" data-bh="privacy">Privacy<span aria-hidden="true">›</span></a></li>
       <li><a href="/#prijzen" data-bh="prijzen">Prijzen<span aria-hidden="true">›</span></a></li>
       <li><a href="/#faq" data-bh="faq">Veelgestelde vragen<span aria-hidden="true">›</span></a></li>
-      <li><a href="/voor-gemeenten/" data-bh="organisaties">Voor organisaties<span aria-hidden="true">›</span></a></li>
+      <li><a href="/betaalbuddy-voor-gemeenten/" data-bh="organisaties">Voor organisaties<span aria-hidden="true">›</span></a></li>
     </ul>
     <a class="bh-cta" href="/start-met-betaalbuddy/?utm_source=site&amp;utm_medium=menu_mobiel&amp;utm_content=direct" data-bh="start">Start met Buddy · €3,49 per maand</a>
     <a class="bh-try" href="/start-met-betaalbuddy/?try=1&amp;utm_source=site&amp;utm_medium=menu_mobiel&amp;utm_content=try" data-bh="gratis_proberen">Eerst gratis proberen</a>

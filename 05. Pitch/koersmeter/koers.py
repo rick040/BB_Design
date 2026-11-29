@@ -105,7 +105,7 @@ T = {
     "m03": [
         "Contactpersonen zoeken bij Verder, gemeente Geldrop-Mierlo en WIJeindhoven",
         "Prijs (€750 opstart plus €150 per 25 plekken) en het jaarcontract bevestigen",
-        "Landingspagina /voor-gemeenten/ invullen en live zetten",
+        "Landingspagina /betaalbuddy-voor-gemeenten/ invullen en live zetten",
         "Mails aan prio 1 versturen in de eerste week van januari",
         "Uitvoerder schuldhulp in Nuenen en Waalre navragen",
         "Status per organisatie bijhouden in de prospectlijst",
