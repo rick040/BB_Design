@@ -18,6 +18,18 @@ import { defaultVerjaardagProps, type VerjaardagProps, verjaardagSchema, verjaar
 import { PortemonneeAd } from "../portemonnee/PortemonneeAd";
 import { defaultPortemonneeProps, type PortemonneeProps, portemonneeSchema, portemonneeTotal } from "../portemonnee/schema";
 
+import { G1Compositions } from "../navi-seintje/Compositions";
+import { G3Compositions } from "../wolkje/Compositions";
+import { G9Compositions } from "../zacht-seintje/Compositions";
+import { G12Compositions } from "../domino/Compositions";
+import { G4Compositions } from "../prijskaartje/Compositions";
+import { G6Compositions } from "../plantje/Compositions";
+import { G8Compositions } from "../jongleren/Compositions";
+import { G11Compositions } from "../vanaf-nu-zelf/Compositions";
+import { C1Compositions } from "../samen-instellen/Compositions";
+import { C2Compositions } from "../de-brug/Compositions";
+import { C3Compositions } from "../demo-organisaties/Compositions";
+
 // Campagne "Rustig op tijd" (PM-151). One Folder per video, Reel + Feed.
 
 const vliegtuigjeMetadata: CalculateMetadataFunction<VliegtuigjeProps> = ({ props }) => ({
@@ -138,5 +150,17 @@ export const RustigCompositions: React.FC = () => (
         height={1350}
       />
     </Folder>
+    {/* Batch B, C en D: elke video registreert zichzelf in src/<slug>/Compositions.tsx */}
+    <G1Compositions />
+    <G3Compositions />
+    <G9Compositions />
+    <G12Compositions />
+    <G4Compositions />
+    <G6Compositions />
+    <G8Compositions />
+    <G11Compositions />
+    <C1Compositions />
+    <C2Compositions />
+    <C3Compositions />
   </>
 );
