@@ -32,6 +32,7 @@ import { BriefAd } from "./brief-maker/BriefAd";
 import { type BriefProps, briefSchema, briefTotal, defaultBriefProps } from "./brief-maker/schema";
 import { PrivacyAd } from "./privacy/PrivacyAd";
 import { defaultPrivacyProps, type PrivacyProps, privacySchema, privacyTotal } from "./privacy/schema";
+import { RustigCompositions } from "./rustig/RustigRoot";
 import { type AdProps, adSchema, defaultAdProps, FPS, totalFrames } from "./schema";
 
 const adMetadata: CalculateMetadataFunction<AdProps> = ({ props }) => ({
@@ -289,5 +290,6 @@ export const RemotionRoot: React.FC = () => (
         height={1350}
       />
     </Folder>
+    <RustigCompositions />
   </>
 );

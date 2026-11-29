@@ -24,6 +24,15 @@ Advertentienamen voor Ads Manager staan tussen haakjes; de MP4's en covers in `r
 | W2 · warm | "Brief van de maker" ([`CONCEPT-W2.md`](./CONCEPT-W2.md)) (`BB_W2_Brief`, ook als static 4:5) | `BB-W2Brief-Reel` / `BB-W2Brief-Feed` | 9:16 / 4:5 | 15.0 s |
 <!-- campagne2612-rows -->
 
+### Campagne "Rustig op tijd" (PM-151, `adSafeZone` aan)
+
+Voor mensen die hun rekeningen (weer) zelf doen. Rustig en waardig: geen rood, geen prijs in beeld (behalve G4). Bestandsnamen in `renders/`: `BB_<Code>_<Naam>_reel.mp4`, `_feed.mp4`, `_cover.png`. Gedeelde onderdelen in `src/rustig/`.
+
+| Code | Concept | Composition | Size | Length |
+|---|---|---|---|---|
+| G10 · warm | "Doorsturen. Buddy onthoudt de rest." ([`CONCEPT-G10.md`](./CONCEPT-G10.md)) (`BB_G10_Vliegtuigje`) | `BB-G10Vliegtuigje-Reel` / `BB-G10Vliegtuigje-Feed` | 9:16 / 4:5 | 15.2 s |
+<!-- rustig-rows -->
+
 **adSafeZone** (prop in deze concepten, default aan): in een betaalde Reel legt Meta de CTA-knop en de advertentietekst over de onderkant van het beeld. Met `adSafeZone` aan blijven koppen, bedragen en de knop in 9:16 tussen y=280 en y=1250. Zet hem uit voor een organische Reel. De Feed-versie verandert niet.
 
 All run at 30 fps. Finished preview renders are in [`renders/`](./renders). Each concept file also has its voice-over script (ElevenLabs) and Instagram caption.
@@ -85,6 +94,9 @@ npm run still:zo-werkt-het       # W1 cover → out/BB-W1ZoWerkt-Reel-cover.png
 npm run render:brief-maker       # W2 → out/BB-W2Brief-Reel.mp4     (9:16)
 npm run render:brief-maker:feed  # W2 → out/BB-W2Brief-Feed.mp4     (4:5)
 npm run still:brief-maker:static # W2 static 4:5 → out/BB-W2Brief-Static.png
+npm run render:vliegtuigje       # G10 → out/BB-G10Vliegtuigje-Reel.mp4 (9:16)
+npm run render:vliegtuigje:feed  # G10 → out/BB-G10Vliegtuigje-Feed.mp4 (4:5)
+npm run still:vliegtuigje        # G10 cover → out/BB-G10Vliegtuigje-Reel-cover.png
 npm run render:all             # everything
 npm run still                  # concept 1 cover → out/BB-Ad-Reel-cover.png
 npm run still:countdown        # concept 2 cover → out/BB-Countdown-Reel-cover.png
@@ -110,6 +122,8 @@ src/
   lib/                animation helpers, layout per format (+ opt-in AdSafeZoneProvider), palette,
                       transitions: focusPull, blinds, rollCut, doors, sheetUp (all plain CSS)
   achteraf-bf/ twaalf-52/ eigen-huis/ zo-werkt-het/ brief-maker/   Meta-campagne 2612: K1, K2, K3, W1, W2
+  rustig/             campagne "Rustig op tijd": gedeelde onderdelen + RustigRoot (alle composities)
+  <slug>/             Campagne Rustig op tijd: één map per video (zie tabel)
 public/fonts/         Space Grotesk + Geist (SIL OFL, bundled so renders work offline)
 ```
 
