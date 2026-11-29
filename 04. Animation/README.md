@@ -44,6 +44,7 @@ Voor mensen die hun rekeningen (weer) zelf doen. Rustig en waardig: geen rood, g
 | C1 · organisch | "Samen instellen. Eén kop koffie." ([`CONCEPT-C1.md`](./CONCEPT-C1.md)) (`BB_C1_SamenInstellen`) | `BB-C1SamenInstellen-Reel` / `-Feed` / `-Square` | 9:16 / 4:5 / 1:1 | 15.0 s |
 | C2 · organisch | "De brug" ([`CONCEPT-C2.md`](./CONCEPT-C2.md)) (`BB_C2_DeBrug`) | `BB-C2DeBrug-Reel` / `-Feed` / `-Wide` | 9:16 / 4:5 / 16:9 | 14.0 s |
 | G8 · koud | "Leg ze neer. Buddy houdt ze vast." ([`CONCEPT-G8.md`](./CONCEPT-G8.md)) (`BB_G8_Jongleren`) | `BB-G8Jongleren-Reel` / `BB-G8Jongleren-Feed` | 9:16 / 4:5 | 13.6 s |
+| C3 · organisaties | "Demo voor organisaties" ([`CONCEPT-C3.md`](./CONCEPT-C3.md)) (`BB_C3_Demo`) | `BB-C3Demo-Wide` / `BB-C3Demo-Reel` | 16:9 / 9:16 | 59.7 s |
 <!-- rustig-rows -->
 
 **adSafeZone** (prop in deze concepten, default aan): in een betaalde Reel legt Meta de CTA-knop en de advertentietekst over de onderkant van het beeld. Met `adSafeZone` aan blijven koppen, bedragen en de knop in 9:16 tussen y=280 en y=1250. Zet hem uit voor een organische Reel. De Feed-versie verandert niet.
@@ -149,6 +150,8 @@ npm run still:de-brug            # C2 cover → out/BB-C2DeBrug-Reel-cover.png
 npm run render:jongleren         # G8 → out/BB-G8Jongleren-Reel.mp4 (9:16)
 npm run render:jongleren:feed    # G8 → out/BB-G8Jongleren-Feed.mp4 (4:5)
 npm run still:jongleren          # G8 cover → out/BB-G8Jongleren-Reel-cover.png
+npm run render:demo-organisaties # C3 → out/BB-C3Demo-Wide.mp4 (16:9)
+npm run render:demo-organisaties:reel # C3 → out/BB-C3Demo-Reel.mp4 (9:16)
 npm run render:all             # everything
 npm run still                  # concept 1 cover → out/BB-Ad-Reel-cover.png
 npm run still:countdown        # concept 2 cover → out/BB-Countdown-Reel-cover.png
