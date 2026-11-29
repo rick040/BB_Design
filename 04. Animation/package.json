@@ -28,7 +28,9 @@
     "render:draaiknop:feed": "remotion render BB-G2Draaiknop-Feed out/BB-G2Draaiknop-Feed.mp4",
     "render:verjaardagskalender": "remotion render BB-G7Verjaardag-Reel out/BB-G7Verjaardag-Reel.mp4",
     "render:verjaardagskalender:feed": "remotion render BB-G7Verjaardag-Feed out/BB-G7Verjaardag-Feed.mp4",
-    "render:all": "npm run render && npm run render:feed && npm run render:countdown && npm run render:countdown:feed && npm run render:privacy && npm run render:privacy:feed && npm run render:boemerang && npm run render:achteraf-bf && npm run render:achteraf-bf:feed && npm run render:twaalf-52 && npm run render:twaalf-52:feed && npm run render:eigen-huis && npm run render:eigen-huis:feed && npm run render:zo-werkt-het && npm run render:zo-werkt-het:feed && npm run render:brief-maker && npm run render:brief-maker:feed && npm run render:vliegtuigje && npm run render:vliegtuigje:feed && npm run render:draaiknop && npm run render:draaiknop:feed && npm run render:verjaardagskalender && npm run render:verjaardagskalender:feed",
+    "render:portemonnee": "remotion render BB-G5Portemonnee-Reel out/BB-G5Portemonnee-Reel.mp4",
+    "render:portemonnee:feed": "remotion render BB-G5Portemonnee-Feed out/BB-G5Portemonnee-Feed.mp4",
+    "render:all": "npm run render && npm run render:feed && npm run render:countdown && npm run render:countdown:feed && npm run render:privacy && npm run render:privacy:feed && npm run render:boemerang && npm run render:achteraf-bf && npm run render:achteraf-bf:feed && npm run render:twaalf-52 && npm run render:twaalf-52:feed && npm run render:eigen-huis && npm run render:eigen-huis:feed && npm run render:zo-werkt-het && npm run render:zo-werkt-het:feed && npm run render:brief-maker && npm run render:brief-maker:feed && npm run render:vliegtuigje && npm run render:vliegtuigje:feed && npm run render:draaiknop && npm run render:draaiknop:feed && npm run render:verjaardagskalender && npm run render:verjaardagskalender:feed && npm run render:portemonnee && npm run render:portemonnee:feed",
     "still": "remotion still BB-Ad-Reel out/BB-Ad-Reel-cover.png --frame=72",
     "still:countdown": "remotion still BB-Countdown-Reel out/BB-Countdown-Reel-cover.png --frame=66",
     "still:privacy": "remotion still BB-Privacy-Reel out/BB-Privacy-Reel-cover.png --frame=78",
@@ -41,7 +43,8 @@
     "typecheck": "tsc --noEmit",
     "still:vliegtuigje": "remotion still BB-G10Vliegtuigje-Reel out/BB-G10Vliegtuigje-Reel-cover.png --frame=40",
     "still:draaiknop": "remotion still BB-G2Draaiknop-Reel out/BB-G2Draaiknop-Reel-cover.png --frame=40",
-    "still:verjaardagskalender": "remotion still BB-G7Verjaardag-Reel out/BB-G7Verjaardag-Reel-cover.png --frame=50"
+    "still:verjaardagskalender": "remotion still BB-G7Verjaardag-Reel out/BB-G7Verjaardag-Reel-cover.png --frame=50",
+    "still:portemonnee": "remotion still BB-G5Portemonnee-Reel out/BB-G5Portemonnee-Reel-cover.png --frame=45"
   },
   "dependencies": {
     "@remotion/cli": "4.0.534",
