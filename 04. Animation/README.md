@@ -40,6 +40,9 @@ Voor mensen die hun rekeningen (weer) zelf doen. Rustig en waardig: geen rood, g
 | G6 · organisch | "Seintje. Betalen. Weer een maand." ([`CONCEPT-G6.md`](./CONCEPT-G6.md)) (`BB_G6_Plantje`) | `BB-G6Plantje-Reel` / `BB-G6Plantje-Feed` | 9:16 / 4:5 | 14.0 s |
 | G9 · koud | "Een zacht seintje. Op tijd." ([`CONCEPT-G9.md`](./CONCEPT-G9.md)) (`BB_G9_ZachtSeintje`) | `BB-G9ZachtSeintje-Reel` / `BB-G9ZachtSeintje-Feed` | 9:16 / 4:5 | 12.2 s |
 | G12 · koud | "Zie hem op tijd aankomen" ([`CONCEPT-G12.md`](./CONCEPT-G12.md)) (`BB_G12_Domino`) | `BB-G12Domino-Reel` / `BB-G12Domino-Feed` | 9:16 / 4:5 | 11.9 s |
+| G11 · koud | "Zelf doen. Niet alles zelf onthouden." ([`CONCEPT-G11.md`](./CONCEPT-G11.md)) (`BB_G11_VanafNuZelf`) | `BB-G11VanafNuZelf-Reel` / `BB-G11VanafNuZelf-Feed` | 9:16 / 4:5 | 15.0 s |
+| C1 · organisch | "Samen instellen. Eén kop koffie." ([`CONCEPT-C1.md`](./CONCEPT-C1.md)) (`BB_C1_SamenInstellen`) | `BB-C1SamenInstellen-Reel` / `-Feed` / `-Square` | 9:16 / 4:5 / 1:1 | 15.0 s |
+| C2 · organisch | "De brug" ([`CONCEPT-C2.md`](./CONCEPT-C2.md)) (`BB_C2_DeBrug`) | `BB-C2DeBrug-Reel` / `-Feed` / `-Wide` | 9:16 / 4:5 / 16:9 | 14.0 s |
 <!-- rustig-rows -->
 
 **adSafeZone** (prop in deze concepten, default aan): in een betaalde Reel legt Meta de CTA-knop en de advertentietekst over de onderkant van het beeld. Met `adSafeZone` aan blijven koppen, bedragen en de knop in 9:16 tussen y=280 en y=1250. Zet hem uit voor een organische Reel. De Feed-versie verandert niet.
@@ -133,6 +136,15 @@ npm run still:zacht-seintje      # G9 cover → out/BB-G9ZachtSeintje-Reel-cover
 npm run render:domino            # G12 → out/BB-G12Domino-Reel.mp4 (9:16)
 npm run render:domino:feed       # G12 → out/BB-G12Domino-Feed.mp4 (4:5)
 npm run still:domino             # G12 cover → out/BB-G12Domino-Reel-cover.png
+npm run render:vanaf-nu-zelf     # G11 → out/BB-G11VanafNuZelf-Reel.mp4 (9:16)
+npm run render:vanaf-nu-zelf:feed # G11 → out/BB-G11VanafNuZelf-Feed.mp4 (4:5)
+npm run still:vanaf-nu-zelf      # G11 cover → out/BB-G11VanafNuZelf-Reel-cover.png
+npm run render:samen-instellen   # C1 → out/BB-C1SamenInstellen-Reel.mp4 (9:16)
+npm run render:samen-instellen:feed # C1 → out/BB-C1SamenInstellen-Feed.mp4 (4:5)
+npm run still:samen-instellen    # C1 cover → out/BB-C1SamenInstellen-Reel-cover.png
+npm run render:de-brug           # C2 → out/BB-C2DeBrug-Reel.mp4 (9:16)
+npm run render:de-brug:feed      # C2 → out/BB-C2DeBrug-Feed.mp4 (4:5)
+npm run still:de-brug            # C2 cover → out/BB-C2DeBrug-Reel-cover.png
 npm run render:all             # everything
 npm run still                  # concept 1 cover → out/BB-Ad-Reel-cover.png
 npm run still:countdown        # concept 2 cover → out/BB-Countdown-Reel-cover.png
