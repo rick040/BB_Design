@@ -24,7 +24,9 @@
     "render:brief-maker:feed": "remotion render BB-W2Brief-Feed out/BB-W2Brief-Feed.mp4",
     "render:vliegtuigje": "remotion render BB-G10Vliegtuigje-Reel out/BB-G10Vliegtuigje-Reel.mp4",
     "render:vliegtuigje:feed": "remotion render BB-G10Vliegtuigje-Feed out/BB-G10Vliegtuigje-Feed.mp4",
-    "render:all": "npm run render && npm run render:feed && npm run render:countdown && npm run render:countdown:feed && npm run render:privacy && npm run render:privacy:feed && npm run render:boemerang && npm run render:achteraf-bf && npm run render:achteraf-bf:feed && npm run render:twaalf-52 && npm run render:twaalf-52:feed && npm run render:eigen-huis && npm run render:eigen-huis:feed && npm run render:zo-werkt-het && npm run render:zo-werkt-het:feed && npm run render:brief-maker && npm run render:brief-maker:feed && npm run render:vliegtuigje && npm run render:vliegtuigje:feed",
+    "render:draaiknop": "remotion render BB-G2Draaiknop-Reel out/BB-G2Draaiknop-Reel.mp4",
+    "render:draaiknop:feed": "remotion render BB-G2Draaiknop-Feed out/BB-G2Draaiknop-Feed.mp4",
+    "render:all": "npm run render && npm run render:feed && npm run render:countdown && npm run render:countdown:feed && npm run render:privacy && npm run render:privacy:feed && npm run render:boemerang && npm run render:achteraf-bf && npm run render:achteraf-bf:feed && npm run render:twaalf-52 && npm run render:twaalf-52:feed && npm run render:eigen-huis && npm run render:eigen-huis:feed && npm run render:zo-werkt-het && npm run render:zo-werkt-het:feed && npm run render:brief-maker && npm run render:brief-maker:feed && npm run render:vliegtuigje && npm run render:vliegtuigje:feed && npm run render:draaiknop && npm run render:draaiknop:feed",
     "still": "remotion still BB-Ad-Reel out/BB-Ad-Reel-cover.png --frame=72",
     "still:countdown": "remotion still BB-Countdown-Reel out/BB-Countdown-Reel-cover.png --frame=66",
     "still:privacy": "remotion still BB-Privacy-Reel out/BB-Privacy-Reel-cover.png --frame=78",
@@ -35,7 +37,8 @@
     "still:brief-maker": "remotion still BB-W2Brief-Reel out/BB-W2Brief-Reel-cover.png --frame=0",
     "still:brief-maker:static": "remotion still BB-W2Brief-Feed out/BB-W2Brief-Static.png --frame=384",
     "typecheck": "tsc --noEmit",
-    "still:vliegtuigje": "remotion still BB-G10Vliegtuigje-Reel out/BB-G10Vliegtuigje-Reel-cover.png --frame=40"
+    "still:vliegtuigje": "remotion still BB-G10Vliegtuigje-Reel out/BB-G10Vliegtuigje-Reel-cover.png --frame=40",
+    "still:draaiknop": "remotion still BB-G2Draaiknop-Reel out/BB-G2Draaiknop-Reel-cover.png --frame=40"
   },
   "dependencies": {
     "@remotion/cli": "4.0.534",

@@ -31,6 +31,7 @@ Voor mensen die hun rekeningen (weer) zelf doen. Rustig en waardig: geen rood, g
 | Code | Concept | Composition | Size | Length |
 |---|---|---|---|---|
 | G10 · warm | "Doorsturen. Buddy onthoudt de rest." ([`CONCEPT-G10.md`](./CONCEPT-G10.md)) (`BB_G10_Vliegtuigje`) | `BB-G10Vliegtuigje-Reel` / `BB-G10Vliegtuigje-Feed` | 9:16 / 4:5 | 15.2 s |
+| G2 · warm | "Zo vroeg als jij wilt" ([`CONCEPT-G2.md`](./CONCEPT-G2.md)) (`BB_G2_Draaiknop`) | `BB-G2Draaiknop-Reel` / `BB-G2Draaiknop-Feed` | 9:16 / 4:5 | 11.8 s |
 <!-- rustig-rows -->
 
 **adSafeZone** (prop in deze concepten, default aan): in een betaalde Reel legt Meta de CTA-knop en de advertentietekst over de onderkant van het beeld. Met `adSafeZone` aan blijven koppen, bedragen en de knop in 9:16 tussen y=280 en y=1250. Zet hem uit voor een organische Reel. De Feed-versie verandert niet.
@@ -97,6 +98,9 @@ npm run still:brief-maker:static # W2 static 4:5 → out/BB-W2Brief-Static.png
 npm run render:vliegtuigje       # G10 → out/BB-G10Vliegtuigje-Reel.mp4 (9:16)
 npm run render:vliegtuigje:feed  # G10 → out/BB-G10Vliegtuigje-Feed.mp4 (4:5)
 npm run still:vliegtuigje        # G10 cover → out/BB-G10Vliegtuigje-Reel-cover.png
+npm run render:draaiknop         # G2 → out/BB-G2Draaiknop-Reel.mp4 (9:16)
+npm run render:draaiknop:feed    # G2 → out/BB-G2Draaiknop-Feed.mp4 (4:5)
+npm run still:draaiknop          # G2 cover → out/BB-G2Draaiknop-Reel-cover.png
 npm run render:all             # everything
 npm run still                  # concept 1 cover → out/BB-Ad-Reel-cover.png
 npm run still:countdown        # concept 2 cover → out/BB-Countdown-Reel-cover.png
