@@ -1,7 +1,7 @@
 <!-- ===================== START KOPIEREN VANAF HIER ===================== -->
 <!--
   BETAALBUDDY ONBOARDING v5.4 (29 nov 2026), gebouwd op v5.3
-  v5.4: vertrouwen en de kleine lettertjes. Bij de betaalknop staat nu in een duidelijk vak dat Mollie en de
+  v5.4: vertrouwen en de kleine lettertjes. Betaalmethodes: alleen iDEAL | Wero, PayPal en Bancontact. Bij de betaalknop staat nu in een duidelijk vak dat Mollie en de
         bank PRJCT Agency als ontvanger tonen, en dat dat het bedrijf achter Betaalbuddy is. Onderaan elke
         pagina een footer: betaalmethodes als iconen, wie erachter zit (PRJCT Agency, KvK), geld terug en
         bedenktijd, opzeggen, privacy, prijzen incl. btw en links naar voorwaarden en privacyverklaring.
@@ -309,11 +309,11 @@
 #bb-ob .bb-paylogos li{height:30px;min-width:48px;padding:0 9px;border:1px solid var(--bb-line);border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;letter-spacing:-.01em;color:#111827;white-space:nowrap}
 #bb-ob .bb-paylogos svg{display:block}
 #bb-ob .bb-pl-ideal b{color:#CC0066}
-#bb-ob .bb-pl-wero{background:#FFF100!important;border-color:#F0E000!important;color:#111!important}
+#bb-ob .bb-pl-wero{background:#FFF100;color:#111;border-radius:4px;padding:1px 5px;font-weight:700}
+#bb-ob .bb-pl-sep{color:#9AA1AD;font-weight:400}
 #bb-ob .bb-pl-paypal{color:#003087!important}
 #bb-ob .bb-pl-paypal i{font-style:normal;color:#0070E0}
 #bb-ob .bb-pl-bancontact{color:#005498!important}
-#bb-ob .bb-pl-visa{color:#1A1F71!important;font-style:italic;font-size:13px!important;letter-spacing:.02em!important}
 #bb-ob .bb-secure{display:flex;align-items:center;gap:6px;color:#3B4250}
 #bb-ob .bb-who{background:var(--bb-card);border:1px solid var(--bb-line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 #bb-ob .bb-facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -591,15 +591,10 @@
     <footer class="bb-foot" aria-label="Over betalen, voorwaarden en privacy">
       <div class="bb-foot-pay">
         <h2>Veilig betalen via Mollie</h2>
-        <!-- CHECK: laat alleen staan wat in Mollie-formulier 141 echt aanstaat -->
-        <ul class="bb-paylogos" aria-label="Betaalmethodes">
-          <li class="bb-pl-ideal" aria-label="iDEAL"><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><rect x="0.5" y="0.5" width="17" height="15" rx="2.5" fill="#fff" stroke="#111" /><rect x="3" y="6.5" width="2.4" height="6" fill="#111"/><circle cx="4.2" cy="4.4" r="1.3" fill="#111"/><path d="M7 3.5h3.2c2.6 0 4 1.6 4 4.5s-1.4 4.5-4 4.5H7z" fill="#CC0066"/></svg><span>i<b>DEAL</b></span></li>
-          <li class="bb-pl-wero" aria-label="Wero">wero</li>
+        <ul class="bb-paylogos" aria-label="Betaalmethodes: iDEAL | Wero, PayPal, Bancontact">
+          <li class="bb-pl-ideal" aria-label="iDEAL | Wero"><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><rect x="0.5" y="0.5" width="17" height="15" rx="2.5" fill="#fff" stroke="#111" /><rect x="3" y="6.5" width="2.4" height="6" fill="#111"/><circle cx="4.2" cy="4.4" r="1.3" fill="#111"/><path d="M7 3.5h3.2c2.6 0 4 1.6 4 4.5s-1.4 4.5-4 4.5H7z" fill="#CC0066"/></svg><span>i<b>DEAL</b></span><span class="bb-pl-sep" aria-hidden="true">|</span><span class="bb-pl-wero">wero</span></li>
           <li class="bb-pl-paypal" aria-label="PayPal"><span>Pay<i>Pal</i></span></li>
           <li class="bb-pl-bancontact" aria-label="Bancontact"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 2h9l-3 8H1z" fill="#1E3764"/><path d="M12 2h9v8h-12z" fill="#FFD800"/></svg>Bancontact</li>
-          <li aria-label="Apple Pay"><svg width="12" height="14" viewBox="0 0 17 20" aria-hidden="true"><path fill="#111" d="M14.1 10.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C3.8 5 2.2 6 1.3 7.6c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.6 1-1.4 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.8-4.5zM11.6 3.3c.7-.9 1.2-2 1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3.1-1.5z"/></svg>Pay</li>
-          <li class="bb-pl-visa" aria-label="Visa">VISA</li>
-          <li aria-label="Mastercard"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><circle cx="9" cy="8" r="7" fill="#EB001B"/><circle cx="17" cy="8" r="7" fill="#F79E1B"/><path d="M13 2.3a7 7 0 0 1 0 11.4 7 7 0 0 1 0-11.4z" fill="#FF5F00"/></svg></li>
         </ul>
         <p class="bb-secure"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Je betaalt in de beveiligde omgeving van Mollie of je eigen bank. Wij zien je bankgegevens niet.</p>
       </div>
@@ -778,13 +773,11 @@ function bbStart() {
     // Regel boven de betaalknop, omdat Mollie PRJCT Agency als ontvanger toont.
     // Mag HTML bevatten (alleen eigen tekst). Leeg laten om te verbergen.
     payee: 'Bij Mollie en op je bankafschrift staat <b>PRJCT Agency</b> als ontvanger. Dat is het bedrijf achter Betaalbuddy, dus dat klopt.',
-    // Betaalmethodes: alleen getoond als het Mollie-formulier ze echt aanbiedt. Apple Pay alleen op Apple-apparaten.
+    // Betaalmethodes die Betaalbuddy accepteert (v5.4). Alleen getoond als het Mollie-formulier ze echt aanbiedt.
     methods: [
       { key: 'ideal', label: 'iDEAL | Wero', words: ['ideal', 'wero'] },
       { key: 'paypal', label: 'PayPal', words: ['paypal'] },
-      { key: 'bancontact', label: 'Bancontact', words: ['bancontact'] },
-      { key: 'applepay', label: 'Apple Pay', words: ['apple'] },
-      { key: 'card', label: 'Kaart', words: ['creditcard', 'credit card', 'kaart', 'card'] }
+      { key: 'bancontact', label: 'Bancontact', words: ['bancontact'] }
     ],
     // Betaallogo's onder de betaalknop (als het formulier zelf geen keuze laat zien)
     payPills: ['iDEAL | Wero', 'PayPal', 'Bancontact'],
