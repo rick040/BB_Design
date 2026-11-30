@@ -105,6 +105,32 @@ Alleen als de CAC in fase 2 twee maanden op rij op €12 of lager bleef.
   boodschap.
 - **Remmen:** CAC 4 weken boven €15, dan een fase terug.
 
+## Doelgroepen testen: via de advertentie, niet via de targeting
+
+Groepen als mensen met ADHD of mensen in een schuldtraject kun je bij Meta niet apart targeten:
+interesses over gezondheid en financiële situatie zijn grotendeels weggehaald, en een advertentie
+mag niet zeggen of suggereren dat de kijker zo'n kenmerk heeft ("Heb jij ADHD?", "Zit je in de
+schulden?"). Met €4 per dag levert opsplitsen in losse advertentiesets ook geen betrouwbare uitslag
+op: elke set krijgt te weinig geld om de leerfase uit te komen.
+
+Daarom: één brede advertentieset, en elke advertentie spreekt één groep aan met een eigen hoek.
+Meta zoekt zelf wie erop reageert. Per `utm_content` zie je in Mollie welke hoek klanten oplevert.
+
+| Groep | Hoek in de advertentie (zonder de groep te benoemen) | Advertentie |
+|---|---|---|
+| Starters, op jezelf wonen | Zeven nieuwe rekeningen na één huurcontract | K3 |
+| Bang voor kosten | Rekening van €12 kan €52 worden | K2 |
+| Weer zelf betalen na een traject | Rust, regie, jij kiest wanneer | G1, G7 (reserve G3, G5, G9, G12) |
+| Vol hoofd, uitstellen, vergeten (o.a. ADHD) | "Niet vergeten, je hoofd zat gewoon vol"; geen wilskracht nodig | Nog te maken |
+
+Bereik bij deze groepen verder via wat wel mag:
+- ADHD: creators en coaches die zelf over ADHD praten, met een eigen code; organisch.
+- Schuldtraject: via coaches en organisaties (het gemeentenspoor) en de Geldfit-regel in captions.
+
+Een echte A/B-test (Meta-experiment) pas in fase 2, in de test-advertentieset: twee hoeken tegen
+elkaar, elk minstens €100, uitslag op kosten per Initiate checkout. Leeftijd (21–30 tegen 31–55) mag
+wel als aparte test.
+
 ## Regels die altijd gelden
 
 - Spreek de kijker nooit aan op zijn financiële situatie ("heb jij schulden?"). Meta keurt dat
