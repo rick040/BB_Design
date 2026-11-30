@@ -3,18 +3,18 @@
 .tpl{background:#013bff;padding:10px 10px 0}.tpl div{max-width:1120px;margin:0 auto;height:60px;background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#9aa1ad;font-size:13px}
 .tplf{background:#0026a8;color:#b6c7ff;text-align:center;padding:40px 16px;font-size:13px}</style></head><body>
 <div class="tpl"><div>Header van je Oxygen-template</div></div>
-<div class="ct-code-block" style="display:flex;width:auto"><!-- ===================== BETAALBUDDY VOOR GEMEENTEN v1 (29 nov 2026) =====================
+<div class="ct-code-block" style="display:flex;width:auto"><!-- ===================== BETAALBUDDY VOOR GEMEENTEN v1.1 (30 nov 2026) =====================
   Eén Oxygen Code Block (HTML-tab) op betaalbuddy.nl/betaalbuddy-voor-gemeenten/, tussen header en footer van de template.
   Alles staat onder #bb-gem. Eigen CSS, geen Tailwind. Klikken via data-bb-* attributen.
 
   Inhoud: letterlijk uit "Betaalbuddy voor gemeenten: inhoud landingspagina" (Docs, 29 nov 2026).
-  Tekst tussen [haken] staat er bewust zichtbaar in (gele markering): invullen of bevestigen vóór livegang.
+  Laatste update 30 nov 2026: geen interne notities meer zichtbaar, geen prijs op de pagina.
 
   Instellen (onderaan in het script, BB_GEM_CONFIG):
   - meeting: link voor "Plan een kennismaking". Standaard een mail aan rick@prjct.agency met onderwerp
     "Kennismaking Betaalbuddy". Vervang door je Calendly- of Bookings-link als je die gebruikt.
   - onepager: URL van Betaalbuddy-onepager-gemeenten.pdf uit de mediabibliotheek. Leeg = de pdf-knoppen
-    tonen "[pdf-link invullen]".
+    worden verborgen.
 
   Meten: dataLayer-event gem_cta met place (hero, test, contact) en type (gesprek, pdf, mail).
   Schema: FAQPage (blok 10) en Organization (PRJCT Agency, KvK 89078802) staan onderaan als JSON-LD.
@@ -452,9 +452,10 @@
       a.setAttribute('href', url);
       if (/^mailto:|^tel:/.test(url)) { a.removeAttribute('target'); a.removeAttribute('rel'); }
     } else if (key === 'onepager') {
-      var ph = document.createElement('span'); ph.className = 'ph'; ph.textContent = '[pdf-link invullen]';
-      a.appendChild(document.createTextNode(' ')); a.appendChild(ph);
-      a.removeAttribute('target');
+      /* Nog geen pdf: knop verbergen, ook het puntje ervoor */
+      var prev = a.previousElementSibling;
+      if (prev && prev.textContent.trim() === '·') prev.style.display = 'none';
+      a.style.display = 'none';
     }
   });
 
