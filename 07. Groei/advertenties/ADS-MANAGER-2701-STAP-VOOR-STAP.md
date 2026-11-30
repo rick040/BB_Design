@@ -74,7 +74,7 @@ dat niet nodig.
 | | Bestemming | Website, URL's zie tabel hieronder |
 | | Tracking | Pixel BetaalBuddy Data aan |
 
-Maak **4 advertenties** in deze advertentieset (dupliceer de eerste en vervang media, tekst en
+Maak **5 advertenties** in deze advertentieset (dupliceer de eerste en vervang media, tekst en
 URL).
 
 ### Advertenties koud
@@ -116,6 +116,14 @@ URL).
 - Beschrijving: *Buddy, €3,49 per maand*
 - Knop: **Meer informatie**
 - URL: `https://betaalbuddy.nl/start-met-betaalbuddy/?utm_source=meta&utm_medium=paid_social&utm_campaign=bb_koud_2701&utm_content=g7_verjaardag`
+
+**5. `BB_A1_VolHoofd`** · video `BB_A1_VolHoofd_reel.mp4` / `_feed.mp4` (zie `04. Animation/CONCEPT-A1.md`)
+- Primaire tekst: *Te veel tabbladen open in je hoofd? Stuur je rekening door. Buddy zet hem in je
+  agenda, jij kiest het seintje.*
+- Kop: *Eén tabblad minder in je hoofd*
+- Beschrijving: *Geen app. Geen bankkoppeling.*
+- Knop: **Meer informatie**
+- URL: `https://betaalbuddy.nl/start-met-betaalbuddy/?utm_source=meta&utm_medium=paid_social&utm_campaign=bb_koud_2701&utm_content=a1_volhoofd`
 
 Waarom geen `?try=1`: hier tel je betalende klanten. De gratis route is later een eigen test
 (zie stap 5).

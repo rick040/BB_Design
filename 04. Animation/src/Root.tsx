@@ -27,6 +27,8 @@ import {
   eigenHuisTotal,
 } from "./eigen-huis/schema";
 import { ZoWerktAd } from "./zo-werkt-het/ZoWerktAd";
+import { VolHoofdAd } from "./vol-hoofd/VolHoofdAd";
+import { defaultVolHoofdProps, type VolHoofdProps, volHoofdSchema, volHoofdTotal } from "./vol-hoofd/schema";
 import { defaultZoWerktProps, type ZoWerktProps, zoWerktSchema, zoWerktTotal } from "./zo-werkt-het/schema";
 import { BriefAd } from "./brief-maker/BriefAd";
 import { type BriefProps, briefSchema, briefTotal, defaultBriefProps } from "./brief-maker/schema";
@@ -61,6 +63,10 @@ const eigenHuisMetadata: CalculateMetadataFunction<EigenHuisProps> = ({ props })
 
 const zoWerktMetadata: CalculateMetadataFunction<ZoWerktProps> = ({ props }) => ({
   durationInFrames: zoWerktTotal(props.timing),
+});
+
+const volHoofdMetadata: CalculateMetadataFunction<VolHoofdProps> = ({ props }) => ({
+  durationInFrames: volHoofdTotal(props.timing),
 });
 
 const briefMetadata: CalculateMetadataFunction<BriefProps> = ({ props }) => ({
@@ -259,6 +265,32 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={defaultZoWerktProps}
         calculateMetadata={zoWerktMetadata}
         durationInFrames={zoWerktTotal(defaultZoWerktProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+    </Folder>
+
+    {/* Campagne 2701 · A1 "Vol hoofd" (CONCEPT-A1.md) */}
+    <Folder name="Campagne2701-A1-VolHoofd">
+      <Composition
+        id="BB-A1VolHoofd-Reel"
+        component={VolHoofdAd}
+        schema={volHoofdSchema}
+        defaultProps={defaultVolHoofdProps}
+        calculateMetadata={volHoofdMetadata}
+        durationInFrames={volHoofdTotal(defaultVolHoofdProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BB-A1VolHoofd-Feed"
+        component={VolHoofdAd}
+        schema={volHoofdSchema}
+        defaultProps={defaultVolHoofdProps}
+        calculateMetadata={volHoofdMetadata}
+        durationInFrames={volHoofdTotal(defaultVolHoofdProps.timing)}
         fps={FPS}
         width={1080}
         height={1350}
