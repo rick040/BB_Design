@@ -196,8 +196,9 @@ Handig: maak in Ads Manager een kolomset **BB Wekelijks** met precies deze kolom
 
 **Elke twee weken (koud):** de advertentie met de hoogste kosten per Initiate checkout uitzetten
 als hij minstens €15 heeft uitgegeven, en er één nieuwe uit de conceptenbibliotheek bij zetten
-(kandidaten: concept 130 hand, 128 buizenpost, G5 portemonnee, G3 wolkje). Nooit meer dan 5
-tegelijk.
+(klaar in `renders/`: koud G5 portemonnee, G3 wolkje, G9 zacht seintje, G12 domino; warm G10
+vliegtuigje en G2 draaiknop). Nooit meer dan 5 tegelijk. Concepten 127 tot 130 staan nog op losse
+branches of als patch in Drive en zijn pas bruikbaar na het samenvoegen.
 
 **Automatische regels** (Ads Manager → Regels → Nieuwe regel), op de koude advertenties:
 - Uitgegeven ≥ €10 en 0 Initiate checkouts → advertentie uitzetten, melding sturen.
