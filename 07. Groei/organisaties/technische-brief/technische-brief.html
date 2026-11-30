@@ -1,0 +1,244 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Betaalbuddy technische brief</title><style>
+@font-face{font-family:SG;src:url("../../../04.%20Animation/public/fonts/SpaceGrotesk-Variable.woff2");font-weight:300 700}
+@font-face{font-family:Geist;src:url("../../../04.%20Animation/public/fonts/Geist-Variable.woff2");font-weight:100 900}
+@page{size:A4;margin:15mm 17mm 17mm}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--b:#013bff;--y:#ffce31;--ink:#0e1430;--mute:#5d6688;--line:#dfe4f2;--soft:#f3f5ff}
+body{font-family:Geist;color:var(--ink);font-size:10.2pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:SG;letter-spacing:-.03em;font-weight:500}
+h2{font-size:17pt;color:var(--b);margin:0 0 3mm}
+h3{font-size:11.5pt;margin:4mm 0 1.5mm;font-weight:600}
+p{margin:0 0 2.6mm}
+section{margin-bottom:6mm}
+table,.flow,.tiles,.contact,.no,li{break-inside:avoid}
+h2,h3{break-after:avoid}
+.num{font-family:SG;color:var(--b);font-weight:600;margin-right:2.5mm}
+.wm{font-family:SG;font-weight:700;letter-spacing:-.06em}
+.cover{background:var(--b);color:#fff;border-radius:5mm;padding:11mm 12mm 10mm;position:relative}
+.cover h1{font-size:30pt;line-height:1.02;margin-top:9mm}
+.cover .sub{font-size:12.5pt;color:#dfe6ff;margin-top:5mm;max-width:120mm}
+.cover .meta{margin-top:10mm;font-size:9pt;color:#b6c7ff}
+.cover .bud{position:absolute;right:12mm;top:16mm}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:7mm 0 7mm}
+.tile{background:var(--soft);border-radius:4mm;padding:4mm}
+.tile b{display:block;font-family:SG;font-size:12pt;color:var(--b);font-weight:600;letter-spacing:-.02em;margin-bottom:1.5mm;line-height:1.2}
+.tile span{font-size:8.8pt;color:var(--mute);line-height:1.35;display:block}
+table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:2mm 0 3mm}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:8.3pt;text-transform:uppercase;letter-spacing:.04em;padding:1.8mm 2mm;border-bottom:1.5px solid var(--ink)}
+td{padding:2mm;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.flow{display:flex;align-items:stretch;gap:0;margin:4mm 0 4mm}
+.st{flex:1;background:var(--soft);border-radius:3mm;padding:3mm;font-size:8.6pt;line-height:1.35}
+.st b{display:block;font-family:SG;font-size:10pt;color:var(--b);margin-bottom:.8mm}
+.st.y{background:#fff6d6}
+.ar{width:6mm;display:flex;align-items:center;justify-content:center;color:var(--b);font-weight:700}
+ul{margin:0 0 2.6mm 4.5mm}li{margin-bottom:1.2mm}
+.note{border-left:3px solid var(--y);background:#fffbea;padding:3mm 4mm;font-size:9.2pt;border-radius:0 3mm 3mm 0;margin:2mm 0 3mm}
+.no{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 6mm;font-size:9.2pt;margin-bottom:3mm}
+.no div::before{content:"✕";color:var(--b);font-weight:700;margin-right:2mm}
+.foot{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--mute);border-top:1px solid var(--line);padding-top:2.5mm}
+.contact{background:var(--b);color:#fff;border-radius:5mm;padding:7mm 8mm;display:flex;justify-content:space-between;align-items:center;gap:8mm}
+.contact h2{color:#fff} .contact p{color:#dfe6ff;margin:0}
+</style></head><body>
+
+<div class="page">
+  <div class="cover">
+    <div class="wm" style="font-size:20pt"><span style="color:#b6c7ff">betaal</span>buddy</div>
+    <h1>Technische brief<br>voor organisaties</h1>
+    <p class="sub">Hoe Betaalbuddy werkt, welke gegevens we bewaren en hoe lang, wie erbij kan, en welke diensten we gebruiken.</p>
+    <p class="meta">Versie 1.0 · december 2026 · PRJCT Agency, KvK 89078802, Geldrop</p>
+    <div class="bud"><svg width="120" id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464.69 506.36">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: #0046e2;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer_1">
+    <g>
+      <path class="cls-1" d="M196.66,288.64c66.71-12.11,101.71-55.41,117.98-116.76,73.03-13.14,144.94,50.85,149.65,131.87,6.68,115.03-70.87,199.8-186.16,201.88-67.22,1.21-134.49.66-201.73.13-45.07-.36-74.89-28.16-75.36-73.08C-.13,323.18-.4,213.65.68,104.15,1.16,55.47,28.08,24.42,75.78,11.47c55.01-14.93,109.72-17.97,162.91,7.26,56.92,27,67.02,77.99,64.48,133.09-2.11,45.74-37.48,63.69-74.33,77.97-39.19,15.19-39.33,14.82-32.17,58.86Z"/>
+      <ellipse class="cls-2" cx="96.67" cy="105.1" rx="38.08" ry="52.73"/>
+      <circle class="cls-1" cx="93.74" cy="146.11" r="17.58"/>
+      <ellipse class="cls-2" cx="213.85" cy="105.1" rx="38.08" ry="52.73"/>
+      <circle class="cls-1" cx="216.78" cy="146.11" r="17.58"/>
+    </g>
+  </g>
+</svg></div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><b>Geen bankkoppeling</b><span>Buddy ziet geen saldo, geen transacties en geen bankgegevens van de inwoner.</span></div>
+    <div class="tile"><b>Geen app, geen inlog</b><span>Alles gaat via mail en de eigen agenda. Er bestaan geen wachtwoorden.</span></div>
+    <div class="tile"><b>Geen AI</b><span>Rekeningen worden gelezen met vaste, controleerbare regels. Geen externe AI- of OCR-dienst.</span></div>
+    <div class="tile"><b>Opslag in de EU</b><span>De database staat in Frankfurt. De mail zelf wordt nergens opgeslagen.</span></div>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>In het kort</h2>
+    <p>Betaalbuddy helpt inwoners hun rekeningen op tijd te betalen. De inwoner stuurt een rekening door naar een eigen Buddy-adres. Buddy haalt het bedrag en de vervaldatum eruit, zet de rekening in de agenda van de inwoner en stuurt zeven en twee dagen voor de vervaldatum een herinnering. Een rekening op papier vult de inwoner zelf in via een persoonlijk formulier.</p>
+    <p>Het uitgangspunt is dat het systeem nooit meer weet dan nodig is om de rekeningen te tonen die nu openstaan. Dat is geen afspraak op papier: het zit in de opbouw van het systeem en het wordt bij elke wijziging automatisch getest.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>Hoe het werkt</h2>
+    <div class="flow">
+      <div class="st"><b>Inwoner</b>stuurt een rekening door naar het eigen Buddy-adres, of vult hem zelf in</div>
+      <div class="ar">→</div>
+      <div class="st"><b>Verwerking</b>in het werkgeheugen; alleen bedrag, datum en betaalgegevens blijven over</div>
+      <div class="ar">→</div>
+      <div class="st"><b>Database</b>alleen die velden, in Frankfurt (EU)</div>
+      <div class="ar">→</div>
+      <div class="st y"><b>Inwoner</b>agenda-item, herinneringsmails en een weekoverzicht</div>
+    </div>
+    <h3>Aanmelden via de organisatie</h3>
+    <ul>
+      <li>De organisatie krijgt een eigen activatiecode met een vast aantal plekken en een einddatum.</li>
+      <li>De coach geeft de code aan de inwoner. De inwoner mailt de code naar het startadres en bevestigt met één klik in de mail die terugkomt. Zonder die klik kan niemand het mailadres van een ander aanmelden.</li>
+      <li>Het aantal plekken wordt bij de aanvraag en bij de bevestiging gecontroleerd. De inwoner betaalt niets; de toegang loopt tot de einddatum van de organisatie.</li>
+      <li>Kan Buddy het bedrag of de datum niet met zekerheid lezen, dan zet het niets in de agenda en vraagt het de inwoner om het zelf door te geven. Een verkeerde datum in de agenda is erger dan geen datum.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="page">
+  <section>
+    <h2><span class="num">3</span>Welke gegevens we bewaren</h2>
+    <table>
+      <tr><th>Onderdeel</th><th>Wat er staat</th><th>Waarom</th></tr>
+      <tr><td>Profiel</td><td>Het mailadres van de inwoner, twee willekeurige sleutels (voor het doorstuuradres en de agendalink), tijdzone, taal, herinnerdagen, de koppeling met de organisatie en tot wanneer de toegang loopt.</td><td>Om herinneringen te sturen en de agenda te vullen.</td></tr>
+      <tr><td>Rekening</td><td>Naam van de afzender, bedrag, vervaldatum, factuurnummer, betalingskenmerk, rekeningnummer en betaallink van de afzender, status en een vingerafdruk (hash) van de mail om dubbele rekeningen te herkennen.</td><td>Om op het juiste moment te herinneren, met wat nodig is om te betalen.</td></tr>
+      <tr><td>Verzonden herinneringen</td><td>Welke herinnering bij welke rekening al verstuurd is.</td><td>Om niet twee keer dezelfde herinnering te sturen.</td></tr>
+      <tr><td>Tellers</td><td>Aantallen per dag, zonder verwijzing naar een persoon.</td><td>Om te zien of de dienst goed werkt.</td></tr>
+    </table>
+    <h3>Wat we nooit opslaan</h3>
+    <div class="no">
+      <div>De tekst, het onderwerp of de bijlagen van een mail</div>
+      <div>Naam, adres, BSN of geboortedatum</div>
+      <div>Banksaldo, transacties of het rekeningnummer van de inwoner</div>
+      <div>Een geschiedenis van betaalde rekeningen</div>
+      <div>Wachtwoorden (die bestaan niet)</div>
+      <div>Gegevens over het openen of lezen van mails</div>
+    </div>
+    <p>Er bestaat geen kolom in de database waar een mail in past. De doorgestuurde mail bestaat alleen even in het werkgeheugen van de server.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>Bewaartermijnen</h2>
+    <table>
+      <tr><th>Situatie</th><th>Wat er gebeurt</th></tr>
+      <tr><td>Doorgestuurde mail</td><td>Wordt niet opgeslagen. Alleen de velden uit hoofdstuk 3 blijven over.</td></tr>
+      <tr><td>Inwoner meldt "betaald"</td><td>De rekening wordt direct verwijderd, niet gearchiveerd.</td></tr>
+      <tr><td>Open rekening</td><td>Wordt 14 dagen na de vervaldatum verwijderd.</td></tr>
+      <tr><td>Rekening zonder datum</td><td>Wordt na 60 dagen verwijderd.</td></tr>
+      <tr><td>Inwoner stopt</td><td>Profiel en alle rekeningen worden direct verwijderd. De inwoner krijgt daar een bevestiging van.</td></tr>
+      <tr><td>Toegang loopt af</td><td>Na de einddatum volgt een maand waarin de inwoner nog kan verlengen. Daarna wordt het hele account verwijderd.</td></tr>
+      <tr><td>Bevestigingslink</td><td>Is 15 minuten geldig en wordt daarna verwijderd.</td></tr>
+    </table>
+    <p>Een dagelijkse opruimtaak voert dit uit. Verwijderen is echt verwijderen: er is geen prullenbak en geen archief.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>Wat de organisatie ziet</h2>
+    <p>De organisatie ziet alleen aantallen: aanmeldingen, stoppers, ingeplande rekeningen en verstuurde herinneringen, per periode. Die tellers verwijzen niet naar een persoon. Er is geen functie in het systeem die een mailadres, naam of rekening van een inwoner aan de organisatie teruggeeft.</p>
+    <p>Wil een coach weten hoe het met een inwoner gaat, dan vraagt de coach dat aan de inwoner. Betaalbuddy is geen volgsysteem.</p>
+  </section>
+</div>
+
+<div class="page">
+  <section style="break-before:page">
+    <h2><span class="num">6</span>Beveiliging</h2>
+    <ul>
+      <li><b>Ondertekende links.</b> Elke link in een mail (bevestigen, betaald melden, zelf invullen, gegevens bekijken of verwijderen) is cryptografisch ondertekend (HMAC) en heeft een verlooptijd. Een aangepaste of verlopen link werkt niet.</li>
+      <li><b>Geen inlog.</b> Er zijn geen wachtwoorden die uitgelekt of geraden kunnen worden.</li>
+      <li><b>Eerst een knop, dan pas actie.</b> Een link uit een mail toont altijd eerst een pagina met een knop. Zo kan een virusscanner die links vooraf opent niet per ongeluk gegevens verwijderen of een rekening op betaald zetten.</li>
+      <li><b>Database dicht.</b> Op elke tabel staat rijbeveiliging (row-level security) die standaard alles weigert. Alleen de server heeft de sleutel; die staat nooit in een browser of app.</li>
+      <li><b>Versleutelde verbindingen.</b> Alle webverkeer gaat over HTTPS. De binnenkomende mailkoppeling is beveiligd met een geheim token.</li>
+      <li><b>Geen volgpixels.</b> Mails laden geen afbeeldingen of bestanden van een server. Een test faalt zodra dat wel gebeurt. We weten dus niet wie een mail opent.</li>
+      <li><b>Misbruikremmen.</b> Er kan per mailadres maar één aanmelding tegelijk lopen, met een dagplafond over alle aanmeldingen samen.</li>
+      <li><b>Automatische controle.</b> Bij elke wijziging draaien de tests, plus een controle die faalt zodra er code bijkomt die mailinhoud naar een AI- of OCR-dienst stuurt.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">7</span>Rechten van de inwoner</h2>
+    <ul>
+      <li><b>Inzage.</b> Onderaan elke mail staat een link naar een pagina die letterlijk laat zien wat er is opgeslagen, veld voor veld, met uitleg. Downloaden kan als JSON of CSV.</li>
+      <li><b>Verwijderen.</b> Een mail naar het stopadres, of één klik op de link onderaan elke mail, verwijdert alles direct.</li>
+      <li><b>Geen lock-in.</b> Er is niets te installeren of op te zeggen. Wie stopt, houdt zijn eigen mail en agenda.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">8</span>Diensten die we gebruiken</h2>
+    <table>
+      <tr><th>Dienst</th><th>Waarvoor</th><th>Slaat inwonergegevens op</th></tr>
+      <tr><td>Supabase</td><td>Database</td><td>Ja, alleen de velden uit hoofdstuk 3. Opslag in Frankfurt (EU), versleuteld.</td></tr>
+      <tr><td>Railway</td><td>De server die mail verwerkt en de pagina's toont</td><td>Nee. Verwerkt in het werkgeheugen.</td></tr>
+      <tr><td>Postmark</td><td>Mail ontvangen en versturen</td><td>Verwerkt berichten voor aflevering, volgens de eigen bewaartermijn van Postmark.</td></tr>
+      <tr><td>GitHub Actions</td><td>De dagelijkse taak voor herinneringen en opruimen</td><td>Nee. Draait de taak en slaat niets op.</td></tr>
+    </table>
+    <p>Railway, Postmark en GitHub zijn Amerikaanse bedrijven. Voor de start van een test stellen we samen een verwerkersovereenkomst op, met daarin alle subverwerkers en hun waarborgen. Inwoners die via een organisatie meedoen, betalen niets, dus er worden geen betaalgegevens verwerkt.</p>
+  </section>
+</div>
+
+<div class="page">
+  <section>
+    <h2><span class="num">9</span>Bewuste beperkingen</h2>
+    <p>Betaalbuddy is klein gehouden. Daar horen keuzes bij die we liever vooraf noemen:</p>
+    <ul>
+      <li><b>Minder automatische herkenning dan met AI.</b> Lukt het lezen niet zeker, dan krijgt de inwoner een vraag in plaats van een agenda-item.</li>
+      <li><b>Geen scans.</b> Een foto of scan van een papieren rekening wordt niet gelezen. De inwoner vult zo'n rekening zelf in: afzender, bedrag en vervaldatum.</li>
+      <li><b>Geen geschiedenis.</b> Wat betaald is, is weg. Betaalbuddy kan dus niet vertellen wat iemand vorige maand openstaan had.</li>
+      <li><b>Alleen mail.</b> Er zijn geen pushmeldingen of sms. De herinnering komt via mail en de eigen agenda.</li>
+      <li><b>Geen vervanging van begeleiding.</b> Betaalbuddy is een seintje, geen budgetbeheer en geen schuldhulp.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">10</span>De test</h2>
+    <ul>
+      <li>Ongeveer 10 inwoners, via een eigen activatiecode van jullie organisatie.</li>
+      <li>Kosteloos, zonder aanbesteding. Vooraf stellen we de verwerkersovereenkomst op.</li>
+      <li>Jullie coach krijgt een korte handleiding en kaartjes voor inwoners. We lopen het één keer samen door.</li>
+      <li>Elke maand een overzicht in aantallen. Aan het eind evalueren we samen.</li>
+    </ul>
+  </section>
+
+  <div class="contact">
+    <div>
+      <h2>Vragen?</h2>
+      <p>Rick, oprichter Betaalbuddy<br>rick@prjct.agency<br>betaalbuddy.nl/betaalbuddy-voor-gemeenten</p>
+      <p style="margin-top:3mm;font-size:8.5pt;color:#b6c7ff">PRJCT Agency · KvK 89078802 · Geldrop</p>
+    </div>
+    <svg width="110" id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464.69 506.36">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: #0046e2;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer_1">
+    <g>
+      <path class="cls-1" d="M196.66,288.64c66.71-12.11,101.71-55.41,117.98-116.76,73.03-13.14,144.94,50.85,149.65,131.87,6.68,115.03-70.87,199.8-186.16,201.88-67.22,1.21-134.49.66-201.73.13-45.07-.36-74.89-28.16-75.36-73.08C-.13,323.18-.4,213.65.68,104.15,1.16,55.47,28.08,24.42,75.78,11.47c55.01-14.93,109.72-17.97,162.91,7.26,56.92,27,67.02,77.99,64.48,133.09-2.11,45.74-37.48,63.69-74.33,77.97-39.19,15.19-39.33,14.82-32.17,58.86Z"/>
+      <ellipse class="cls-2" cx="96.67" cy="105.1" rx="38.08" ry="52.73"/>
+      <circle class="cls-1" cx="93.74" cy="146.11" r="17.58"/>
+      <ellipse class="cls-2" cx="213.85" cy="105.1" rx="38.08" ry="52.73"/>
+      <circle class="cls-1" cx="216.78" cy="146.11" r="17.58"/>
+    </g>
+  </g>
+</svg>
+  </div>
+</div>
+</body></html>
