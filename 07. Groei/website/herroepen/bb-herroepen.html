@@ -1,0 +1,358 @@
+<!-- ===================== START KOPIEREN VANAF HIER ===================== -->
+<!--
+  BETAALBUDDY HERROEPEN v1 (30 nov 2026), voor /herroepen/
+  Plak alles tussen START en EINDE in een Oxygen Code Block (of Custom HTML-blok) op een lege pagina met slug
+  herroepen. Geen andere scripts nodig. Alles staat onder #bb-hr.
+
+  WAAROM DEZE PAGINA
+  Sinds 19 juni 2026 moet een consument een online afgesloten overeenkomst ook online kunnen herroepen, met een
+  duidelijke knop (richtlijn (EU) 2023/2673). Die werkt in twee stappen:
+    1. de knop "Overeenkomst hier herroepen", die naar het formulier gaat (naam, mailadres, welke overeenkomst);
+    2. de knop "Herroeping bevestigen", die de verklaring verstuurt.
+  Daarna moet de klant direct een ontvangstbevestiging krijgen op een duurzame drager, met inhoud en tijdstip.
+  Die mail stuurt de Buddy-server (EmailTool, app/aanvragen.py). Zonder JavaScript staat het formulier meteen open.
+
+  WAT DE SERVER DOET (POST {api}/herroepen)
+  - Klant: mail "We hebben je herroeping ontvangen" met naam, mailadres, pakket, datum afgesloten, tijdstip van
+    ontvangst, en (als er een account bij het adres hoort) een knop om de gegevens meteen te verwijderen.
+  - Support (SUPPORT_EMAIL in Railway): melding met alles wat nodig is om binnen 14 dagen terug te betalen in
+    Mollie. Account verwijderen daarna: python -m app.cli verwijder klant@voorbeeld.nl
+  - De server verwijdert zelf niets: een formulier bewijst niet wie de eigenaar van een mailadres is.
+
+  INSTELLEN
+  - CONFIG.api hieronder (en het action-adres van het formulier) = PUBLIC_BASE_URL van de Buddy-server.   CHECK
+  - In Railway moet SITE_ORIGINS de domeinen van de site bevatten.
+  - Zet /herroepen/ in de footer (bb-footer.html heeft hem al in de groep Juridisch). ?open=1 achter de URL
+    opent meteen het formulier (handig voor een link in een mail).
+
+  METING (dataLayer, en Meta Pixel als trackCustom). Nooit een naam of mailadres.
+    withdraw_view     pagina geopend
+    withdraw_open     klik op "Overeenkomst hier herroepen"
+    withdraw_submit   herroeping verstuurd (ok 0/1, reason bij een fout)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#bb-hr{
+  --bb-blue:#013bff;--bb-blue-d:#0026a8;--bb-ink:#111827;--bb-muted:#646B78;--bb-faint:#9AA1AD;--bb-red:#B42318;
+  --bb-bg:#F6F7F9;--bb-card:#fff;--bb-line:#E6E8EE;--bb-field:#D3D8E2;--bb-tint:#E8EEFF;--bb-tint2:#F1F4FF;
+  box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:0 16px 40px;background:var(--bb-bg);color:var(--bb-ink);text-align:left;
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15.5px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%
+}
+#bb-hr *,#bb-hr *::before,#bb-hr *::after{box-sizing:border-box}
+#bb-hr [hidden]{display:none!important}
+#bb-hr h1,#bb-hr h2,#bb-hr p,#bb-hr ul,#bb-hr ol{margin:0;padding:0}
+#bb-hr li{list-style:none;margin:0}
+#bb-hr button,#bb-hr input,#bb-hr select,#bb-hr textarea{font:inherit;color:inherit}
+#bb-hr button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bb-hr a{color:var(--bb-blue)}
+#bb-hr :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--bb-blue);outline-offset:2px}
+#bb-hr [tabindex="-1"]:focus{outline:none}
+#bb-hr .bb-h{font-weight:600;letter-spacing:-.02em;line-height:1.18}
+#bb-hr .bb-top{display:flex;justify-content:center;padding:14px 0 6px}
+#bb-hr .bb-brand{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;text-decoration:none;color:var(--bb-ink)}
+#bb-hr .bb-logo{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+#bb-hr .bb-logo svg{color:var(--bb-blue)}
+#bb-hr .bb-by{font-size:10.5px;font-weight:500;letter-spacing:.02em;color:var(--bb-faint)}
+#bb-hr .bb-wrap{max-width:520px;margin:0 auto;padding-top:24px;display:flex;flex-direction:column;gap:18px;animation:bbIn .3s cubic-bezier(.32,.72,0,1) both}
+@keyframes bbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#bb-hr .bb-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+#bb-hr .bb-ava{width:64px;height:64px;border-radius:20px;background:var(--bb-tint);color:var(--bb-blue);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+#bb-hr h1{font-size:26px}
+#bb-hr .bb-lead{color:var(--bb-muted);max-width:420px}
+#bb-hr .bb-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
+#bb-hr .bb-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--bb-blue-d);background:var(--bb-tint);border-radius:999px;padding:5px 12px}
+#bb-hr .bb-card{background:var(--bb-card);border:1px solid var(--bb-line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+#bb-hr .bb-card h2{font-size:17px}
+#bb-hr .bb-card--main{border-color:#CCD8FF;box-shadow:0 10px 30px rgba(1,59,255,.07)}
+#bb-hr .bb-sub{font-size:14px;color:var(--bb-muted)}
+#bb-hr .bb-field{display:flex;flex-direction:column;gap:6px}
+#bb-hr label{font-size:14px;font-weight:600}
+#bb-hr .bb-input{width:100%;min-height:52px;border:1.5px solid var(--bb-field);border-radius:12px;background:#fff;padding:0 14px;font-size:16px;transition:border-color .15s}
+#bb-hr .bb-input:focus{border-color:var(--bb-blue);outline:none;box-shadow:0 0 0 3px rgba(1,59,255,.12)}
+#bb-hr .bb-input[aria-invalid="true"]{border-color:var(--bb-red)}
+#bb-hr .bb-err{font-size:13.5px;color:var(--bb-red)}
+#bb-hr .bb-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+#bb-hr .bb-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--bb-blue);color:#fff;font-size:16.5px;font-weight:600;text-decoration:none;padding:0 18px;box-shadow:0 6px 16px rgba(1,59,255,.25);transition:background .15s,opacity .15s}
+#bb-hr .bb-btn:hover{background:var(--bb-blue-d);color:#fff}
+#bb-hr .bb-btn[disabled]{opacity:.6;cursor:wait}
+#bb-hr .bb-btn--ghost{background:#fff;color:var(--bb-ink);border:1.5px solid var(--bb-field);box-shadow:none;font-weight:500;font-size:15px;min-height:48px}
+#bb-hr .bb-btn--ghost:hover{background:var(--bb-tint2);color:var(--bb-ink)}
+#bb-hr .bb-small{font-size:13px;color:var(--bb-muted);line-height:1.5}
+#bb-hr .bb-steps{display:flex;flex-direction:column;gap:10px;counter-reset:s}
+#bb-hr .bb-steps li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#2B3240;counter-increment:s}
+#bb-hr .bb-steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--bb-blue);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#bb-hr .bb-list{display:flex;flex-direction:column;gap:9px}
+#bb-hr .bb-list li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.45;color:#2B3240}
+#bb-hr .bb-list i{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--bb-tint);color:var(--bb-blue);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700}
+#bb-hr .bb-ways{display:flex;flex-direction:column;gap:10px}
+#bb-hr .bb-way{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--bb-line);border-radius:14px}
+#bb-hr .bb-way svg{flex:none;color:var(--bb-blue);margin-top:2px}
+#bb-hr .bb-way b{display:block;font-weight:600}
+#bb-hr .bb-way span{font-size:14px;color:var(--bb-muted)}
+#bb-hr .bb-way a{font-weight:600;word-break:break-all}
+#bb-hr .bb-done{text-align:center;align-items:center}
+#bb-hr .bb-done .bb-ava{margin:0 auto}
+#bb-hr .bb-alert{font-size:14px;line-height:1.5;color:#7A271A;background:#FEF3F2;border:1px solid #FECDCA;border-radius:12px;padding:10px 12px}
+#bb-hr .bb-foot{max-width:520px;margin:32px auto 0;padding-top:18px;border-top:1px solid var(--bb-line);display:flex;flex-direction:column;gap:10px;font-size:12.5px;line-height:1.5;color:var(--bb-muted)}
+#bb-hr .bb-foot a{color:var(--bb-ink);text-decoration:underline;text-underline-offset:3px}
+#bb-hr .bb-legal{display:flex;flex-wrap:wrap;gap:4px 14px}
+#bb-hr .bb-copy{font-size:11.5px;color:var(--bb-faint)}
+@media (min-width:600px){#bb-hr .bb-wrap{padding-top:44px}#bb-hr h1{font-size:32px}#bb-hr .bb-card{padding:22px}}
+@media (prefers-reduced-motion:reduce){#bb-hr .bb-wrap{animation:none}}
+#bb-hr textarea.bb-input{min-height:96px;padding:12px 14px;resize:vertical;line-height:1.45}
+#bb-hr select.bb-input{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646B78' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/16px no-repeat;padding-right:40px}
+#bb-hr .bb-row{display:grid;grid-template-columns:1fr;gap:14px}
+#bb-hr .bb-opt{font-weight:400;color:var(--bb-muted)}
+#bb-hr .bb-sum{font-size:14px;background:var(--bb-tint2);border:1px solid #CCD8FF;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;text-align:left;width:100%}
+#bb-hr .bb-sum b{font-weight:600}
+@media (min-width:600px){#bb-hr .bb-row{grid-template-columns:1fr 1fr}}
+</style>
+
+<div id="bb-hr">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="bbhr-buddy" viewBox="0 0 3873 4220">
+      <g transform="matrix(1,0,0,1,9186.987051,-25072.455291)">
+        <g transform="matrix(8.333333,0,0,8.333333,-7548.125173,26836.679167)">
+          <path fill="currentColor" fill-rule="evenodd" d="M0,76.937C66.71,64.831 101.712,21.523 117.981,-39.823C191.008,-52.964 262.925,11.028 267.628,92.048C274.306,207.082 196.76,291.851 81.472,293.93C14.247,295.143 -53.02,294.591 -120.262,294.057C-165.33,293.7 -195.15,265.9 -195.627,220.979C-196.791,111.474 -197.064,1.943 -195.984,-107.561C-195.504,-156.236 -168.585,-187.292 -120.885,-200.235C-65.876,-215.163 -11.166,-218.206 42.023,-192.979C98.947,-165.981 109.042,-114.992 106.5,-59.889C104.39,-14.153 69.023,3.8 32.175,18.078C-7.016,33.263 -7.159,32.894 0,76.937ZM-61.909,-106.605C-61.909,-135.727 -78.959,-159.335 -99.992,-159.335C-121.024,-159.335 -138.075,-135.727 -138.075,-106.605C-138.075,-77.483 -121.024,-53.875 -99.992,-53.875C-78.959,-53.875 -61.909,-77.483 -61.909,-106.605ZM55.269,-106.605C55.269,-135.727 38.219,-159.335 17.186,-159.335C-3.846,-159.335 -20.897,-135.727 -20.897,-106.605C-20.897,-77.483 -3.846,-53.875 17.186,-53.875C38.219,-53.875 55.269,-77.483 55.269,-106.605Z"/>
+        </g>
+        <g transform="matrix(0,8.333333,8.333333,0,-8405.803506,26143.601667)"><path fill="currentColor" d="M17.576,-17.576C27.283,-17.576 35.154,-9.707 35.154,0.001C35.154,9.707 27.283,17.576 17.576,17.576C7.87,17.576 -0.001,9.707 -0.001,0.001C-0.001,-9.707 7.87,-17.576 17.576,-17.576"/></g>
+        <g transform="matrix(0,8.333333,8.333333,0,-7380.49684,26143.601667)"><path fill="currentColor" d="M17.576,-17.576C27.283,-17.576 35.154,-9.707 35.154,0.001C35.154,9.707 27.283,17.576 17.576,17.576C7.87,17.576 -0.001,9.707 -0.001,0.001C-0.001,-9.707 7.87,-17.576 17.576,-17.576"/></g>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="bb-top">
+    <a class="bb-brand" href="/" aria-label="Betaalbuddy, by PRJCT Agency">
+      <span class="bb-logo"><svg width="16" height="17" aria-hidden="true"><use href="#bbhr-buddy"/></svg>Betaalbuddy</span>
+      <span class="bb-by">by PRJCT Agency</span>
+    </a>
+  </header>
+
+  <main class="bb-wrap">
+    <div class="bb-hero">
+      <span class="bb-ava" aria-hidden="true"><svg width="34" height="37"><use href="#bbhr-buddy"/></svg></span>
+      <h1 class="bb-h">Overeenkomst herroepen</h1>
+      <p class="bb-lead">Je hebt 14 dagen bedenktijd na het afsluiten van je abonnement. Herroepen kan zonder reden, en je krijgt het hele bedrag terug.</p>
+      <div class="bb-pills"><span class="bb-pill">Geen reden nodig</span><span class="bb-pill">Hele bedrag terug</span><span class="bb-pill">Binnen 14 dagen op je rekening</span></div>
+    </div>
+
+    <!-- Stap 1: de herroepknop. Zonder JavaScript staat het formulier meteen open. -->
+    <section class="bb-card bb-card--main" data-bb-step="start" hidden aria-labelledby="bbhr-start-h">
+      <h2 class="bb-h" id="bbhr-start-h">Wil je je abonnement herroepen?</h2>
+      <p class="bb-sub">Klik op de knop. Je vult daarna je naam en mailadres in en bevestigt je herroeping.</p>
+      <button class="bb-btn" type="button" data-bb-open>Overeenkomst hier herroepen</button>
+    </section>
+
+    <!-- Stap 2: gegevens en bevestigen -->
+    <section class="bb-card bb-card--main" data-bb-step="form" aria-labelledby="bbhr-form-h">
+      <h2 class="bb-h" id="bbhr-form-h" tabindex="-1">Je herroeping</h2>
+      <p class="bb-sub">Vul in wie je bent en met welk mailadres je Buddy hebt afgesloten. Na het bevestigen krijg je direct een ontvangstbevestiging per mail.</p>
+      <!-- CHECK: action moet hetzelfde adres zijn als CONFIG.api -->
+      <form class="bb-ways" method="post" action="https://api.betaalbuddy.nl/herroepen" novalidate data-bb-form>
+        <div class="bb-field">
+          <label for="bbhr-naam">Je naam</label>
+          <input class="bb-input" id="bbhr-naam" name="naam" type="text" autocomplete="name" required maxlength="120" aria-describedby="bbhr-naam-err">
+          <p class="bb-err" id="bbhr-naam-err" data-bb-err="naam" hidden></p>
+        </div>
+        <div class="bb-field">
+          <label for="bbhr-email">Mailadres waarmee je Buddy hebt afgesloten</label>
+          <input class="bb-input" id="bbhr-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="naam@voorbeeld.nl" aria-describedby="bbhr-email-err">
+          <p class="bb-err" id="bbhr-email-err" data-bb-err="email" hidden></p>
+        </div>
+        <div class="bb-row">
+          <div class="bb-field">
+            <label for="bbhr-pakket">Pakket <span class="bb-opt">(als je het weet)</span></label>
+            <select class="bb-input" id="bbhr-pakket" name="pakket">
+              <option value="">Weet ik niet</option>
+              <option>Basic</option>
+              <option>Buddy</option>
+              <option>Buddy pro</option>
+            </select>
+          </div>
+          <div class="bb-field">
+            <label for="bbhr-afgesloten">Afgesloten op <span class="bb-opt">(als je het weet)</span></label>
+            <input class="bb-input" id="bbhr-afgesloten" name="afgesloten" type="date">
+          </div>
+        </div>
+        <div class="bb-field">
+          <label for="bbhr-toelichting">Wil je nog iets kwijt? <span class="bb-opt">(niet verplicht)</span></label>
+          <textarea class="bb-input" id="bbhr-toelichting" name="toelichting" maxlength="1000" rows="3"></textarea>
+        </div>
+        <div class="bb-hp" aria-hidden="true"><label for="bbhr-website">Laat dit veld leeg</label><input id="bbhr-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="bb-btn" type="submit" data-bb-submit>Herroeping bevestigen</button>
+        <p class="bb-small">Hiermee beëindig je je overeenkomst met Betaalbuddy. We betalen je binnen 14 dagen terug, op dezelfde manier als je hebt betaald.</p>
+        <p class="bb-alert" data-bb-alert role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- Stap 3: ontvangen -->
+    <section class="bb-card bb-card--main bb-done" data-bb-step="done" hidden aria-labelledby="bbhr-done-h">
+      <span class="bb-ava" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="bb-h" id="bbhr-done-h" tabindex="-1">Herroeping ontvangen</h2>
+      <div class="bb-sum">
+        <span>Ontvangen op <b data-bb-when></b></span>
+        <span>Bevestiging gestuurd naar <b data-bb-email></b></span>
+      </div>
+      <ol class="bb-steps" style="text-align:left;width:100%">
+        <li>Je krijgt nu een ontvangstbevestiging per mail, met alles wat je hebt ingevuld.</li>
+        <li>We betalen je binnen 14 dagen het hele bedrag terug, op dezelfde manier als je hebt betaald.</li>
+        <li>Hoort er een account bij dit mailadres, dan staat in de mail een knop om je gegevens meteen te verwijderen. Doe je niets, dan verwijderen we ze na de terugbetaling.</li>
+      </ol>
+      <p class="bb-small">Geen mail binnen tien minuten? Kijk in je spam, of mail naar <a href="mailto:support@betaalbuddy.nl?subject=Herroeping">support@betaalbuddy.nl</a>.</p>
+    </section>
+
+    <section class="bb-card" aria-labelledby="bbhr-info-h">
+      <h2 class="bb-h" id="bbhr-info-h">Goed om te weten</h2>
+      <ul class="bb-list">
+        <li><i aria-hidden="true">1</i><span><b>14 dagen bedenktijd.</b> Je bedenktijd begint op de dag dat je het abonnement afsloot. Buddy start meteen, maar je betaalt niets voor de dagen dat je hem al gebruikte.</span></li>
+        <li><i aria-hidden="true">2</i><span><b>14 dagen voorbij?</b> Binnen 30 dagen na je eerste betaling krijg je je geld ook terug. Gebruik dan gewoon dit formulier.</span></li>
+        <li><i aria-hidden="true">3</i><span><b>Liever per mail?</b> Stuur een mail naar <a href="mailto:support@betaalbuddy.nl?subject=Herroeping">support@betaalbuddy.nl</a>, eventueel met het modelformulier uit de <a href="/voorwaarden/">algemene voorwaarden</a>.</span></li>
+        <li><i aria-hidden="true">4</i><span><b>Alleen stoppen, zonder geld terug?</b> Dan kun je beter <a href="/opzeggen/">opzeggen</a>. Dat gaat direct in.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="bb-foot">
+    <nav class="bb-legal" aria-label="Juridisch">
+      <a href="/voorwaarden/">Algemene voorwaarden</a>
+      <a href="/privacy/">Privacyverklaring</a>
+      <a href="/opzeggen/">Opzeggen</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <p class="bb-copy">© 2026 Betaalbuddy, een product van PRJCT Agency · Griendstraat 46, 5662 RJ Geldrop · KvK 89078802</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function bbHerroepenStart() {
+    var root = document.getElementById('bb-hr');
+    if (!root || root.getAttribute('data-bb-init')) return;
+    root.setAttribute('data-bb-init', '1');
+
+    /* ============================== INSTELLINGEN ============================== */
+    var CONFIG = {
+      api: 'https://api.betaalbuddy.nl',   // CHECK: zelfde als PUBLIC_BASE_URL in Railway
+      support: 'support@betaalbuddy.nl',
+      version: 'withdraw_v1'
+    };
+    /* ========================================================================= */
+
+    var MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+    function $(sel) { return root.querySelector(sel); }
+    function track(name, extra) {
+      var data = { event: name, funnel: CONFIG.version };
+      for (var k in (extra || {})) data[k] = extra[k];
+      try { (window.dataLayer = window.dataLayer || []).push(data); } catch (e) {}
+      try { if (window.fbq) window.fbq('trackCustom', name, extra || {}); } catch (e) {}
+    }
+    function nu() {
+      var d = new Date();
+      var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+      return d.getDate() + ' ' + MAANDEN[d.getMonth()] + ' ' + d.getFullYear() + ' om ' + hh + ':' + mm;
+    }
+
+    var stepStart = $('[data-bb-step="start"]');
+    var stepForm = $('[data-bb-step="form"]');
+    var stepDone = $('[data-bb-step="done"]');
+    var form = $('[data-bb-form]');
+    var submit = $('[data-bb-submit]');
+    var alertBox = $('[data-bb-alert]');
+    var naam = $('#bbhr-naam');
+    var email = $('#bbhr-email');
+    var mailRe = /^[^@\s<>"',;]+@[^@\s<>"',;]+\.[^@\s<>"',;]{2,}$/;
+
+    form.setAttribute('action', CONFIG.api.replace(/\/$/, '') + '/herroepen');
+
+    // Met JavaScript eerst de herroepknop, daarna het formulier (zoals de wet het beschrijft).
+    stepStart.hidden = false;
+    stepForm.hidden = true;
+    if (/[?&]open=1/.test(location.search) || location.hash === '#formulier') {
+      stepStart.hidden = true;
+      stepForm.hidden = false;
+    }
+
+    $('[data-bb-open]').addEventListener('click', function () {
+      stepStart.hidden = true;
+      stepForm.hidden = false;
+      track('withdraw_open');
+      naam.focus();
+    });
+
+    function setErr(veld, msg) {
+      var p = $('[data-bb-err="' + veld + '"]');
+      var input = veld === 'naam' ? naam : email;
+      p.textContent = msg || '';
+      p.hidden = !msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+    function setAlert(html) { alertBox.innerHTML = html || ''; alertBox.hidden = !html; }
+    function busy(on) {
+      submit.disabled = on;
+      submit.textContent = on ? 'Even geduld…' : 'Herroeping bevestigen';
+    }
+    naam.addEventListener('input', function () { setErr('naam', ''); });
+    email.addEventListener('input', function () { setErr('email', ''); });
+
+    function mailtoFallback() {
+      var body = 'Ik herroep hierbij mijn overeenkomst met Betaalbuddy.\n\nNaam: ' + naam.value +
+        '\nMailadres: ' + email.value + '\nPakket: ' + ($('#bbhr-pakket').value || 'weet ik niet') +
+        '\nAfgesloten op: ' + ($('#bbhr-afgesloten').value || 'weet ik niet') + '\n';
+      return 'mailto:' + CONFIG.support + '?subject=' + encodeURIComponent('Herroeping') + '&body=' + encodeURIComponent(body);
+    }
+
+    form.addEventListener('submit', function (ev) {
+      if (!window.fetch || !window.URLSearchParams) return; // laat de browser gewoon posten
+      ev.preventDefault();
+      setAlert('');
+      var fout = false;
+      if (!naam.value.trim()) { setErr('naam', 'Vul je naam in.'); fout = true; }
+      if (!mailRe.test(email.value.trim())) { setErr('email', 'Vul het mailadres in waarmee je Buddy hebt afgesloten.'); fout = true; }
+      if (fout) { (naam.value.trim() ? email : naam).focus(); return; }
+
+      busy(true);
+      var body = new URLSearchParams(new FormData(form));
+      fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: body
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) { return { status: r.status, data: data }; });
+      }).then(function (res) {
+        busy(false);
+        if (res.status === 200 && res.data.ok) {
+          track('withdraw_submit', { ok: 1 });
+          $('[data-bb-when]').textContent = nu();
+          $('[data-bb-email]').textContent = email.value.trim();
+          stepForm.hidden = true;
+          stepDone.hidden = false;
+          $('#bbhr-done-h').focus();
+        } else if (res.status === 422) {
+          track('withdraw_submit', { ok: 0, reason: 'invalid' });
+          var f = res.data.fouten || {};
+          if (f.naam) setErr('naam', f.naam);
+          if (f.email) setErr('email', f.email);
+        } else if (res.status === 429) {
+          track('withdraw_submit', { ok: 0, reason: 'rem' });
+          setAlert('Je herroeping is net al verstuurd; kijk in je mail voor de bevestiging. Niets ontvangen? Mail naar <a href="' + mailtoFallback() + '">' + CONFIG.support + '</a>.');
+        } else {
+          throw new Error('status ' + res.status);
+        }
+      }).catch(function () {
+        busy(false);
+        track('withdraw_submit', { ok: 0, reason: 'network' });
+        setAlert('Het versturen lukte niet. Je herroeping is dus nog niet binnen. Probeer het zo nog eens, of <a href="' + mailtoFallback() + '">stuur hem per mail</a> naar ' + CONFIG.support + '; dat telt net zo goed.');
+      });
+    });
+
+    track('withdraw_view');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bbHerroepenStart);
+  else bbHerroepenStart();
+})();
+</script>
+<!-- ===================== EINDE KOPIEREN TOT HIER ===================== -->

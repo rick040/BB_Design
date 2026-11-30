@@ -1,0 +1,318 @@
+<!-- ===================== START KOPIEREN VANAF HIER ===================== -->
+<!--
+  BETAALBUDDY OPZEGGEN v1 (30 nov 2026), voor /opzeggen/
+  Plak alles tussen START en EINDE in een Oxygen Code Block (of Custom HTML-blok) op een lege pagina met slug
+  opzeggen. Geen andere scripts nodig. Alles staat onder #bb-oz.
+
+  HOE HET WERKT
+  - Het formulier post naar de Buddy-server: POST {api}/opzeggen (EmailTool, app/aanvragen.py).
+  - Hoort er een abonnement bij het mailadres, dan krijgt de klant een mail met de bestaande verwijderlink. Pas met
+    die klik is het abonnement gestopt. Zo kan niemand andermans abonnement opzeggen.
+  - De pagina zegt altijd hetzelfde, ook als er geen account bij het adres hoort. Anders kan iedereen nagaan wie klant is.
+  - Zonder JavaScript post het formulier gewoon en toont de server een eenvoudige bevestigingspagina.
+  - Daarnaast staan de andere manieren uit artikel 11 van de voorwaarden: link in elke mail, "stop" mailen, support.
+
+  INSTELLEN
+  - CONFIG.api hieronder (en het action-adres van het formulier) moet het adres van de Buddy-server zijn,
+    dezelfde waarde als PUBLIC_BASE_URL in Railway.                                         CHECK
+  - In Railway moet SITE_ORIGINS de domeinen van de site bevatten (standaard betaalbuddy.nl en www.betaalbuddy.nl).
+  - Zet de link /opzeggen/ in de footer (bb-footer.html heeft hem al in de groep Juridisch).
+
+  METING (dataLayer, en Meta Pixel als trackCustom). Nooit een mailadres.
+    cancel_view       pagina geopend
+    cancel_submit     formulier verstuurd (ok 0/1)
+    cancel_alt_click  klik op een andere manier (how: mail_stop, support)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#bb-oz{
+  --bb-blue:#013bff;--bb-blue-d:#0026a8;--bb-ink:#111827;--bb-muted:#646B78;--bb-faint:#9AA1AD;--bb-red:#B42318;
+  --bb-bg:#F6F7F9;--bb-card:#fff;--bb-line:#E6E8EE;--bb-field:#D3D8E2;--bb-tint:#E8EEFF;--bb-tint2:#F1F4FF;
+  box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:0 16px 40px;background:var(--bb-bg);color:var(--bb-ink);text-align:left;
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15.5px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%
+}
+#bb-oz *,#bb-oz *::before,#bb-oz *::after{box-sizing:border-box}
+#bb-oz [hidden]{display:none!important}
+#bb-oz h1,#bb-oz h2,#bb-oz p,#bb-oz ul,#bb-oz ol{margin:0;padding:0}
+#bb-oz li{list-style:none;margin:0}
+#bb-oz button,#bb-oz input{font:inherit;color:inherit}
+#bb-oz button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bb-oz a{color:var(--bb-blue)}
+#bb-oz :is(a,button,input):focus-visible{outline:2px solid var(--bb-blue);outline-offset:2px}
+#bb-oz [tabindex="-1"]:focus{outline:none}
+#bb-oz .bb-h{font-weight:600;letter-spacing:-.02em;line-height:1.18}
+#bb-oz .bb-top{display:flex;justify-content:center;padding:14px 0 6px}
+#bb-oz .bb-brand{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;text-decoration:none;color:var(--bb-ink)}
+#bb-oz .bb-logo{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+#bb-oz .bb-logo svg{color:var(--bb-blue)}
+#bb-oz .bb-by{font-size:10.5px;font-weight:500;letter-spacing:.02em;color:var(--bb-faint)}
+#bb-oz .bb-wrap{max-width:520px;margin:0 auto;padding-top:24px;display:flex;flex-direction:column;gap:18px;animation:bbIn .3s cubic-bezier(.32,.72,0,1) both}
+@keyframes bbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#bb-oz .bb-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+#bb-oz .bb-ava{width:64px;height:64px;border-radius:20px;background:var(--bb-tint);color:var(--bb-blue);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+#bb-oz h1{font-size:26px}
+#bb-oz .bb-lead{color:var(--bb-muted);max-width:420px}
+#bb-oz .bb-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
+#bb-oz .bb-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--bb-blue-d);background:var(--bb-tint);border-radius:999px;padding:5px 12px}
+#bb-oz .bb-card{background:var(--bb-card);border:1px solid var(--bb-line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+#bb-oz .bb-card h2{font-size:17px}
+#bb-oz .bb-card--main{border-color:#CCD8FF;box-shadow:0 10px 30px rgba(1,59,255,.07)}
+#bb-oz .bb-sub{font-size:14px;color:var(--bb-muted)}
+#bb-oz .bb-field{display:flex;flex-direction:column;gap:6px}
+#bb-oz label{font-size:14px;font-weight:600}
+#bb-oz .bb-input{width:100%;min-height:52px;border:1.5px solid var(--bb-field);border-radius:12px;background:#fff;padding:0 14px;font-size:16px;transition:border-color .15s}
+#bb-oz .bb-input:focus{border-color:var(--bb-blue);outline:none;box-shadow:0 0 0 3px rgba(1,59,255,.12)}
+#bb-oz .bb-input[aria-invalid="true"]{border-color:var(--bb-red)}
+#bb-oz .bb-err{font-size:13.5px;color:var(--bb-red)}
+#bb-oz .bb-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+#bb-oz .bb-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--bb-blue);color:#fff;font-size:16.5px;font-weight:600;text-decoration:none;padding:0 18px;box-shadow:0 6px 16px rgba(1,59,255,.25);transition:background .15s,opacity .15s}
+#bb-oz .bb-btn:hover{background:var(--bb-blue-d);color:#fff}
+#bb-oz .bb-btn[disabled]{opacity:.6;cursor:wait}
+#bb-oz .bb-btn--ghost{background:#fff;color:var(--bb-ink);border:1.5px solid var(--bb-field);box-shadow:none;font-weight:500;font-size:15px;min-height:48px}
+#bb-oz .bb-btn--ghost:hover{background:var(--bb-tint2);color:var(--bb-ink)}
+#bb-oz .bb-small{font-size:13px;color:var(--bb-muted);line-height:1.5}
+#bb-oz .bb-steps{display:flex;flex-direction:column;gap:10px;counter-reset:s}
+#bb-oz .bb-steps li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#2B3240;counter-increment:s}
+#bb-oz .bb-steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--bb-blue);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#bb-oz .bb-list{display:flex;flex-direction:column;gap:9px}
+#bb-oz .bb-list li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.45;color:#2B3240}
+#bb-oz .bb-list i{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--bb-tint);color:var(--bb-blue);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700}
+#bb-oz .bb-ways{display:flex;flex-direction:column;gap:10px}
+#bb-oz .bb-way{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--bb-line);border-radius:14px}
+#bb-oz .bb-way svg{flex:none;color:var(--bb-blue);margin-top:2px}
+#bb-oz .bb-way b{display:block;font-weight:600}
+#bb-oz .bb-way span{font-size:14px;color:var(--bb-muted)}
+#bb-oz .bb-way a{font-weight:600;word-break:break-all}
+#bb-oz .bb-done{text-align:center;align-items:center}
+#bb-oz .bb-done .bb-ava{margin:0 auto}
+#bb-oz .bb-alert{font-size:14px;line-height:1.5;color:#7A271A;background:#FEF3F2;border:1px solid #FECDCA;border-radius:12px;padding:10px 12px}
+#bb-oz .bb-foot{max-width:520px;margin:32px auto 0;padding-top:18px;border-top:1px solid var(--bb-line);display:flex;flex-direction:column;gap:10px;font-size:12.5px;line-height:1.5;color:var(--bb-muted)}
+#bb-oz .bb-foot a{color:var(--bb-ink);text-decoration:underline;text-underline-offset:3px}
+#bb-oz .bb-legal{display:flex;flex-wrap:wrap;gap:4px 14px}
+#bb-oz .bb-copy{font-size:11.5px;color:var(--bb-faint)}
+@media (min-width:600px){#bb-oz .bb-wrap{padding-top:44px}#bb-oz h1{font-size:32px}#bb-oz .bb-card{padding:22px}}
+@media (prefers-reduced-motion:reduce){#bb-oz .bb-wrap{animation:none}}
+</style>
+
+<div id="bb-oz">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="bboz-buddy" viewBox="0 0 3873 4220">
+      <g transform="matrix(1,0,0,1,9186.987051,-25072.455291)">
+        <g transform="matrix(8.333333,0,0,8.333333,-7548.125173,26836.679167)">
+          <path fill="currentColor" fill-rule="evenodd" d="M0,76.937C66.71,64.831 101.712,21.523 117.981,-39.823C191.008,-52.964 262.925,11.028 267.628,92.048C274.306,207.082 196.76,291.851 81.472,293.93C14.247,295.143 -53.02,294.591 -120.262,294.057C-165.33,293.7 -195.15,265.9 -195.627,220.979C-196.791,111.474 -197.064,1.943 -195.984,-107.561C-195.504,-156.236 -168.585,-187.292 -120.885,-200.235C-65.876,-215.163 -11.166,-218.206 42.023,-192.979C98.947,-165.981 109.042,-114.992 106.5,-59.889C104.39,-14.153 69.023,3.8 32.175,18.078C-7.016,33.263 -7.159,32.894 0,76.937ZM-61.909,-106.605C-61.909,-135.727 -78.959,-159.335 -99.992,-159.335C-121.024,-159.335 -138.075,-135.727 -138.075,-106.605C-138.075,-77.483 -121.024,-53.875 -99.992,-53.875C-78.959,-53.875 -61.909,-77.483 -61.909,-106.605ZM55.269,-106.605C55.269,-135.727 38.219,-159.335 17.186,-159.335C-3.846,-159.335 -20.897,-135.727 -20.897,-106.605C-20.897,-77.483 -3.846,-53.875 17.186,-53.875C38.219,-53.875 55.269,-77.483 55.269,-106.605Z"/>
+        </g>
+        <g transform="matrix(0,8.333333,8.333333,0,-8405.803506,26143.601667)"><path fill="currentColor" d="M17.576,-17.576C27.283,-17.576 35.154,-9.707 35.154,0.001C35.154,9.707 27.283,17.576 17.576,17.576C7.87,17.576 -0.001,9.707 -0.001,0.001C-0.001,-9.707 7.87,-17.576 17.576,-17.576"/></g>
+        <g transform="matrix(0,8.333333,8.333333,0,-7380.49684,26143.601667)"><path fill="currentColor" d="M17.576,-17.576C27.283,-17.576 35.154,-9.707 35.154,0.001C35.154,9.707 27.283,17.576 17.576,17.576C7.87,17.576 -0.001,9.707 -0.001,0.001C-0.001,-9.707 7.87,-17.576 17.576,-17.576"/></g>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="bb-top">
+    <a class="bb-brand" href="/" aria-label="Betaalbuddy, by PRJCT Agency">
+      <span class="bb-logo"><svg width="16" height="17" aria-hidden="true"><use href="#bboz-buddy"/></svg>Betaalbuddy</span>
+      <span class="bb-by">by PRJCT Agency</span>
+    </a>
+  </header>
+
+  <main class="bb-wrap">
+    <div class="bb-hero">
+      <span class="bb-ava" aria-hidden="true"><svg width="34" height="37"><use href="#bboz-buddy"/></svg></span>
+      <h1 class="bb-h" tabindex="-1" data-bb-focus>Abonnement opzeggen</h1>
+      <p class="bb-lead">Opzeggen kan altijd. Er is geen opzegtermijn en het kost niets. Je opzegging gaat direct in.</p>
+      <div class="bb-pills"><span class="bb-pill">Geen opzegtermijn</span><span class="bb-pill">Geen kosten</span><span class="bb-pill">Geen incasso</span></div>
+    </div>
+
+    <!-- Het formulier -->
+    <section class="bb-card bb-card--main" data-bb-step="form" aria-labelledby="bboz-form-h">
+      <h2 class="bb-h" id="bboz-form-h">Opzeggen via deze pagina</h2>
+      <p class="bb-sub">Vul het mailadres in waarmee je Buddy gebruikt. Je krijgt een mail met een knop om te bevestigen. Zo weten we zeker dat jij het bent.</p>
+      <!-- CHECK: action moet hetzelfde adres zijn als CONFIG.api -->
+      <form class="bb-ways" method="post" action="https://api.betaalbuddy.nl/opzeggen" novalidate data-bb-form>
+        <div class="bb-field">
+          <label for="bboz-email">Je mailadres</label>
+          <input class="bb-input" id="bboz-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="naam@voorbeeld.nl" aria-describedby="bboz-email-err">
+          <p class="bb-err" id="bboz-email-err" data-bb-err hidden></p>
+        </div>
+        <div class="bb-hp" aria-hidden="true"><label for="bboz-website">Laat dit veld leeg</label><input id="bboz-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="bb-btn" type="submit" data-bb-submit>Opzeggen</button>
+        <p class="bb-alert" data-bb-alert role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- Na het versturen -->
+    <section class="bb-card bb-card--main bb-done" data-bb-step="done" hidden aria-labelledby="bboz-done-h">
+      <span class="bb-ava" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="bb-h" id="bboz-done-h" tabindex="-1">Check je mail</h2>
+      <p class="bb-sub">Hoort er een abonnement bij <b data-bb-email>dit mailadres</b>, dan krijg je binnen een paar minuten een mail van Betaalbuddy.</p>
+      <ol class="bb-steps" style="text-align:left;width:100%">
+        <li>Open de mail "Bevestig dat je wilt opzeggen".</li>
+        <li>Klik op de knop en bevestig op de pagina die opent.</li>
+        <li>Klaar. Je krijgt nog een mail dat alles is verwijderd.</li>
+      </ol>
+      <p class="bb-small">Geen mail binnen tien minuten? Kijk in je spam, of zeg op met een van de manieren hieronder.</p>
+      <button class="bb-btn bb-btn--ghost" type="button" data-bb-again>Ander mailadres proberen</button>
+    </section>
+
+    <section class="bb-card" aria-labelledby="bboz-alt-h">
+      <h2 class="bb-h" id="bboz-alt-h">Of zeg op een andere manier op</h2>
+      <ul class="bb-ways">
+        <li class="bb-way">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11-11M21 3l-7 18-4-8-8-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Met de link in elke mail</b><span>Onderaan elke mail van Buddy staat een link om te stoppen en je gegevens te verwijderen.</span></div>
+        </li>
+        <li class="bb-way">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Mail "stop"</b><span>Stuur vanaf het adres waarmee je Buddy gebruikt een mail met het woord stop naar <a href="mailto:stop@in.betaalbuddy.nl?subject=stop&amp;body=stop" data-bb-alt="mail_stop">stop@in.betaalbuddy.nl</a>. Dan is alles direct weg.</span></div>
+        </li>
+        <li class="bb-way">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><b>Mail ons</b><span>Lukt het niet? Mail naar <a href="mailto:support@betaalbuddy.nl?subject=Opzeggen" data-bb-alt="support">support@betaalbuddy.nl</a>, dan regelen we het voor je.</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="bb-card" aria-labelledby="bboz-what-h">
+      <h2 class="bb-h" id="bboz-what-h">Wat er gebeurt als je opzegt</h2>
+      <ul class="bb-list">
+        <li><i aria-hidden="true">✓</i><span>Je abonnement stopt direct en je krijgt geen nieuwe factuur meer. Er is geen incasso, dus er wordt niets meer afgeschreven.</span></li>
+        <li><i aria-hidden="true">✓</i><span>Je doorstuuradres werkt niet meer en je agenda-abonnement is leeg.</span></li>
+        <li><i aria-hidden="true">✓</i><span>We verwijderen je account en al je rekeningen. We bewaren niets, alleen de registratie van je betalingen die we voor de belastingdienst moeten houden.</span></li>
+        <li><i aria-hidden="true">✓</i><span>Opnieuw beginnen kan altijd. Je krijgt dan wel een nieuw doorstuuradres.</span></li>
+      </ul>
+      <p class="bb-small">Ben je net begonnen? Binnen 30 dagen na je eerste betaling krijg je je geld terug. Gebruik daarvoor <a href="/herroepen/">de herroeppagina</a>.</p>
+    </section>
+  </main>
+
+  <footer class="bb-foot">
+    <nav class="bb-legal" aria-label="Juridisch">
+      <a href="/voorwaarden/">Algemene voorwaarden</a>
+      <a href="/privacy/">Privacyverklaring</a>
+      <a href="/herroepen/">Herroepen</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <p class="bb-copy">© 2026 Betaalbuddy, een product van PRJCT Agency · Griendstraat 46, 5662 RJ Geldrop · KvK 89078802</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function bbOpzeggenStart() {
+    var root = document.getElementById('bb-oz');
+    if (!root || root.getAttribute('data-bb-init')) return;
+    root.setAttribute('data-bb-init', '1');
+
+    /* ============================== INSTELLINGEN ============================== */
+    var CONFIG = {
+      api: 'https://api.betaalbuddy.nl',   // CHECK: zelfde als PUBLIC_BASE_URL in Railway
+      support: 'support@betaalbuddy.nl',
+      version: 'cancel_v1'
+    };
+    /* ========================================================================= */
+
+    function $(sel) { return root.querySelector(sel); }
+    function track(name, extra) {
+      var data = { event: name, funnel: CONFIG.version };
+      for (var k in (extra || {})) data[k] = extra[k];
+      try { (window.dataLayer = window.dataLayer || []).push(data); } catch (e) {}
+      try { if (window.fbq) window.fbq('trackCustom', name, extra || {}); } catch (e) {}
+    }
+
+    var form = $('[data-bb-form]');
+    var email = $('#bboz-email');
+    var err = $('[data-bb-err]');
+    var alertBox = $('[data-bb-alert]');
+    var submit = $('[data-bb-submit]');
+    var stepForm = $('[data-bb-step="form"]');
+    var stepDone = $('[data-bb-step="done"]');
+    var mailRe = /^[^@\s<>"',;]+@[^@\s<>"',;]+\.[^@\s<>"',;]{2,}$/;
+
+    form.setAttribute('action', CONFIG.api.replace(/\/$/, '') + '/opzeggen');
+
+    function setError(msg) {
+      err.textContent = msg || '';
+      err.hidden = !msg;
+      email.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+    function setAlert(html) {
+      alertBox.innerHTML = html || '';
+      alertBox.hidden = !html;
+    }
+    function busy(on) {
+      submit.disabled = on;
+      submit.textContent = on ? 'Even geduld…' : 'Opzeggen';
+    }
+    function showDone(adres) {
+      $('[data-bb-email]').textContent = adres;
+      stepForm.hidden = true;
+      stepDone.hidden = false;
+      var h = $('#bboz-done-h');
+      if (h) h.focus();
+    }
+
+    email.addEventListener('input', function () { if (!err.hidden) setError(''); });
+
+    form.addEventListener('submit', function (ev) {
+      if (!window.fetch || !window.URLSearchParams) return; // laat de browser gewoon posten
+      ev.preventDefault();
+      setAlert('');
+      var adres = (email.value || '').trim();
+      if (!mailRe.test(adres)) {
+        setError('Vul het mailadres in waarmee je Buddy gebruikt.');
+        email.focus();
+        return;
+      }
+      setError('');
+      busy(true);
+      var body = new URLSearchParams();
+      body.set('email', adres);
+      body.set('website', $('#bboz-website').value || '');
+      fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: body
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) { return { status: r.status, data: data }; });
+      }).then(function (res) {
+        busy(false);
+        if (res.status === 200 && res.data.ok) {
+          track('cancel_submit', { ok: 1 });
+          showDone(adres);
+        } else if (res.status === 422) {
+          track('cancel_submit', { ok: 0, reason: 'invalid' });
+          setError((res.data.fouten && res.data.fouten.email) || 'Controleer je mailadres.');
+          email.focus();
+        } else {
+          throw new Error('status ' + res.status);
+        }
+      }).catch(function () {
+        busy(false);
+        track('cancel_submit', { ok: 0, reason: 'network' });
+        setAlert('Het versturen lukte niet. Probeer het zo nog eens, of mail "stop" naar ' +
+          '<a href="mailto:stop@in.betaalbuddy.nl?subject=stop&amp;body=stop">stop@in.betaalbuddy.nl</a> ' +
+          'vanaf het adres waarmee je Buddy gebruikt.');
+      });
+    });
+
+    $('[data-bb-again]').addEventListener('click', function () {
+      stepDone.hidden = true;
+      stepForm.hidden = false;
+      email.value = '';
+      email.focus();
+    });
+
+    var alts = root.querySelectorAll('[data-bb-alt]');
+    for (var i = 0; i < alts.length; i++) {
+      alts[i].addEventListener('click', function () { track('cancel_alt_click', { how: this.getAttribute('data-bb-alt') }); });
+    }
+
+    track('cancel_view');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bbOpzeggenStart);
+  else bbOpzeggenStart();
+})();
+</script>
+<!-- ===================== EINDE KOPIEREN TOT HIER ===================== -->
