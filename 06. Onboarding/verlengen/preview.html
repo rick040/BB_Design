@@ -1,25 +1,30 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="margin:0"><!-- ===================== START KOPIEREN VANAF HIER ===================== -->
 <!--
-  BETAALBUDDY VERLENGEN v1 (1 dec 2026)
+  BETAALBUDDY VERLENGEN v1.1 (1 dec 2026)
+  v1.1: het formulier staat nu in de kaart. Verplichte velden zoals naam of voorwaarden blijven
+        zichtbaar; verzenden gaat via de knop van het formulier zelf, net als bij de onboarding.
   Eén Oxygen Code Block (HTML-tab) op betaalbuddy.nl/verlengen/. Voor wie al een account heeft.
   De mails van Buddy linken hierheen als  /verlengen/#e=<mailadres>. Het adres staat na een #:
   dat stuurt de browser niet naar de server, dus het komt niet in logs of statistieken. Het
   script vult het in het Mollie-formulier in en haalt het daarna uit de adresbalk.
 
   Hoe het werkt:
-  - Mollie-formulier 141 (hetzelfde als bij aanmelden) staat verborgen op de pagina. Wij tonen
+  - Mollie-formulier 231 (kopie van 141, met bedankpagina /verlengen/?klaar=1) staat verborgen op de pagina. Wij tonen
     alleen: het mailadres, maand of jaar, en de betaalknop. De knop vult het formulier en
     verstuurt het.
   - De backend koppelt de betaling binnen ongeveer 10 minuten aan het account met hetzelfde
     mailadres, verlengt de toegang en mailt een bevestiging. Maand = 31 dagen, jaar (vanaf
     EUR 34,90) = 365 dagen.
-  - Biedt formulier 141 geen jaaroptie aan, dan verbergt de pagina de jaarkeuze vanzelf.
+  - Biedt formulier 231 geen jaaroptie aan, dan verbergt de pagina de jaarkeuze vanzelf.
   - Zonder JavaScript staat gewoon het Mollie-formulier op de pagina.
 
+  Het formulier wordt met do_shortcode geplaatst. Een losse shortcode in een Code Block voert
+  Oxygen niet altijd uit, in elk geval niet in de editor.
+
   CHECK voor livegang:
-  - In Mollie Forms: waar stuurt formulier 141 naartoe na betalen? Als dat de pagina voor
-    nieuwe klanten is ("je krijgt je doorstuuradres"), maak dan een kopie van het formulier
-    met als bedankpagina /verlengen/?klaar=1. Zet dan hieronder bij CONFIG.form het nieuwe id.
+  - Formulier 231 heeft twee prijsopties: "Buddy (€3,49 per maand)" en "Buddy (€34,90 per jaar)",
+    allebei eenmalig. Het woord "jaar" moet in de tweede staan.
+  - De bevestigingsmail van formulier 231 is voor iemand die verlengt, niet voor een nieuwe klant.
   - Zet de pagina op noindex (Rank Math): hij is alleen voor bestaande klanten.
 -->
 <div id="bb-vl">
@@ -56,8 +61,13 @@
 #bb-vl .done{text-align:center}
 #bb-vl .done .big{font-size:44px;margin-bottom:6px;color:var(--b)}
 #bb-vl .bb-weg{display:none!important}
-#bb-vl[data-ready] .mollie{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
-#bb-vl .mollie{margin-top:18px}
+#bb-vl .mollie{margin-top:14px}
+#bb-vl .mollie form{margin:0}
+#bb-vl .mollie label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 6px}
+#bb-vl .mollie input[type="text"],#bb-vl .mollie input[type="email"],#bb-vl .mollie input[type="tel"],#bb-vl .mollie select,#bb-vl .mollie textarea{width:100%;height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+#bb-vl .mollie input[type="checkbox"]{width:18px;height:18px;accent-color:var(--b);margin:0 8px 0 0;vertical-align:middle}
+#bb-vl .mollie label:has(input[type="checkbox"]){display:flex;align-items:flex-start;gap:4px;font-weight:400;color:var(--ink);font-size:14px}
+#bb-vl .mollie .bb-touched:invalid{border-color:#b42318;background:#fff7f7}
 </style>
 
   <div class="card" data-vl-form-card hidden>
@@ -75,6 +85,7 @@
       <button type="button" class="plan" data-vl-plan="jaar" aria-pressed="false"><small>Per jaar <span class="tag">2 mnd gratis</span></small><b>€34,90</b><small>365 dagen</small></button>
     </div>
 
+    <div data-vl-slot></div>
     <button type="button" class="pay" data-vl-pay>Betaal €3,49</button>
     <div class="payee">Bij Mollie en op je bankafschrift staat <b>PRJCT Agency</b> als ontvanger. Dat is het bedrijf achter Betaalbuddy.</div>
     <p class="fine">Betaal met het mailadres van je account, dan koppelen we het vanzelf. Je krijgt binnen een paar minuten een bevestiging. Geen automatische incasso. <a href="/voorwaarden/">Voorwaarden</a></p>
@@ -87,15 +98,16 @@
     <p class="sub">Binnen een paar minuten krijg je een mail dat je account weer actief is. Je hoeft verder niets te doen.</p>
   </div>
 
-  <!-- MOLLIE FORMS: zelfde formulier als bij aanmelden. Zonder JavaScript is dit wat je ziet. -->
+  <!-- MOLLIE FORMS: formulier 231, het verlengformulier. Zonder JavaScript is dit wat je ziet. -->
   <div class="mollie" data-vl-mollie>
-    <form method="post" action="#betaald" onsubmit="event.preventDefault();window.__sent={email:this.email.value,periode:(this.querySelector('[name=periode]:checked')||{}).value,methode:(this.querySelector('[name=methode]:checked')||{}).value};">
-<label>E-mailadres <input type="email" name="email"></label>
-<label><input type="radio" name="periode" value="maand" checked> Maand - € 3,49</label>
-<label><input type="radio" name="periode" value="jaar"> Jaar - € 34,90</label>
-<label><input type="radio" name="methode" value="ideal"> iDEAL</label>
-<label><input type="radio" name="methode" value="paypal"> PayPal</label>
-<button type="submit">Betalen</button></form>
+    <form method="post" action="#betaald" onsubmit="event.preventDefault();window.__sent={sub:(event.submitter||{}).name,email:this.email.value,naam:this.naam.value,periode:(this.querySelector('[name=periode]:checked')||{}).value};">
+<p><label for="n1">Naam *</label><input id="n1" type="text" name="naam" required></p>
+<p><label for="e1">E-mailadres *</label><input id="e1" type="email" name="email" required></p>
+<p><label><input type="radio" name="periode" value="m" checked> Buddy (€3,49 per maand)</label><label><input type="radio" name="periode" value="j"> Buddy (€34,90 per jaar)</label></p>
+<p><label><input type="radio" name="methode" value="ideal" checked> iDEAL</label><label><input type="radio" name="methode" value="pp"> PayPal</label></p>
+<p><label><input type="checkbox" name="akkoord" required> Ik ga akkoord met de voorwaarden</label></p>
+<div>Totaal: € 3,49</div>
+<button type="submit" name="rfmp_submit">Betalen</button></form>
   </div>
 
 <script>
@@ -120,6 +132,26 @@
     return ctrl.radios.map(function (r) {
       var lab = r.closest('label') || (r.id ? ctrl.form.querySelector('label[for="' + r.id + '"]') : null);
       return { text: ((lab && lab.textContent) || '') + ' ' + r.value, pick: function () { if (!r.checked) { r.checked = true; fire(r); } } };
+    });
+  }
+  function fieldsIn(node) { return Array.prototype.slice.call(node.querySelectorAll('input:not([type="hidden"]),select,textarea,button')); }
+  function rowOf(ctrl, form) {
+    var own = ctrl.radios ? ctrl.radios : [ctrl], el = own[0];
+    while (el.parentElement && el.parentElement !== form && fieldsIn(el.parentElement).every(function (f) { return own.indexOf(f) > -1; })) el = el.parentElement;
+    return el;
+  }
+  // Verbergt een veld dat wij zelf invullen, met zijn label erbij.
+  function hideCtrl(ctrl, form) {
+    if (!ctrl) return;
+    var row = rowOf(ctrl, form); row.classList.add('bb-weg');
+    var prev = row.previousElementSibling;
+    if (prev && prev.tagName === 'LABEL' && !fieldsIn(prev).length) prev.classList.add('bb-weg');
+  }
+  function hideTotal(node) {
+    Array.prototype.forEach.call(node.querySelectorAll('div,p,strong,span'), function (el) {
+      if (fieldsIn(el).length) return;
+      var t = (el.textContent || '').trim();
+      if (/^totaal\b/i.test(t) && t.length < 40) el.classList.add('bb-weg');
     });
   }
   function findControl(form, words) {
@@ -147,8 +179,16 @@
       form: form,
       email: form.querySelector('input[type="email"]') || Array.prototype.filter.call(form.querySelectorAll('input[type="text"]'), function (i) { return hasWord(i.name + ' ' + i.placeholder, CONFIG.words.email); })[0] || null,
       method: findControl(form, CONFIG.words.ideal.concat(['bancontact', 'paypal', 'betaalmethode'])),
-      period: findControl(form, CONFIG.words.maand.concat(CONFIG.words.jaar))
+      period: findControl(form, CONFIG.words.maand.concat(CONFIG.words.jaar)),
+      submit: form.querySelector('button[type="submit"],input[type="submit"]') || form.querySelector('button:not([type])')
     };
+    // Wat wij zelf invullen verbergen we. Andere velden (naam, voorwaarden) blijven zichtbaar.
+    hideCtrl(ref.email, form);
+    hideCtrl(ref.period, form);
+    if (ref.method && choices(ref.method).some(function (c) { return hasWord(c.text, CONFIG.words.ideal); })) hideCtrl(ref.method, form);
+    if (ref.submit) ref.submit.classList.add('bb-weg');
+    hideTotal($('[data-vl-mollie]'));
+    $('[data-vl-slot]').appendChild($('[data-vl-mollie]'));
     var heeftJaar = ref.period && choices(ref.period).some(function (c) { return hasWord(c.text, CONFIG.words.jaar); });
     if (!heeftJaar) { $('[data-vl-plans]').classList.add('bb-weg'); S.plan = 'maand'; }
     root.setAttribute('data-ready', '1');
@@ -183,10 +223,23 @@
     if (ref.email) { ref.email.value = S.email; fire(ref.email); }
     if (ref.method) { var i = choices(ref.method).filter(function (c) { return hasWord(c.text, CONFIG.words.ideal); })[0]; if (i) i.pick(); }
     if (ref.period) { var p = choices(ref.period).filter(function (c) { return hasWord(c.text, CONFIG.words[S.plan]); })[0]; if (p) p.pick(); }
+    // Verplichte velden van het formulier die nog leeg zijn: laten zien en niet versturen.
+    if (ref.form.checkValidity && !ref.form.checkValidity()) {
+      Array.prototype.forEach.call(ref.form.querySelectorAll(':invalid'), function (f) {
+        f.classList.add('bb-touched');
+        var el = f; while (el && el !== ref.form) { el.classList.remove('bb-weg'); el = el.parentElement; }
+      });
+      $('[data-vl-err]').textContent = 'Vul hieronder nog even aan wat er mist.';
+      if (ref.form.reportValidity) ref.form.reportValidity();
+      return;
+    }
     this.disabled = true; this.textContent = 'Even geduld…';
     var knop = this;
     setTimeout(function () { knop.disabled = false; render(); }, 8000);
-    if (ref.form.requestSubmit) ref.form.requestSubmit(); else ref.form.submit();
+    var submitter = ref.submit && ref.submit.type === 'submit' ? ref.submit : undefined;
+    if (ref.form.requestSubmit) ref.form.requestSubmit(submitter);
+    else if (ref.submit) ref.submit.click();
+    else ref.form.submit();
   });
 
   // Mollie Forms laadt soms na de pagina. Probeer het een paar seconden, anders blijft het plugin-formulier zichtbaar.
