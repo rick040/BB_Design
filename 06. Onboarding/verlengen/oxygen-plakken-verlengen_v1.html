@@ -16,6 +16,9 @@
   - Biedt formulier 141 geen jaaroptie aan, dan verbergt de pagina de jaarkeuze vanzelf.
   - Zonder JavaScript staat gewoon het Mollie-formulier op de pagina.
 
+  Het formulier wordt met do_shortcode geplaatst. Een losse shortcode in een Code Block voert
+  Oxygen niet altijd uit, in elk geval niet in de editor.
+
   CHECK voor livegang:
   - In Mollie Forms: waar stuurt formulier 141 naartoe na betalen? Als dat de pagina voor
     nieuwe klanten is ("je krijgt je doorstuuradres"), maak dan een kopie van het formulier
@@ -89,7 +92,7 @@
 
   <!-- MOLLIE FORMS: zelfde formulier als bij aanmelden. Zonder JavaScript is dit wat je ziet. -->
   <div class="mollie" data-vl-mollie>
-    [mollie-forms id="141"]
+    <?php echo do_shortcode('[mollie-forms id="141"]'); ?>
   </div>
 
 <script>
