@@ -1,0 +1,198 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="margin:0"><!-- ===================== START KOPIEREN VANAF HIER ===================== -->
+<!--
+  BETAALBUDDY VERLENGEN v1 (1 dec 2026)
+  Eén Oxygen Code Block (HTML-tab) op betaalbuddy.nl/verlengen/. Voor wie al een account heeft.
+  De mails van Buddy linken hierheen als  /verlengen/#e=<mailadres>. Het adres staat na een #:
+  dat stuurt de browser niet naar de server, dus het komt niet in logs of statistieken. Het
+  script vult het in het Mollie-formulier in en haalt het daarna uit de adresbalk.
+
+  Hoe het werkt:
+  - Mollie-formulier 141 (hetzelfde als bij aanmelden) staat verborgen op de pagina. Wij tonen
+    alleen: het mailadres, maand of jaar, en de betaalknop. De knop vult het formulier en
+    verstuurt het.
+  - De backend koppelt de betaling binnen ongeveer 10 minuten aan het account met hetzelfde
+    mailadres, verlengt de toegang en mailt een bevestiging. Maand = 31 dagen, jaar (vanaf
+    EUR 34,90) = 365 dagen.
+  - Biedt formulier 141 geen jaaroptie aan, dan verbergt de pagina de jaarkeuze vanzelf.
+  - Zonder JavaScript staat gewoon het Mollie-formulier op de pagina.
+
+  CHECK voor livegang:
+  - In Mollie Forms: waar stuurt formulier 141 naartoe na betalen? Als dat de pagina voor
+    nieuwe klanten is ("je krijgt je doorstuuradres"), maak dan een kopie van het formulier
+    met als bedankpagina /verlengen/?klaar=1. Zet dan hieronder bij CONFIG.form het nieuwe id.
+  - Zet de pagina op noindex (Rank Math): hij is alleen voor bestaande klanten.
+-->
+<div id="bb-vl">
+<style>
+#bb-vl{--b:#013bff;--bd:#0026a8;--ink:#111827;--mute:#646B78;--line:#E6E8EE;--bg:#F6F7F9;--tint:#E8EEFF;
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;color:var(--ink);
+  background:var(--bg);padding:48px 16px 64px;min-height:70vh}
+#bb-vl *{box-sizing:border-box}
+.ct-code-block:has(> #bb-vl),.ct-code-block:has(#bb-vl){display:block!important;width:100%!important;max-width:none!important;padding:0!important}
+#bb-vl .card{max-width:460px;margin:0 auto;background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 1px 2px rgba(17,24,39,.06),0 12px 40px rgba(1,59,255,.08)}
+#bb-vl .logo{font-weight:700;letter-spacing:-.05em;font-size:20px;text-align:center;margin-bottom:18px}
+#bb-vl .logo span{color:var(--b)}
+#bb-vl h1{font-size:28px;line-height:1.12;letter-spacing:-.03em;font-weight:600;margin:0 0 8px;text-align:center}
+#bb-vl .sub{color:var(--mute);text-align:center;margin:0 0 22px}
+#bb-vl .lbl{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+#bb-vl .chip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:0 6px 0 14px;height:50px;font-size:15px}
+#bb-vl .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bb-vl .chip button,#bb-vl .link{flex:none;border:0;background:none;color:var(--b);font-size:14px;font-weight:500;font-family:inherit;padding:8px 10px;cursor:pointer}
+#bb-vl input.mail{width:100%;height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px;font-weight:400;font-family:inherit;color:var(--ink)}
+#bb-vl input.mail:focus{outline:none;border-color:var(--b)}
+#bb-vl input.mail[aria-invalid="true"]{border-color:var(--ink);background:#fff7f7}
+#bb-vl .err{color:#b42318;font-size:13.5px;min-height:18px;margin:6px 0 0}
+#bb-vl .plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+#bb-vl .plan{border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:left;background:#fff;cursor:pointer;font-family:inherit;color:var(--ink)}
+#bb-vl .plan b{display:block;font-size:22px;letter-spacing:-.02em;margin:2px 0}
+#bb-vl .plan small{color:var(--mute);font-size:13px}
+#bb-vl .plan[aria-pressed="true"]{border-color:var(--b);background:var(--tint)}
+#bb-vl .plan .tag{display:inline-block;background:#FFCE31;color:var(--ink);font-size:11.5px;font-weight:600;border-radius:99px;padding:1px 8px;margin-left:4px}
+#bb-vl .pay{display:block;width:100%;height:54px;margin-top:20px;border:0;border-radius:16px;background:var(--b);color:#fff;font-size:17px;font-weight:600;font-family:inherit;cursor:pointer}
+#bb-vl .pay[disabled]{opacity:.6;cursor:wait}
+#bb-vl .payee{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute);margin-top:14px}
+#bb-vl .fine{font-size:12.5px;color:var(--mute);text-align:center;margin:14px 0 0}
+#bb-vl .fine a{color:var(--mute)}
+#bb-vl .done{text-align:center}
+#bb-vl .done .big{font-size:44px;margin-bottom:6px;color:var(--b)}
+#bb-vl .bb-weg{display:none!important}
+#bb-vl[data-ready] .mollie{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+#bb-vl .mollie{margin-top:18px}
+</style>
+
+  <div class="card" data-vl-form-card hidden>
+    <div class="logo">betaal<span>buddy</span></div>
+    <h1>Verleng je Betaalbuddy</h1>
+    <p class="sub">Je herinneringen en agenda lopen gewoon door. Wat je nu betaalt, komt achter je huidige periode.</p>
+
+    <p class="lbl">Je account</p>
+    <div class="chip" data-vl-chip hidden><span>Seintjes naar <b data-vl-out></b></span><button type="button" data-vl-edit>wijzig</button></div>
+    <input class="mail" data-vl-mail type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="jij@gmail.com" aria-label="Mailadres van je account">
+    <p class="err" data-vl-err role="alert"></p>
+
+    <div class="plans" data-vl-plans>
+      <button type="button" class="plan" data-vl-plan="maand" aria-pressed="true"><small>Per maand</small><b>€3,49</b><small>31 dagen</small></button>
+      <button type="button" class="plan" data-vl-plan="jaar" aria-pressed="false"><small>Per jaar <span class="tag">2 mnd gratis</span></small><b>€34,90</b><small>365 dagen</small></button>
+    </div>
+
+    <button type="button" class="pay" data-vl-pay>Betaal €3,49</button>
+    <div class="payee">Bij Mollie en op je bankafschrift staat <b>PRJCT Agency</b> als ontvanger. Dat is het bedrijf achter Betaalbuddy.</div>
+    <p class="fine">Betaal met het mailadres van je account, dan koppelen we het vanzelf. Je krijgt binnen een paar minuten een bevestiging. Geen automatische incasso. <a href="/voorwaarden/">Voorwaarden</a></p>
+  </div>
+
+  <div class="card done" data-vl-done hidden>
+    <div class="logo">betaal<span>buddy</span></div>
+    <div class="big">✓</div>
+    <h1>Dank je, betaling ontvangen</h1>
+    <p class="sub">Binnen een paar minuten krijg je een mail dat je account weer actief is. Je hoeft verder niets te doen.</p>
+  </div>
+
+  <!-- MOLLIE FORMS: zelfde formulier als bij aanmelden. Zonder JavaScript is dit wat je ziet. -->
+  <div class="mollie" data-vl-mollie>
+    <form method="post" action="#betaald" onsubmit="event.preventDefault();window.__sent={email:this.email.value,periode:(this.querySelector('[name=periode]:checked')||{}).value,methode:(this.querySelector('[name=methode]:checked')||{}).value};">
+<label>E-mailadres <input type="email" name="email"></label>
+<label><input type="radio" name="periode" value="maand" checked> Maand - € 3,49</label>
+<label><input type="radio" name="periode" value="jaar"> Jaar - € 34,90</label>
+<label><input type="radio" name="methode" value="ideal"> iDEAL</label>
+<label><input type="radio" name="methode" value="paypal"> PayPal</label>
+<button type="submit">Betalen</button></form>
+  </div>
+
+<script>
+(function () {
+  var CONFIG = {
+    prijs: { maand: '€3,49', jaar: '€34,90' },
+    words: { email: ['mail'], maand: ['maand', 'month', 'mnd'], jaar: ['jaar', 'year', 'jr'], ideal: ['ideal', 'wero'] }
+  };
+  var root = document.getElementById('bb-vl');
+  var $ = function (s) { return root.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+  var S = { email: '', plan: 'maand', editing: false };
+
+  function fire(el) { ['input', 'change'].forEach(function (t) { try { el.dispatchEvent(new Event(t, { bubbles: true })); } catch (e) {} }); }
+  function hasWord(t, list) { t = String(t || '').toLowerCase(); return list.some(function (w) { return t.indexOf(w) > -1; }); }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim()); }
+  function choices(ctrl) {
+    if (!ctrl) return [];
+    if (ctrl.tagName === 'SELECT') return Array.prototype.map.call(ctrl.options, function (o) {
+      return { text: o.textContent + ' ' + o.value, pick: function () { if (ctrl.value !== o.value) { ctrl.value = o.value; fire(ctrl); } } };
+    });
+    return ctrl.radios.map(function (r) {
+      var lab = r.closest('label') || (r.id ? ctrl.form.querySelector('label[for="' + r.id + '"]') : null);
+      return { text: ((lab && lab.textContent) || '') + ' ' + r.value, pick: function () { if (!r.checked) { r.checked = true; fire(r); } } };
+    });
+  }
+  function findControl(form, words) {
+    var sel = Array.prototype.filter.call(form.querySelectorAll('select'), function (x) { return hasWord(x.textContent + ' ' + x.name, words); })[0];
+    if (sel) return sel;
+    var groups = {};
+    Array.prototype.forEach.call(form.querySelectorAll('input[type="radio"]'), function (r) { (groups[r.name] = groups[r.name] || []).push(r); });
+    for (var n in groups) { var g = { radios: groups[n], form: form }; if (choices(g).some(function (c) { return hasWord(c.text, words); })) return g; }
+    return null;
+  }
+
+  // Mailadres uit de link halen en meteen uit de adresbalk verwijderen.
+  var m = /(?:^#|&)e=([^&]+)/.exec(location.hash || '');
+  if (m) { try { S.email = decodeURIComponent(m[1]).trim().toLowerCase(); } catch (e) {} }
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('klaar') === '1') { $('[data-vl-done]').hidden = false; root.setAttribute('data-ready', '1'); return; }
+
+  var ref = null;
+  function enhance() {
+    var form = $('[data-vl-mollie] form');
+    if (!form) return false;
+    ref = {
+      form: form,
+      email: form.querySelector('input[type="email"]') || Array.prototype.filter.call(form.querySelectorAll('input[type="text"]'), function (i) { return hasWord(i.name + ' ' + i.placeholder, CONFIG.words.email); })[0] || null,
+      method: findControl(form, CONFIG.words.ideal.concat(['bancontact', 'paypal', 'betaalmethode'])),
+      period: findControl(form, CONFIG.words.maand.concat(CONFIG.words.jaar))
+    };
+    var heeftJaar = ref.period && choices(ref.period).some(function (c) { return hasWord(c.text, CONFIG.words.jaar); });
+    if (!heeftJaar) { $('[data-vl-plans]').classList.add('bb-weg'); S.plan = 'maand'; }
+    root.setAttribute('data-ready', '1');
+    $('[data-vl-form-card]').hidden = false;
+    render();
+    return true;
+  }
+
+  function render() {
+    var known = validEmail(S.email) && !S.editing;
+    $('[data-vl-chip]').hidden = !known;
+    $('[data-vl-mail]').classList.toggle('bb-weg', known);
+    $('[data-vl-out]').textContent = S.email;
+    if (!known && !$('[data-vl-mail]').value) $('[data-vl-mail]').value = S.email;
+    $$('[data-vl-plan]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vl-plan') === S.plan)); });
+    $('[data-vl-pay]').textContent = 'Betaal ' + CONFIG.prijs[S.plan];
+  }
+
+  $('[data-vl-edit]').addEventListener('click', function () { S.editing = true; render(); $('[data-vl-mail]').focus(); });
+  $('[data-vl-mail]').addEventListener('input', function () { S.email = this.value.trim().toLowerCase(); this.removeAttribute('aria-invalid'); $('[data-vl-err]').textContent = ''; });
+  $$('[data-vl-plan]').forEach(function (b) { b.addEventListener('click', function () { S.plan = b.getAttribute('data-vl-plan'); render(); }); });
+
+  $('[data-vl-pay]').addEventListener('click', function () {
+    if (!S.editing && !validEmail(S.email)) S.email = ($('[data-vl-mail]').value || '').trim().toLowerCase();
+    if (!validEmail(S.email)) {
+      S.editing = true; render();
+      $('[data-vl-mail]').setAttribute('aria-invalid', 'true');
+      $('[data-vl-err]').textContent = 'Vul het mailadres van je Betaalbuddy-account in.';
+      $('[data-vl-mail]').focus(); return;
+    }
+    if (!ref || !ref.form) { $('[data-vl-err]').textContent = 'Het betaalformulier laadt nog. Probeer het zo opnieuw.'; return; }
+    if (ref.email) { ref.email.value = S.email; fire(ref.email); }
+    if (ref.method) { var i = choices(ref.method).filter(function (c) { return hasWord(c.text, CONFIG.words.ideal); })[0]; if (i) i.pick(); }
+    if (ref.period) { var p = choices(ref.period).filter(function (c) { return hasWord(c.text, CONFIG.words[S.plan]); })[0]; if (p) p.pick(); }
+    this.disabled = true; this.textContent = 'Even geduld…';
+    var knop = this;
+    setTimeout(function () { knop.disabled = false; render(); }, 8000);
+    if (ref.form.requestSubmit) ref.form.requestSubmit(); else ref.form.submit();
+  });
+
+  // Mollie Forms laadt soms na de pagina. Probeer het een paar seconden, anders blijft het plugin-formulier zichtbaar.
+  var pogingen = 0;
+  (function wacht() { if (enhance()) return; if (++pogingen < 40) setTimeout(wacht, 150); })();
+})();
+</script>
+</div>
+<!-- ===================== STOP KOPIEREN ===================== -->
