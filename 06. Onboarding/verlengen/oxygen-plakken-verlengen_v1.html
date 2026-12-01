@@ -7,22 +7,22 @@
   script vult het in het Mollie-formulier in en haalt het daarna uit de adresbalk.
 
   Hoe het werkt:
-  - Mollie-formulier 141 (hetzelfde als bij aanmelden) staat verborgen op de pagina. Wij tonen
+  - Mollie-formulier 231 (kopie van 141, met bedankpagina /verlengen/?klaar=1) staat verborgen op de pagina. Wij tonen
     alleen: het mailadres, maand of jaar, en de betaalknop. De knop vult het formulier en
     verstuurt het.
   - De backend koppelt de betaling binnen ongeveer 10 minuten aan het account met hetzelfde
     mailadres, verlengt de toegang en mailt een bevestiging. Maand = 31 dagen, jaar (vanaf
     EUR 34,90) = 365 dagen.
-  - Biedt formulier 141 geen jaaroptie aan, dan verbergt de pagina de jaarkeuze vanzelf.
+  - Biedt formulier 231 geen jaaroptie aan, dan verbergt de pagina de jaarkeuze vanzelf.
   - Zonder JavaScript staat gewoon het Mollie-formulier op de pagina.
 
   Het formulier wordt met do_shortcode geplaatst. Een losse shortcode in een Code Block voert
   Oxygen niet altijd uit, in elk geval niet in de editor.
 
   CHECK voor livegang:
-  - In Mollie Forms: waar stuurt formulier 141 naartoe na betalen? Als dat de pagina voor
-    nieuwe klanten is ("je krijgt je doorstuuradres"), maak dan een kopie van het formulier
-    met als bedankpagina /verlengen/?klaar=1. Zet dan hieronder bij CONFIG.form het nieuwe id.
+  - Formulier 231 heeft twee prijsopties: "Buddy (€3,49 per maand)" en "Buddy (€34,90 per jaar)",
+    allebei eenmalig. Het woord "jaar" moet in de tweede staan.
+  - De bevestigingsmail van formulier 231 is voor iemand die verlengt, niet voor een nieuwe klant.
   - Zet de pagina op noindex (Rank Math): hij is alleen voor bestaande klanten.
 -->
 <div id="bb-vl">
@@ -90,9 +90,9 @@
     <p class="sub">Binnen een paar minuten krijg je een mail dat je account weer actief is. Je hoeft verder niets te doen.</p>
   </div>
 
-  <!-- MOLLIE FORMS: zelfde formulier als bij aanmelden. Zonder JavaScript is dit wat je ziet. -->
+  <!-- MOLLIE FORMS: formulier 231, het verlengformulier. Zonder JavaScript is dit wat je ziet. -->
   <div class="mollie" data-vl-mollie>
-    <?php echo do_shortcode('[mollie-forms id="141"]'); ?>
+    <?php echo do_shortcode('[mollie-forms id="231"]'); ?>
   </div>
 
 <script>
