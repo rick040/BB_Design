@@ -43,8 +43,8 @@ Herken je jezelf? Laat je rekeningen weleens liggen terwijl het geld er gewoon i
 
 Wie in jouw omgeving zou hier als eerste iets aan hebben?
 
-**Eerste reactie:** Starten kan hier: https://betaalbuddy.nl (gebruik code EERSTE-XC9D bij het aanmelden)
-> Zet de code pas in de reactie als je hem in Supabase hebt aangemaakt. Wil je de plekken beter in de hand houden? Laat de code dan weg en stuur hem alleen per bericht.
+**Eerste reactie:** Zo start je, gratis tot en met 31 januari: stuur een mail naar start@in.betaalbuddy.nl met EERSTE-XC9D in het onderwerp. Je krijgt een mail terug met een bevestigingslink. Klik erop en je bent binnen. Meer uitleg: https://betaalbuddy.nl
+> Niet via de betaalknop op de site: daar wordt betaald. De code werkt alleen per mail.
 
 ---
 
