@@ -65,7 +65,8 @@ Nederlands, plat en gesproken. Spreek de lezer aan met je/jij, in korte zinnen. 
 - **Agenda:** een ICS-agendalink, zodat de vervaldatum in je agenda staat.
 - **Wekelijks overzicht.**
 - **Geen app, geen bankkoppeling.** Buddy ziet alleen wat jij doorstuurt; dat is ook een privacy-argument.
-- **Betaalmodel (sinds 5 oktober 2026):** je betaalt bij aanmelding en hebt dan de eerste maand. Er is **geen** proefperiode en niets gratis.
+- **Betaalmodel (sinds 5 oktober 2026):** je betaalt bij aanmelding en hebt dan de eerste maand. Geen automatische incasso: elke maand een factuur per mail, opzeggen met één mail naar stop@.
+- **Eerste maand gratis (besluit Rick, 3 december 2026):** voor de aanbodcampagne `BB_MaandGratis_2612` (concept M1) is de eerste maand gratis, daarna €3,49 per maand. Geldt pas in ads zodra de gratis route op de site live is. Gebruik het alleen in aanbod-concepten; de koude en warme concepten blijven zonder "gratis".
 - **Pakketten en prijzen** (prijspagina, bevestigd door Rick op 10 november 2026):
 
   | Pakket | Prijs | Wat erin zit |
@@ -103,7 +104,7 @@ Ze staan in het EmailTool-project onder `landingspaginas/`. Waar ze live komen t
 
 | Niet zeggen | Waarom |
 |---|---|
-| "gratis", "probeer gratis", "proefperiode", "X dagen gratis" | Er is geen gratis periode meer; de conversiecampagne mag de site niet tegenspreken |
+| "probeer gratis", "proefperiode", "X dagen gratis", "gratis" zonder voorwaarden | Alleen "eerste maand gratis" mag, in aanbod-concepten (M1 en later), altijd met "daarna €3,49 per maand" en de incasso- en opzegregel erbij. Buiten de aanbodcampagne geen "gratis" |
 | WhatsApp, Telegram, Signal | Niet beschikbaar |
 | "scant je inbox", "koppel je Gmail", "labelt je mails" | Oude versie; het product werkt nu met doorsturen |
 | "vanaf €2,99" of €2,99 in een ad over herinneringen of de agenda | Lite heeft geen reminder; gebruik €3,49 (pakket Buddy) |

@@ -28,6 +28,17 @@ import {
 } from "./eigen-huis/schema";
 import { ZoWerktAd } from "./zo-werkt-het/ZoWerktAd";
 import { VolHoofdAd } from "./vol-hoofd/VolHoofdAd";
+import { MaandGratisAd, MaandGratisStatic } from "./maand-gratis/MaandGratisAd";
+import {
+  defaultBonStatic,
+  defaultCadeauStatic,
+  defaultMaandGratisProps,
+  type MaandGratisProps,
+  maandGratisSchema,
+  maandGratisStaticSchema,
+  maandGratisTotal,
+  STATIC_FRAMES as MAAND_STATIC_FRAMES,
+} from "./maand-gratis/schema";
 import { defaultVolHoofdProps, type VolHoofdProps, volHoofdSchema, volHoofdTotal } from "./vol-hoofd/schema";
 import { defaultZoWerktProps, type ZoWerktProps, zoWerktSchema, zoWerktTotal } from "./zo-werkt-het/schema";
 import { BriefAd } from "./brief-maker/BriefAd";
@@ -63,6 +74,10 @@ const eigenHuisMetadata: CalculateMetadataFunction<EigenHuisProps> = ({ props })
 
 const zoWerktMetadata: CalculateMetadataFunction<ZoWerktProps> = ({ props }) => ({
   durationInFrames: zoWerktTotal(props.timing),
+});
+
+const maandGratisMetadata: CalculateMetadataFunction<MaandGratisProps> = ({ props }) => ({
+  durationInFrames: maandGratisTotal(props.timing),
 });
 
 const volHoofdMetadata: CalculateMetadataFunction<VolHoofdProps> = ({ props }) => ({
@@ -268,6 +283,72 @@ export const RemotionRoot: React.FC = () => (
         fps={FPS}
         width={1080}
         height={1350}
+      />
+    </Folder>
+
+    {/* Meta-campagne 2612 · M1 "Een maand op ons", eerste maand gratis (CONCEPT-M1.md) */}
+    <Folder name="Campagne2612-M1-MaandGratis">
+      <Composition
+        id="BB-M1MaandGratis-Reel"
+        component={MaandGratisAd}
+        schema={maandGratisSchema}
+        defaultProps={defaultMaandGratisProps}
+        calculateMetadata={maandGratisMetadata}
+        durationInFrames={maandGratisTotal(defaultMaandGratisProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BB-M1MaandGratis-Feed"
+        component={MaandGratisAd}
+        schema={maandGratisSchema}
+        defaultProps={defaultMaandGratisProps}
+        calculateMetadata={maandGratisMetadata}
+        durationInFrames={maandGratisTotal(defaultMaandGratisProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+      <Composition
+        id="BB-M1Cadeau-Static-Feed"
+        component={MaandGratisStatic}
+        schema={maandGratisStaticSchema}
+        defaultProps={defaultCadeauStatic}
+        durationInFrames={MAAND_STATIC_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+      <Composition
+        id="BB-M1Cadeau-Static-Story"
+        component={MaandGratisStatic}
+        schema={maandGratisStaticSchema}
+        defaultProps={defaultCadeauStatic}
+        durationInFrames={MAAND_STATIC_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BB-M1Bon-Static-Feed"
+        component={MaandGratisStatic}
+        schema={maandGratisStaticSchema}
+        defaultProps={defaultBonStatic}
+        durationInFrames={MAAND_STATIC_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+      <Composition
+        id="BB-M1Bon-Static-Story"
+        component={MaandGratisStatic}
+        schema={maandGratisStaticSchema}
+        defaultProps={defaultBonStatic}
+        durationInFrames={MAAND_STATIC_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
       />
     </Folder>
 

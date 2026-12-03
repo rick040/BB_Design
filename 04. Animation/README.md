@@ -23,6 +23,7 @@ Advertentienamen voor Ads Manager staan tussen haakjes; de MP4's en covers in `r
 | W1 · warm | "Zo werkt het" ([`CONCEPT-W1.md`](./CONCEPT-W1.md)) (`BB_W1_ZoWerktHet`) | `BB-W1ZoWerkt-Reel` / `BB-W1ZoWerkt-Feed` | 9:16 / 4:5 | 15.0 s |
 | W2 · warm | "Brief van de maker" ([`CONCEPT-W2.md`](./CONCEPT-W2.md)) (`BB_W2_Brief`, ook als static 4:5) | `BB-W2Brief-Reel` / `BB-W2Brief-Feed` | 9:16 / 4:5 | 15.0 s |
 | A1 · koud | "Eén tabblad minder" ([`CONCEPT-A1.md`](./CONCEPT-A1.md)) (`BB_A1_VolHoofd`) | `BB-A1VolHoofd-Reel` / `BB-A1VolHoofd-Feed` | 9:16 / 4:5 | 14.8 s |
+| M1 · aanbod | "Een maand op ons", eerste maand gratis ([`CONCEPT-M1.md`](./CONCEPT-M1.md)) (`BB_M1_MaandGratis`, plus statics `BB_M1_Cadeau` en `BB_M1_Bon` in 4:5 en 9:16) | `BB-M1MaandGratis-Reel` / `BB-M1MaandGratis-Feed` | 9:16 / 4:5 | 12.8 s |
 <!-- campagne2612-rows -->
 
 ### Campagne "Rustig op tijd" (PM-151, `adSafeZone` aan)
@@ -189,7 +190,7 @@ All brand elements (mascot, app icon, notification, CTA pill, calendar tile, wor
 
 The default copy follows the BetaalBuddy changelog. Keep these in mind when you edit:
 
-- No "gratis" or trial. The new pricing model has no free period.
+- "gratis" only as "eerste maand gratis" with the terms (since 3 Dec 2026, campaign `BB_MaandGratis_2612`, concept M1). Never "probeer gratis" or a trial without terms.
 - No WhatsApp, Telegram or Signal. They are not available yet.
 - No "scant je inbox" or Gmail connection. The product works by forwarding.
 - No price in a reminder ad. Basic has no reminders.

@@ -5,6 +5,11 @@ script `05. Pitch/prognose-lening-5k/lening.py`). De budgetten hieronder zijn pr
 Basis-scenario. Alles staat of valt met één getal: **een betalende klant via advertenties kost
 hoogstens €12 (CAC)**. Daarom is het plan in drie fasen opgedeeld, met een beslismoment ertussen.
 
+> **Aanvulling 3 december 2026:** de eerste maand is gratis. Naast koud en warm loopt een
+> aanbodcampagne van €2 per dag (`BB_MaandGratis_2612`, optimaliseert op gratis aanmeldingen).
+> Opzet, voorwaarden vóór livegang en beslisregels: `CAMPAGNE-MAAND-GRATIS-2612.md`. Met een
+> gratis maand telt de CAC pas als de eerste factuur betaald is.
+
 ## In één oogopslag
 
 | Fase | Periode | Budget per maand | Per dag | Doel nieuwe betalende klanten via ads | Verder als |
