@@ -20,7 +20,7 @@
 | Invalshoek (USP) | prijs: aanmaning | doelgroep: op jezelf | uitleg | vol hoofd | **aanbod: eerste maand gratis, met eerlijke voorwaarden** |
 | Visueel systeem | rollend bedrag | kaarten worden tegels | telefoon-mockup | browsertabbladen | **cadeauverpakte kalenderpagina, daarna een bon** |
 | Rol van Buddy | springt op rekening | vangt en gooit kaarten | kijkt mee | vangt tab | **trekt het lint los, hupt bij elk seintje, hangt aan de bon zodat die uitrolt** |
-| Einde | terugspoelen | volle maand | actie + prijs | opluchting | **de voorwaarden: vandaag €0,00** |
+| Einde | terugspoelen | volle maand | actie + prijs | opluchting | **de voorwaarden: daarna €3,49, geen incasso** |
 | Slotbeeld (CTA) | Buddy naast €12 | sleutel op hoofd | springt over stappen | leunt tegen knop | **Buddy is zelf het cadeau: de strik valt op zijn hoofd** |
 | Overgangen | rol-cut | deuren, flip | sheet, slide | tab-open, tab-dicht | **lint-kruis (scène opent uit het lint), afscheuren (scheurkalender)** |
 
@@ -40,8 +40,9 @@
 
 ### 3 · "En na die maand?" (7,0 tot 10,4 s) · afscheuren naar licht
 - 7,0 s de maand scheurt af als een kalenderblaadje.
-- 7,27 s Buddy hangt aan de bon en trekt hem met zijn gewicht uit de gleuf: Eerste maand €0,00 · Daarna per maand €3,49 · Automatische incasso Nee · Opzeggen Eén mail · **Vandaag betaal je €0,00**.
-- 9,0 s gele stempel **Gratis** ernaast · 9,73 s Buddy knippert.
+- 7,27 s Buddy hangt aan de bon en trekt hem met zijn gewicht uit de gleuf: Eerste maand €0,00 · Betalen Per factuur · Opzeggen Eén mail · **Daarna per maand €3,49**.
+- 9,0 s gele stempel **Geen incasso** ernaast · 9,73 s Buddy knippert.
+- De bon beantwoordt de kop "En na die maand?": daarom staat hier de prijs ná de gratis maand groot, en geen "Gratis"-stempel (aangepast op feedback van Rick, 4 dec). De Bon-static houdt "Vandaag betaal je €0,00" met de stempel Gratis, want daar is dat de kop.
 
 ### 4 · CTA (10,0 tot 12,8 s) · lint-kruis naar blauw
 - 10,13 s witte Buddy · 10,47 s woordmerk · 10,6 s de gele strik valt op Buddy's hoofd, ogen blij.
@@ -49,7 +50,7 @@
 
 ### Statics
 - **Cadeau** (feed en story): kop "Je eerste maand Buddy is gratis.", ingepakte maand met label, subregel "Daarna €3,49 per maand. Geen automatische incasso."
-- **Bon** (feed en story): kop "Vandaag betaal je €0,00.", de volle bon met stempel, subregel "Je eerste maand is gratis. Geen app. Geen bankkoppeling."
+- **Bon** (feed en story): kop "Vandaag betaal je €0,00.", de bon met "Vandaag betaal je €0,00" en stempel Gratis (eigen bon-props in `defaultBonStatic`), subregel "Je eerste maand is gratis. Geen app. Geen bankkoppeling."
 
 ---
 
@@ -75,7 +76,7 @@ Doellengte mp3: ca. 12,2 s (video 12,8 s). De beeldmomenten zijn gemeten, de spr
 | 3,2 | Stuur je rekening door. | Lint gaat open (3,0 s), kop "Stuur ze door." |
 | 4,7 | Buddy zet hem in je agenda. | Rekeningen in de maand, de dagen lopen, seintjes vanaf 4,6 s |
 | 7,3 | Daarna drie euro negenenveertig per maand. | Kalender scheurt af (7,0 s), bon rolt uit |
-| 10,0 | Geen incasso. | Stempel Gratis staat (9,0 s) |
+| 10,0 | Geen incasso. | Stempel Geen incasso staat (9,0 s) |
 | 11,2 | Start je gratis maand. | Strik op Buddy (10,6 s), knop (10,9 s) |
 
 ## Caption (Reels, organisch)

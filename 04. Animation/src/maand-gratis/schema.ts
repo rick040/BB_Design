@@ -87,17 +87,18 @@ export const defaultMaandGratisProps: MaandGratisProps = {
     ],
     notificationTime: "jij kiest",
   },
+  // Video: the bon answers "En na die maand?", so the big number is the
+  // price after the free month and the stamp is the reassurance.
   bon: {
     headline: "En na die maand?",
     rows: [
       { label: "Eerste maand", value: "€0,00" },
-      { label: "Daarna per maand", value: "€3,49" },
-      { label: "Automatische incasso", value: "Nee" },
+      { label: "Betalen", value: "Per factuur" },
       { label: "Opzeggen", value: "Eén mail" },
     ],
-    totalLabel: "Vandaag betaal je",
-    totalValue: "€0,00",
-    stamp: "Gratis",
+    totalLabel: "Daarna per maand",
+    totalValue: "€3,49",
+    stamp: "Geen\nincasso",
   },
   cta: {
     button: "Start je gratis maand",
@@ -141,6 +142,20 @@ export const defaultCadeauStatic: MaandGratisStaticProps = {
 export const defaultBonStatic: MaandGratisStaticProps = {
   ...defaultMaandGratisProps,
   variant: "bon",
+  // The static's headline is "Vandaag betaal je €0,00", so here the bon
+  // shows today's total and the "Gratis" stamp.
+  bon: {
+    headline: "En na die maand?",
+    rows: [
+      { label: "Eerste maand", value: "€0,00" },
+      { label: "Daarna per maand", value: "€3,49" },
+      { label: "Automatische incasso", value: "Nee" },
+      { label: "Opzeggen", value: "Eén mail" },
+    ],
+    totalLabel: "Vandaag betaal je",
+    totalValue: "€0,00",
+    stamp: "Gratis",
+  },
   staticHeadline: "Vandaag betaal je\n€0,00.",
   staticSubline: "Je eerste maand is gratis.\nGeen app. Geen bankkoppeling.",
 };

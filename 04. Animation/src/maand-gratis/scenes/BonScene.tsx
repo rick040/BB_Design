@@ -13,7 +13,7 @@ import type { MaandGratisProps } from "../schema";
 export const BON_T = {
   unroll: 8, // Buddy grabs the receipt and starts pulling
   unrollLen: 46,
-  stamp: 60, // "Gratis" stamp lands next to the receipt
+  stamp: 60, // stamp ("Geen incasso" in the video) lands next to the receipt
   blink: 82,
 };
 
@@ -77,7 +77,8 @@ export const BonScene: React.FC<{ props: MaandGratisProps["bon"]; settled?: bool
   return (
     <SceneBg color={p.light}>
       <Headline text={props.headline} color={p.blue} delay={-8} stagger={3} />
-      <Stage offsetY={0}>
+      {/* Fewer rows: lower the receipt a bit so it sits in the middle. */}
+      <Stage offsetY={Math.max(0, 4 - props.rows.length) * 40}>
         <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 900, transform: `translate(${sh.x}px, ${sh.y}px)` }}>
           {/* Slot */}
           <div style={{ position: "absolute", left: R.x - 40, top: R.top - 26, width: R.w + 80, height: 40, borderRadius: 20, background: p.blue }} />
@@ -134,7 +135,10 @@ export const BonScene: React.FC<{ props: MaandGratisProps["bon"]; settled?: bool
               justifyContent: "center",
               fontFamily: fonts.display,
               fontWeight: 600,
-              fontSize: 52,
+              fontSize: props.stamp.includes("\n") ? 40 : 52,
+              lineHeight: 1.05,
+              textAlign: "center",
+              whiteSpace: "pre-line",
               letterSpacing: headlineTracking,
               color: p.blue,
               opacity: Math.min(1, stamp * 2),
