@@ -59,6 +59,10 @@ export const maandGratisSchema = z.object({
     cta: z.number().min(1.6).max(5),
     transition: z.number().min(0.2).max(1),
   }),
+  // Voice-over (path in public/). Each line is cut from the ElevenLabs take
+  // and placed on its beat; see public/vo/maand-gratis/timing.json.
+  voiceOver: z.string(),
+  voiceVolume: z.number().min(0).max(1),
   music: z.string(),
   musicVolume: z.number().min(0).max(1),
   showSafeZones: z.boolean(),
@@ -118,6 +122,8 @@ export const defaultMaandGratisProps: MaandGratisProps = {
     cta: 2.8,
     transition: 0.4,
   },
+  voiceOver: "vo/maand-gratis/voice-over.mp3",
+  voiceVolume: 1,
   music: "",
   musicVolume: 0.6,
   showSafeZones: false,

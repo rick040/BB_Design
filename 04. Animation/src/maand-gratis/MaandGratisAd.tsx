@@ -55,6 +55,7 @@ export const MaandGratisAd: React.FC<MaandGratisProps> = (props) => (
     <AdSafeZoneProvider enabled={props.adSafeZone}>
       <AbsoluteFill style={{ background: props.colors.light }}>
         <Series {...props} />
+        {props.voiceOver ? <Audio src={staticFile(props.voiceOver)} volume={props.voiceVolume} /> : null}
         {props.music ? <Audio src={staticFile(props.music)} volume={props.musicVolume} /> : null}
         {props.showSafeZones ? <SafeZones /> : null}
       </AbsoluteFill>

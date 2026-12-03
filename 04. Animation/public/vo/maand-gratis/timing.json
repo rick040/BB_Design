@@ -1,0 +1,55 @@
+{
+  "source": "elevenlabs-raw.mp3 (ElevenLabs, stem Roos, eleven_v4, 11,39 s)",
+  "note": "Elke zin uit de ruwe opname geknipt en op zijn beeldmoment gezet; daarna -16 LUFS, true peak -1,5 dBTP.",
+  "videoLength": 12.8,
+  "lines": [
+    {
+      "text": "Je eerste maand Buddy is gratis.",
+      "src": [
+        0.0,
+        2.15
+      ],
+      "at": 0.15
+    },
+    {
+      "text": "Stuur je rekening door.",
+      "src": [
+        2.38,
+        3.62
+      ],
+      "at": 3.1
+    },
+    {
+      "text": "Buddy zet hem in je agenda.",
+      "src": [
+        3.88,
+        5.4
+      ],
+      "at": 4.55
+    },
+    {
+      "text": "Daarna drie euro negenenveertig per maand.",
+      "src": [
+        5.74,
+        8.44
+      ],
+      "at": 7.05
+    },
+    {
+      "text": "Geen incasso.",
+      "src": [
+        8.62,
+        9.62
+      ],
+      "at": 9.9
+    },
+    {
+      "text": "Start je gratis maand.",
+      "src": [
+        9.88,
+        11.39
+      ],
+      "at": 11.0
+    }
+  ]
+}

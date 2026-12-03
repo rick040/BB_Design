@@ -70,14 +70,18 @@ Doellengte mp3: ca. 12,2 s (video 12,8 s). De beeldmomenten zijn gemeten, de spr
 <break time="0.2s" /> Je eerste maand Buddy is gratis. <break time="0.9s" /> Stuur je rekening door. Buddy zet hem in je agenda. <break time="0.5s" /> Daarna drie euro negenenveertig per maand. Geen incasso. <break time="0.1s" /> Start je gratis maand.
 ```
 
-| Start (s) | Zin | Beeld (frame-exact) |
+**Opgenomen (4 dec):** ElevenLabs, stem Roos, model eleven_v4 (11,39 s). v4 negeert de breaks, dus elke zin is uit de opname geknipt en op zijn beeldmoment gezet (`public/vo/maand-gratis/timing.json`, bron `elevenlabs-raw.mp3`), daarna -16 LUFS. Staat als `voiceOver` in het schema en zit in beide MP4's.
+
+| Start (s, gemeten) | Zin | Beeld (frame-exact) |
 |---|---|---|
-| 0,2 | Je eerste maand Buddy is gratis. | Kop en cadeau met label Gratis, subregel op 1,0 s |
-| 3,2 | Stuur je rekening door. | Lint gaat open (3,0 s), kop "Stuur ze door." |
-| 4,7 | Buddy zet hem in je agenda. | Rekeningen in de maand, de dagen lopen, seintjes vanaf 4,6 s |
-| 7,3 | Daarna drie euro negenenveertig per maand. | Kalender scheurt af (7,0 s), bon rolt uit |
-| 10,0 | Geen incasso. | Stempel Geen incasso staat (9,0 s) |
-| 11,2 | Start je gratis maand. | Strik op Buddy (10,6 s), knop (10,9 s) |
+| 0,24 | Je eerste maand Buddy is gratis. | Kop en cadeau met label Gratis, subregel op 1,0 s |
+| 3,12 | Stuur je rekening door. | Lint gaat open (3,0 s), kop "Stuur ze door." |
+| 4,60 | Buddy zet hem in je agenda. | Rekeningen in de maand, de dagen lopen, seintjes vanaf 4,6 s |
+| 7,11 | Daarna drie euro negenenveertig per maand. | Kalender scheurt af (7,0 s), bon rolt uit tot €3,49 |
+| 9,94 | Geen incasso. | Stempel Geen incasso staat (9,0 s) |
+| 11,05 | Start je gratis maand. | Strik op Buddy (10,6 s), knop (10,9 s) |
+
+Nieuwe opname? Zet de mp3 in `public/vo/maand-gratis/`, pas de knippunten in `timing.json` aan en bouw `voice-over.mp3` opnieuw (de stappen staan in de commit van 4 dec), of zet `voiceOver` in Studio op een eigen bestand.
 
 ## Caption (Reels, organisch)
 
