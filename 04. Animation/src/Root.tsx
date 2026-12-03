@@ -27,6 +27,10 @@ import {
   eigenHuisTotal,
 } from "./eigen-huis/schema";
 import { ZoWerktAd } from "./zo-werkt-het/ZoWerktAd";
+import { GeenAiAd } from "./geen-ai/GeenAiAd";
+import { NiksKoppelenAd } from "./niks-koppelen/NiksKoppelenAd";
+import { defaultNiksKoppelenProps, type NiksKoppelenProps, niksKoppelenSchema, niksKoppelenTotal } from "./niks-koppelen/schema";
+import { defaultGeenAiProps, type GeenAiProps, geenAiSchema, geenAiTotal } from "./geen-ai/schema";
 import { VolHoofdAd } from "./vol-hoofd/VolHoofdAd";
 import { defaultVolHoofdProps, type VolHoofdProps, volHoofdSchema, volHoofdTotal } from "./vol-hoofd/schema";
 import { defaultZoWerktProps, type ZoWerktProps, zoWerktSchema, zoWerktTotal } from "./zo-werkt-het/schema";
@@ -63,6 +67,14 @@ const eigenHuisMetadata: CalculateMetadataFunction<EigenHuisProps> = ({ props })
 
 const zoWerktMetadata: CalculateMetadataFunction<ZoWerktProps> = ({ props }) => ({
   durationInFrames: zoWerktTotal(props.timing),
+});
+
+const geenAiMetadata: CalculateMetadataFunction<GeenAiProps> = ({ props }) => ({
+  durationInFrames: geenAiTotal(props.timing),
+});
+
+const niksKoppelenMetadata: CalculateMetadataFunction<NiksKoppelenProps> = ({ props }) => ({
+  durationInFrames: niksKoppelenTotal(props.timing),
 });
 
 const volHoofdMetadata: CalculateMetadataFunction<VolHoofdProps> = ({ props }) => ({
@@ -265,6 +277,58 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={defaultZoWerktProps}
         calculateMetadata={zoWerktMetadata}
         durationInFrames={zoWerktTotal(defaultZoWerktProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+    </Folder>
+
+    {/* Meta-campagne 2612 · W2b "Geen AI" (CONCEPT-W2B.md) */}
+    <Folder name="Campagne2612-W2b-GeenAI">
+      <Composition
+        id="BB-W2bGeenAI-Reel"
+        component={GeenAiAd}
+        schema={geenAiSchema}
+        defaultProps={defaultGeenAiProps}
+        calculateMetadata={geenAiMetadata}
+        durationInFrames={geenAiTotal(defaultGeenAiProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BB-W2bGeenAI-Feed"
+        component={GeenAiAd}
+        schema={geenAiSchema}
+        defaultProps={defaultGeenAiProps}
+        calculateMetadata={geenAiMetadata}
+        durationInFrames={geenAiTotal(defaultGeenAiProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+    </Folder>
+
+    {/* Meta-campagne 2612 · W3 "Niks koppelen" (CONCEPT-W3.md) */}
+    <Folder name="Campagne2612-W3-NiksKoppelen">
+      <Composition
+        id="BB-W3NiksKoppelen-Reel"
+        component={NiksKoppelenAd}
+        schema={niksKoppelenSchema}
+        defaultProps={defaultNiksKoppelenProps}
+        calculateMetadata={niksKoppelenMetadata}
+        durationInFrames={niksKoppelenTotal(defaultNiksKoppelenProps.timing)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BB-W3NiksKoppelen-Feed"
+        component={NiksKoppelenAd}
+        schema={niksKoppelenSchema}
+        defaultProps={defaultNiksKoppelenProps}
+        calculateMetadata={niksKoppelenMetadata}
+        durationInFrames={niksKoppelenTotal(defaultNiksKoppelenProps.timing)}
         fps={FPS}
         width={1080}
         height={1350}

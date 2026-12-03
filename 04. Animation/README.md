@@ -22,6 +22,8 @@ Advertentienamen voor Ads Manager staan tussen haakjes; de MP4's en covers in `r
 | K3 · koud | "Eén huurcontract, zeven rekeningen" ([`CONCEPT-K3.md`](./CONCEPT-K3.md)) (`BB_K3_EigenHuis`) | `BB-K3EigenHuis-Reel` / `BB-K3EigenHuis-Feed` | 9:16 / 4:5 | 12.0 s |
 | W1 · warm | "Zo werkt het" ([`CONCEPT-W1.md`](./CONCEPT-W1.md)) (`BB_W1_ZoWerktHet`) | `BB-W1ZoWerkt-Reel` / `BB-W1ZoWerkt-Feed` | 9:16 / 4:5 | 15.0 s |
 | W2 · warm | "Brief van de maker" ([`CONCEPT-W2.md`](./CONCEPT-W2.md)) (`BB_W2_Brief`, ook als static 4:5) | `BB-W2Brief-Reel` / `BB-W2Brief-Feed` | 9:16 / 4:5 | 15.0 s |
+| W2b · warm | "Herinneringen zonder AI" ([`CONCEPT-W2B.md`](./CONCEPT-W2B.md)) (`BB_W2b_GeenAI`), vervangt W2 in de warme laag | `BB-W2bGeenAI-Reel` / `BB-W2bGeenAI-Feed` | 9:16 / 4:5 | 12.6 s |
+| W3 · warm | "Niks koppelen" ([`CONCEPT-W3.md`](./CONCEPT-W3.md)) (`BB_W3_NiksKoppelen`) | `BB-W3NiksKoppelen-Reel` / `BB-W3NiksKoppelen-Feed` | 9:16 / 4:5 | 10.8 s |
 | A1 · koud | "Eén tabblad minder" ([`CONCEPT-A1.md`](./CONCEPT-A1.md)) (`BB_A1_VolHoofd`) | `BB-A1VolHoofd-Reel` / `BB-A1VolHoofd-Feed` | 9:16 / 4:5 | 14.8 s |
 <!-- campagne2612-rows -->
 
@@ -109,6 +111,12 @@ npm run still:zo-werkt-het       # W1 cover → out/BB-W1ZoWerkt-Reel-cover.png
 npm run render:brief-maker       # W2 → out/BB-W2Brief-Reel.mp4     (9:16)
 npm run render:brief-maker:feed  # W2 → out/BB-W2Brief-Feed.mp4     (4:5)
 npm run still:brief-maker:static # W2 static 4:5 → out/BB-W2Brief-Static.png
+npm run render:geen-ai           # W2b → out/BB-W2bGeenAI-Reel.mp4  (9:16)
+npm run render:geen-ai:feed      # W2b → out/BB-W2bGeenAI-Feed.mp4  (4:5)
+npm run still:geen-ai            # W2b cover → out/BB-W2bGeenAI-Reel-cover.png
+npm run render:niks-koppelen     # W3 → out/BB-W3NiksKoppelen-Reel.mp4 (9:16)
+npm run render:niks-koppelen:feed # W3 → out/BB-W3NiksKoppelen-Feed.mp4 (4:5)
+npm run still:niks-koppelen      # W3 cover → out/BB-W3NiksKoppelen-Reel-cover.png
 npm run render:vliegtuigje       # G10 → out/BB-G10Vliegtuigje-Reel.mp4 (9:16)
 npm run render:vliegtuigje:feed  # G10 → out/BB-G10Vliegtuigje-Feed.mp4 (4:5)
 npm run still:vliegtuigje        # G10 cover → out/BB-G10Vliegtuigje-Reel-cover.png
@@ -178,6 +186,7 @@ src/
   lib/                animation helpers, layout per format (+ opt-in AdSafeZoneProvider), palette,
                       transitions: focusPull, blinds, rollCut, doors, sheetUp (all plain CSS)
   achteraf-bf/ twaalf-52/ eigen-huis/ zo-werkt-het/ brief-maker/   Meta-campagne 2612: K1, K2, K3, W1, W2
+  geen-ai/ niks-koppelen/                                          Meta-campagne 2612: W2b, W3
   rustig/             campagne "Rustig op tijd": gedeelde onderdelen + RustigRoot (alle composities)
   <slug>/             Campagne Rustig op tijd: één map per video (zie tabel)
 public/fonts/         Space Grotesk + Geist (SIL OFL, bundled so renders work offline)
