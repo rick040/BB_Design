@@ -28,6 +28,21 @@ import {
 } from "./eigen-huis/schema";
 import { ZoWerktAd } from "./zo-werkt-het/ZoWerktAd";
 import { VolHoofdAd } from "./vol-hoofd/VolHoofdAd";
+import { Gm1Ad, Gm2Ad } from "./gratis-maand-gm/GmAds";
+import { Gm4Static } from "./gratis-maand-gm/Gm4Static";
+import {
+  defaultGm1Props,
+  defaultGm2Props,
+  defaultGm4Props,
+  GM4_FRAMES,
+  type Gm1Props,
+  type Gm2Props,
+  gm1Schema,
+  gm1Total,
+  gm2Schema,
+  gm2Total,
+  gm4Schema,
+} from "./gratis-maand-gm/schema";
 import { MaandGratisAd, MaandGratisStatic } from "./maand-gratis/MaandGratisAd";
 import {
   defaultBonStatic,
@@ -60,6 +75,8 @@ const privacyMetadata: CalculateMetadataFunction<PrivacyProps> = ({ props }) => 
   durationInFrames: privacyTotal(props.timing),
 });
 
+const gm1Metadata: CalculateMetadataFunction<Gm1Props> = ({ props }) => ({ durationInFrames: gm1Total(props.timing) });
+const gm2Metadata: CalculateMetadataFunction<Gm2Props> = ({ props }) => ({ durationInFrames: gm2Total(props.timing) });
 const achterafMetadata: CalculateMetadataFunction<AchterafProps> = ({ props }) => ({
   durationInFrames: achterafTotal(props.timing),
 });
@@ -346,6 +363,74 @@ export const RemotionRoot: React.FC = () => (
         schema={maandGratisStaticSchema}
         defaultProps={defaultBonStatic}
         durationInFrames={MAAND_STATIC_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+    </Folder>
+
+    {/* Meta-campagne 2612 · BB_MaandGratis_2612 · GM-ads (docs/META-CAMPAGNE-GRATIS-MAAND-2026-12.md) */}
+    <Folder name="Campagne2612-GM-GratisMaand">
+      <Composition
+        id="BB-GM1Incasso-Reel"
+        component={Gm1Ad}
+        schema={gm1Schema}
+        defaultProps={defaultGm1Props}
+        calculateMetadata={gm1Metadata}
+        durationInFrames={gm1Total(defaultGm1Props.timing)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BB-GM1Incasso-Feed"
+        component={Gm1Ad}
+        schema={gm1Schema}
+        defaultProps={defaultGm1Props}
+        calculateMetadata={gm1Metadata}
+        durationInFrames={gm1Total(defaultGm1Props.timing)}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+      <Composition
+        id="BB-GM2December-Reel"
+        component={Gm2Ad}
+        schema={gm2Schema}
+        defaultProps={defaultGm2Props}
+        calculateMetadata={gm2Metadata}
+        durationInFrames={gm2Total(defaultGm2Props.timing)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BB-GM2December-Feed"
+        component={Gm2Ad}
+        schema={gm2Schema}
+        defaultProps={defaultGm2Props}
+        calculateMetadata={gm2Metadata}
+        durationInFrames={gm2Total(defaultGm2Props.timing)}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+      <Composition
+        id="BB-GM4Addertje-Static-Feed"
+        component={Gm4Static}
+        schema={gm4Schema}
+        defaultProps={defaultGm4Props}
+        durationInFrames={GM4_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1350}
+      />
+      <Composition
+        id="BB-GM4Addertje-Static-Story"
+        component={Gm4Static}
+        schema={gm4Schema}
+        defaultProps={defaultGm4Props}
+        durationInFrames={GM4_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}

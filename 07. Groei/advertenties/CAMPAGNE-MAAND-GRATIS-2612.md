@@ -105,6 +105,35 @@ Bestanden staan in `04. Animation/renders/`.
 Drie advertenties met elk een andere hoek (cadeau, uitleg, voorwaarden) in één advertentieset:
 Meta kiest per persoon welke werkt. Meer dan drie heeft bij €2 per dag geen zin.
 
+### 3b. GM-ads (4 dec 2026): probleem of uitleg eerst, daarna het aanbod
+
+Besluiten Rick: aanmelden kan t/m 10 januari 2027, niet betalen na de gratis maand = kosteloos stoppen, campagne als concept tot de gratis route en StartTrial live zijn. Details in `04. Animation/CONCEPT-GM.md`.
+
+**Startset in de advertentieset (max drie):** `BB_M1_MaandGratis` (video), `BB_GM1_Incasso`, `BB_GM2_December`. De M1-statics en `BB_GM4_Addertje` zijn de wissels voor sprint B (vanaf ongeveer 22 dec, samen met GM5).
+
+#### Advertentie 4: `BB_GM1_Incasso` (video)
+- Media: `BB_GM1_Incasso_reel.mp4` (9:16), `BB_GM1_Incasso_feed.mp4` (4:5), omslag `BB_GM1_Incasso_cover.png`
+- Primaire tekst: *Een vergeten rekening van €12 kan €52 worden. Buddy geeft je vooraf een seintje. Je eerste maand is gratis.*
+- Kop: *Seintje vóór de aanmaning*
+- Beschrijving: *Daarna €3,49 p/m. Geen incasso.*
+- URL: `...&utm_content=gm1_incasso`
+
+#### Advertentie 5: `BB_GM2_December` (video)
+- Media: `BB_GM2_December_reel.mp4`, `BB_GM2_December_feed.mp4`, omslag `BB_GM2_December_cover.png`
+- Primaire tekst: *Gekocht in december, betalen in januari. Stuur de betaalmails door, Buddy zet elke datum in je agenda. Eerste maand gratis.*
+- Kop: *December gekocht, januari betalen*
+- Beschrijving: *Daarna €3,49 p/m. Geen incasso.*
+- URL: `...&utm_content=gm2_december`
+
+#### Advertentie 6: `BB_GM4_Addertje` (afbeelding, wissel sprint B)
+- Media: `BB_GM4_Addertje_static_story.png` (9:16), `BB_GM4_Addertje_static_feed.png` (4:5)
+- Primaire tekst: *Een maand gratis, zonder incasso. Daarna een factuur van €3,49. Betaal je die niet, dan stopt het gewoon.*
+- Kop: *Een maand gratis, geen addertje*
+- Beschrijving: *Aanmelden kan t/m 10 januari*
+- URL: `...&utm_content=gm4_addertje`
+
+Voorlopige URL van de gratis route: `https://betaalbuddy.nl/start-met-betaalbuddy/?aanbod=maand-gratis`. Pas aan als de route een eigen pagina krijgt.
+
 ## 4. Warm en koud laten meelopen
 
 - **Koud:** niets veranderen. Blijft ThruPlay, vult de publieken.
