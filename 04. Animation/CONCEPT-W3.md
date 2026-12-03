@@ -15,7 +15,7 @@ Brief uit PM-150 (sprint 2), op 3 dec 2026 naar voren gehaald.
 | Laag | Warm, campagne bb_warm_2612, retargeting |
 | USP | `geen-koppeling` |
 | Safe zone | `adSafeZone` aan (default) |
-| Geluid | Werkt zonder geluid. Voice-over is een extra laag |
+| Geluid | Werkt zonder geluid. Voice-over (ElevenLabs, stem Roos) zit erin: `public/vo/niks-koppelen/voice-over.mp3`, prop `music` |
 | Code | `src/niks-koppelen/` · Studio-map `Campagne2612-W3-NiksKoppelen` · eigen overgang `src/niks-koppelen/zoomThrough.tsx` |
 
 ### Afwijkingen van de brief
@@ -58,7 +58,7 @@ Brief uit PM-150 (sprint 2), op 3 dec 2026 naar voren gehaald.
 
 ## Voice-over (ElevenLabs, Multilingual v2)
 
-Doellengte mp3: ±9,5 tot 10 s.
+Opgenomen mp3: 9,9 s (stem Roos, 3 dec 2026), staat onder de video. Gemeten starttijden in de tabel.
 
 ```
 Je bank koppelen? Je mailbox delen? <break time="0.4s" /> Niet bij Buddy. <break time="0.7s" /> Je stuurt alleen wat je wilt onthouden. Buddy pakt de datum, de mail gaat weg. Zo werkt het.
@@ -66,13 +66,13 @@ Je bank koppelen? Je mailbox delen? <break time="0.4s" /> Niet bij Buddy. <break
 
 | Start (s) | Zin | Beeld (frame-exact) |
 |---|---|---|
-| 0,1 | Je bank koppelen? Je mailbox delen? | Kop + knoppen (frame 0), strepen 1,20 en 1,60 s |
+| 0,0 | Je bank koppelen? Je mailbox delen? | Kop + knoppen (frame 0), strepen 1,20 en 1,60 s |
 | 2,8 | Niet bij Buddy. | Kop wisselt 2,80 s, Buddy 3,00 s |
-| 4,6 | Je stuurt alleen wat je wilt onthouden. | Mail schuift in 4,47 s, doorstuur-pill 4,93 s |
-| 6,9 | Buddy pakt de datum, de mail gaat weg. | Datumchip 6,27 s, mail lost op 6,60 s |
-| 9,3 | Zo werkt het. | Knop 8,73 s |
+| 4,1 | Je stuurt alleen wat je wilt onthouden. | Mail schuift in 4,47 s, doorstuur-pill 4,93 s |
+| 6,4 | Buddy pakt de datum, de mail gaat weg. | Datumchip 6,27 s, mail lost op 6,60 s |
+| 9,0 | Zo werkt het. | Knop 8,73 s |
 
-Spreektijden zijn een schatting; stel de breaks bij als de mp3 afwijkt.
+Starttijden gemeten uit de opgenomen mp3.
 
 ## Caption (Reels, organisch)
 

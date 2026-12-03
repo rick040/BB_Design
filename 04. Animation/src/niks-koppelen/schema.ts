@@ -85,8 +85,9 @@ export const defaultNiksKoppelenProps: NiksKoppelenProps = {
     cta: 2.6,
     transition: 0.4,
   },
-  music: "",
-  musicVolume: 0.6,
+  // Voice-over (ElevenLabs, stem Roos), 3 dec 2026.
+  music: "vo/niks-koppelen/voice-over.mp3",
+  musicVolume: 1,
   showSafeZones: false,
 };
 

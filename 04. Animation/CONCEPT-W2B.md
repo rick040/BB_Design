@@ -11,11 +11,11 @@ Vervangt W2 "Brief van de maker" in de warme laag (besluit Rick, 3 dec 2026: lie
 | | |
 |---|---|
 | Formaat | 9:16 Reels 1080×1920 (`BB-W2bGeenAI-Reel`) · 4:5 feed 1080×1350 (`BB-W2bGeenAI-Feed`) |
-| Lengte | 12,6 s (4 scènes, 30 fps), alles aan te passen in Remotion Studio |
+| Lengte | 13,2 s (4 scènes, 30 fps; scène 2 verlengd naar 5,0 s voor de voice-over), alles aan te passen in Remotion Studio |
 | Laag | Warm, campagne bb_warm_2612, retargeting |
 | USP | `geen-ai` (nog nooit gebruikt volgens CONCEPTEN.md) |
 | Safe zone | `adSafeZone` aan (default) |
-| Geluid | Werkt zonder geluid. Voice-over is een extra laag |
+| Geluid | Werkt zonder geluid. Voice-over (ElevenLabs, stem Roos) zit erin: `public/vo/geen-ai/voice-over.mp3`, prop `music` |
 | Code | `src/geen-ai/` · Studio-map `Campagne2612-W2b-GeenAI` · eigen overgang `src/geen-ai/ruleWipe.tsx` |
 
 Hergebruik-check: geen bestaand concept gaat over AI. Concept 3 en W3 gaan over toegang (geen koppeling), niet over hoe de rekening gelezen wordt. Nieuw gebouwd.
@@ -48,13 +48,15 @@ Hergebruik-check: geen bestaand concept gaat over AI. Concept 3 en W3 gaan over 
 - 5,57 s: de mail valt weg; de chips schuiven naar het midden, Buddy springt eronder.
 - 6,23 s: subregel "Bedrag en datum eruit. Mail weg."
 
-### 3 · "Van een klein Nederlands bedrijf." (6,90 tot 10,20 s) · liniaal-wipe omhoog naar licht
-- 7,03 s: postzegel "Gemaakt in Geldrop · Nederland" valt op zijn plek.
-- 8,03 s: rond poststempel "GELDROP · NEDERLAND · NL" slaat erop; Buddy springt mee.
-- 8,63 s: chip "KvK 89078802".
+### 3 · "Van een klein Nederlands bedrijf." (7,50 tot 10,80 s) · liniaal-wipe omhoog naar licht
+- 7,70 s: postzegel "Gemaakt in Geldrop · Nederland" valt op zijn plek.
+- 8,63 s: rond poststempel "GELDROP · NEDERLAND · NL" slaat erop; Buddy springt mee.
+- 9,23 s: chip "KvK 89078802".
 
-### 4 · CTA (9,80 tot 12,60 s) · liniaal-wipe omlaag naar blauw
-- Woordmerk, knop "Activeer Buddy", Buddy valt van boven op de knop; subregel "Geen AI. Geen bankkoppeling."
+### 4 · CTA (10,40 tot 13,20 s) · liniaal-wipe omlaag naar blauw
+- Woordmerk, knop "Activeer Buddy" (11,00 s), Buddy valt van boven op de knop; subregel "Geen AI. Geen bankkoppeling."
+
+Scène 2 loopt nu van 2,90 tot 7,90 s (5,0 s).
 
 ---
 
@@ -67,7 +69,7 @@ Hergebruik-check: geen bestaand concept gaat over AI. Concept 3 en W3 gaan over 
 
 ## Voice-over (ElevenLabs, Multilingual v2)
 
-Doellengte mp3: ±10,5 tot 11,5 s. Schrijf "AI" als "A.I." zodat de stem "aa-ie" zegt.
+Opgenomen mp3: 12,1 s (stem Roos, 3 dec 2026), staat onder de video. Gemeten starttijden in de tabel. Schrijf "AI" als "A.I." zodat de stem "aa-ie" zegt.
 
 ```
 Leest er A.I. mee met je rekening? Bij Buddy niet. Vaste regels: alleen het bedrag en de datum. De mail gaat weg. Gemaakt door een klein Nederlands bedrijf. Activeer Buddy.
@@ -75,14 +77,14 @@ Leest er A.I. mee met je rekening? Bij Buddy niet. Vaste regels: alleen het bedr
 
 | Start (s) | Zin | Beeld (frame-exact) |
 |---|---|---|
-| 0,1 | Leest er A.I. mee met je rekening? | Kop + scannend AI-label (frame 0) |
-| 2,3 | Bij Buddy niet. | Streep door het label 1,87 s, label valt 2,33 s |
-| 3,4 | Vaste regels: alleen het bedrag en de datum. | Markeerstreep bedrag 3,70 s, datum 4,50 s |
-| 6,2 | De mail gaat weg. | Mail valt weg 5,57 s, subregel 6,23 s |
-| 7,4 | Gemaakt door een klein Nederlands bedrijf. | Postzegel 7,03 s, poststempel 8,03 s |
-| 10,3 | Activeer Buddy. | Knop 10,40 s |
+| 0,0 | Leest er A.I. mee met je rekening? | Kop + scannend AI-label (frame 0) |
+| 2,4 | Bij Buddy niet. | Streep door het label 1,87 s, label valt 2,33 s |
+| 3,5 | Vaste regels: alleen het bedrag en de datum. | Markeerstreep bedrag 3,70 s, datum 4,50 s |
+| 6,9 | De mail gaat weg. | Mail valt weg 5,57 s, subregel 6,23 s |
+| 8,3 | Gemaakt door een klein Nederlands bedrijf. | Postzegel 7,70 s, poststempel 8,63 s |
+| 10,9 | Activeer Buddy. | Knop 11,00 s |
 
-Spreektijden zijn een schatting. Te lang: speed 1,05 tot 1,1. Te kort: zet `<break time="0.3s" />` na "niet." en na "weg.".
+Starttijden gemeten uit de opgenomen mp3.
 
 ## Caption (Reels, organisch)
 

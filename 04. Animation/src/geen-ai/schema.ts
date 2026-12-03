@@ -112,13 +112,14 @@ export const defaultGeenAiProps: GeenAiProps = {
   },
   timing: {
     hook: 3.3,
-    rules: 4.4,
+    rules: 5.0,
     maker: 3.3,
     cta: 2.8,
     transition: 0.4,
   },
-  music: "",
-  musicVolume: 0.6,
+  // Voice-over (ElevenLabs, stem Roos), 3 dec 2026.
+  music: "vo/geen-ai/voice-over.mp3",
+  musicVolume: 1,
   showSafeZones: false,
 };
 

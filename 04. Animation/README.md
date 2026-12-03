@@ -22,7 +22,7 @@ Advertentienamen voor Ads Manager staan tussen haakjes; de MP4's en covers in `r
 | K3 · koud | "Eén huurcontract, zeven rekeningen" ([`CONCEPT-K3.md`](./CONCEPT-K3.md)) (`BB_K3_EigenHuis`) | `BB-K3EigenHuis-Reel` / `BB-K3EigenHuis-Feed` | 9:16 / 4:5 | 12.0 s |
 | W1 · warm | "Zo werkt het" ([`CONCEPT-W1.md`](./CONCEPT-W1.md)) (`BB_W1_ZoWerktHet`) | `BB-W1ZoWerkt-Reel` / `BB-W1ZoWerkt-Feed` | 9:16 / 4:5 | 15.0 s |
 | W2 · warm | "Brief van de maker" ([`CONCEPT-W2.md`](./CONCEPT-W2.md)) (`BB_W2_Brief`, ook als static 4:5) | `BB-W2Brief-Reel` / `BB-W2Brief-Feed` | 9:16 / 4:5 | 15.0 s |
-| W2b · warm | "Herinneringen zonder AI" ([`CONCEPT-W2B.md`](./CONCEPT-W2B.md)) (`BB_W2b_GeenAI`), vervangt W2 in de warme laag | `BB-W2bGeenAI-Reel` / `BB-W2bGeenAI-Feed` | 9:16 / 4:5 | 12.6 s |
+| W2b · warm | "Herinneringen zonder AI" ([`CONCEPT-W2B.md`](./CONCEPT-W2B.md)) (`BB_W2b_GeenAI`), vervangt W2 in de warme laag | `BB-W2bGeenAI-Reel` / `BB-W2bGeenAI-Feed` | 9:16 / 4:5 | 13.2 s |
 | W3 · warm | "Niks koppelen" ([`CONCEPT-W3.md`](./CONCEPT-W3.md)) (`BB_W3_NiksKoppelen`) | `BB-W3NiksKoppelen-Reel` / `BB-W3NiksKoppelen-Feed` | 9:16 / 4:5 | 10.8 s |
 | A1 · koud | "Eén tabblad minder" ([`CONCEPT-A1.md`](./CONCEPT-A1.md)) (`BB_A1_VolHoofd`) | `BB-A1VolHoofd-Reel` / `BB-A1VolHoofd-Feed` | 9:16 / 4:5 | 14.8 s |
 <!-- campagne2612-rows -->
