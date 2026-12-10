@@ -6,7 +6,7 @@ RTL Nieuws). Eén concept per voorbeeld, elk met een eigen USP, zodat je per `ut
 boodschap én welke beeldstijl klanten oplevert.
 
 Doelgroep: consumenten (de koude en warme campagne uit `CAMPAGNEPLAN-2026-12-tot-2028.md`).
-Beelden: prompts voor **Nano Banana Pro** (Gemini 3 Pro Image), gemaakt met prompt-wizard (PM-152 t/m PM-161).
+Beelden: prompts voor **Nano Banana Pro** (Gemini 3 Pro Image), gemaakt met prompt-wizard (PM-158 t/m PM-167).
 
 ## Inhoud
 1. Overzicht: voorbeeld → concept → USP
@@ -75,7 +75,7 @@ BetaalBuddy-blauw.
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-152">
+<prompt id="PM-158">
   <role>
     You are a senior art director and 3D product photographer creating a premium, minimal fintech
     social media ad.
@@ -135,7 +135,7 @@ sterk signaal voor Meta. Klei-objecten zijn rustig en volwassen.
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-153">
+<prompt id="PM-159">
   <role>
     You are an editorial designer and 3D clay artist making a calm, save-worthy Instagram post about
     personal finance for young adults.
@@ -196,7 +196,7 @@ mail?") krijgt een feitelijk antwoord, verdeeld over vijf dia's. Goed voor warm 
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-154">
+<prompt id="PM-160">
   <role>
     You are an editorial art director designing a serious, trustworthy "case file" style social post
     for a Dutch fintech brand.
@@ -252,7 +252,7 @@ een AI geeft precies het argument. Zwart met één gigantisch 3D-woord valt op t
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-155">
+<prompt id="PM-161">
   <role>
     You are a motion-graphics and 3D typography designer creating a bold, high-contrast still for a
     fintech ad.
@@ -303,7 +303,7 @@ rommel zien en de telefoon het antwoord. Het lijkt op wat mensen van hun bank-ap
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-156">
+<prompt id="PM-162">
   <role>
     You are a brand designer for a consumer fintech, creating a flat, friendly but grown-up
     Instagram ad.
@@ -358,7 +358,7 @@ niet als een advertentie, en scrolt dus minder snel weg.
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-157">
+<prompt id="PM-163">
   <role>
     You are a documentary street photographer shooting an outdoor advertising campaign in a Dutch city.
   </role>
@@ -408,7 +408,7 @@ het product in drie woorden.
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-158">
+<prompt id="PM-164">
   <role>
     You are a lifestyle photographer and art director for a calm, premium fintech campaign.
   </role>
@@ -459,7 +459,7 @@ kaartjes dragen de boodschap. Het ziet eruit als een bank, en dat geeft vertrouw
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-159">
+<prompt id="PM-165">
   <role>
     You are a fintech brand designer combining a studio portrait with clean interface elements.
   </role>
@@ -514,7 +514,7 @@ kaartjes dragen de boodschap. Het ziet eruit als een bank, en dat geeft vertrouw
 | Knop | Meer informatie |
 
 ```xml
-<prompt id="PM-160">
+<prompt id="PM-166">
   <role>
     You are an architectural and advertising photographer shooting a poster campaign in a metro station.
   </role>
@@ -565,7 +565,7 @@ resultaat (een afspraak in je agenda) en de kop belooft rust.
 | Knop | Aanmelden |
 
 ```xml
-<prompt id="PM-161">
+<prompt id="PM-167">
   <role>
     You are a 3D product visualizer creating a premium, silver-toned fintech hero image.
   </role>
