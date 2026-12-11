@@ -28,7 +28,7 @@ Prompts: PM-158 t/m PM-167 (versie 1 is vervangen, de nummers blijven).
 | | Hun onderwerpen (beleggen, cashback, leningen) | Vergeetmomenten uit het dagelijks leven |
 
 **Bij elke prompt meeslepen in Nano Banana Pro:**
-- `01. Logo/PNG/BbMascotimg.png` (Buddy);
+- `01. Logo/PNG/BbMascot-blauw-1200.png` (Buddy op licht) of `01. Logo/PNG/BbMascot-wit-op-blauw-1200.png` (Buddy op blauw);
 - `03. Mockups/Ad1.png` als stijlvoorbeeld. De prompt zegt dat het model de tekst daarin moet negeren: die is verouderd.
 
 Kies vooraf beeldverhouding 4:5. Voor Stories en Reels: 9:16, met de zin
