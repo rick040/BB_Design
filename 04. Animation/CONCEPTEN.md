@@ -28,3 +28,13 @@ Overige concepten (4 tot 61, op andere branches) gebruiken volgens de changelog 
 | S8 | Elke club zijn eigen betaalverzoek (statisch) | doelgroep (ouders) | onderwerp in kader | Sportclub, school, muziekles | Blauw kader met spullen, kaartjes over de rand | Naast de slotzin | Belofte | n.v.t. |
 | S9 | De rekening komt altijd later (statisch) | doelgroep (zorg, gemeente, kraamzorg) | drieluik | Campagnelijn: het moment is voorbij als de rekening komt | Drie posters blauw-licht-blauw | Op elke poster | Statement | n.v.t. |
 | S10 | Weer kerngezond (statisch) | doelgroep (dierenarts) | productshot | De rekening komt later: dierenarts | Glanzende 3D-penning "NOTA VOLGT" | Zweeft mee | Statement | n.v.t. |
+| S11 | Overgestapt (statisch) | doelgroep (overstappers energie/telecom) | productshot | Eindafrekening komt maanden na het overstappen | Glanzende blauwe 3D-stekker uit stopcontact | Gluurt achter stopcontact | Belofte | n.v.t. |
+| S12 | Maandagochtend (statisch) | gewoonte (agenda) | lifestylefoto, alleen handen | Je week staat al klaar in je eigen agenda | Bovenaanzicht tafel, telefoon met weekagenda | Op de rand van de mok | Gevoel | n.v.t. |
+| S13 | 14 dagen (statisch) | functie (echte datum) | groot 3D-getal | "14 dagen" wordt een echte dag | 3D-cijfers "14" op blauw | Zit op de 1 | Statement | n.v.t. |
+| S14 | De klus is klaar (statisch) | doelgroep (vakman-facturen) | dossier met tabs | Factuur komt een week na de klus | Drie mapjes DE KLUS / DE FACTUUR / DE DATUM | Op het voorste mapje | Belofte | n.v.t. |
+| S15 | Je rekeningenjaar (statisch) | bewaarpost | infographic | Twaalf maanden, twaalf soorten rekeningen | Raster van 12 maandtegels | Naast de slotzin | Belofte | n.v.t. |
+| S16 | Vriend mee (statisch) | klantfase (vriendenprogramma) | chatbubbels | Vriend die ook vergeet | Vier bubbels op blauw | Gluurt over bubbel | Aanbod | n.v.t. |
+| S17 | Op vakantie (statisch) | seizoen (zomer) | straatfoto | Rekeningen lopen door als je weg bent | Abri op een strandboulevard | Met zonnebril op de poster | Statement | n.v.t. |
+| S18 | Zes keer fysio (statisch) | doelgroep (zorgnota's) | toestel in kader | Zes behandelingen, één nota later | Telefoon in lichtblauw kader op blauw | Op de rand van het kader | Belofte | n.v.t. |
+| S19 | Elk ritme (statisch) | functie (elke termijn) | drieluik | Maand, kwartaal, jaar | Drie posters blauw-licht-blauw in galerie | Op elke poster | Statement | n.v.t. |
+| S20 | Niet meer zoeken (statisch) | functie (bedrag en datum) | premium 3D-object | Factuur terugvinden zonder zoeken | Glanzend vergrootglas met kaartje in de lens | Leunt tegen het handvat | Belofte | n.v.t. |

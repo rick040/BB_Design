@@ -446,6 +446,403 @@ Elk concept heeft een `utm_content` (`bb_s1_tandarts` t/m `bb_s10_dierenarts`) e
 
 ---
 
+## 3b. Ronde 2: S11 t/m S20
+
+Zelfde werkwijze als S1 t/m S10: van elk voorbeeld nemen we alleen de techniek, de rest is BetaalBuddy.
+Nieuwe onderwerpen, niet uit de volle hoek (zo werkt het, privacy, incasso, december). Geen ouders,
+geen "hoofd dat anders werkt", Rick niet in beeld. Bijlagen per prompt: de Buddy-PNG die erbij staat
+(`01. Logo/PNG/BbMascot-blauw-1200.png` of `BbMascot-wit-op-blauw-1200.png`) en `03. Mockups/Ad1.png`.
+
+| # | Titel | Techniek uit voorbeeld | Onderwerp | Achtergrond | utm_content |
+|---|---|---|---|---|---|
+| S11 | Overgestapt | Elits: één helden-object, Buddy gluurt | eindafrekening na overstappen | licht | bb_s11_overgestapt |
+| S12 | Maandagochtend | Auren: lifestyle, alleen handen | je week in je agenda | foto + licht | bb_s12_maandag |
+| S13 | 14 dagen | BUX: groot 3D-getal | betaaltermijn wordt een echte datum | blauw | bb_s13_veertien |
+| S14 | De klus is klaar | SafeWater: dossier met tabbladen | factuur van de vakman | licht | bb_s14_klus |
+| S15 | Je rekeningenjaar | Organized Creator: bewaarlijst | 12 maanden op één pagina | licht | bb_s15_jaar |
+| S16 | Vriend mee | Tikkie: chatbubbels | vriendenprogramma (warm, klanten) | blauw | bb_s16_vriend |
+| S17 | Op vakantie | RTL/BUX: abri-poster buiten | rekeningen lopen door als je weg bent | foto | bb_s17_vakantie |
+| S18 | Zes keer fysio | BestBank: toestel in een kader | zorgnota fysiotherapie | blauw | bb_s18_fysio |
+| S19 | Elk ritme | Stable: posterreeks van drie | maand, kwartaal, jaar | blauw/licht/blauw | bb_s19_ritme |
+| S20 | Niet meer zoeken | Avon: premium 3D-object | bedrag en datum terugvinden | blauw | bb_s20_zoeken |
+
+### S11 · Overgestapt
+- **Tekst in beeld:** "Overgestapt in maart." · "Eindafrekening in mei." · kaartje · "Stuur door. Buddy onthoudt de datum."
+- **Primaire tekst:** Overgestapt? De eindafrekening van je oude leverancier komt maanden later. Stuur hem door, dan staat de datum in je agenda.
+- **Kop:** Overgestapt. De rekening komt later.
+- **Landingspagina:** homepage
+
+```xml
+<prompt id="PM-172">
+  <role>You are an art director making a clean, premium product-style Instagram ad for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered. UI cards: white, large rounded corners, soft shadow, a light grey circle on the
+    left holding a small blue icon, black title, grey subtitle, small grey time on the right.
+    Attached image 1 is the mascot Buddy (lowercase-b body, two tall oval eyes, no mouth, no arms).
+    Attached image 2 is a BetaalBuddy ad: use it for typography and card style only, ignore its text.
+  </context>
+  <instructions>
+    1. Background: light #FAFBFF with a very soft blue radial glow in the center.
+    2. Top: headline in two lines, centered: "Overgestapt in maart." in near-black and "Eindafrekening in mei." in #013BFF.
+    3. Center: one hero object, large and glossy, made of smooth #013BFF plastic with soft studio light: a wall
+       power plug pulled halfway out of a white wall socket, its cable curling down. Realistic soft shadow.
+    4. Buddy in #0046E2 with white eyes, matching attached image 1, peeks out from behind the socket on the right,
+       only the top half of his body and his eyes visible.
+    5. Overlapping the lower edge of the object: one white UI card. Title "Eindafrekening oude leverancier",
+       subtitle "Betalen voor 14 mei", time "nu". Small calendar icon in the grey circle.
+    6. Bottom center: a #013BFF pill button with white text "Stuur door. Buddy onthoudt de datum." and a white
+       circle with a blue arrow at its left end.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, photorealistic 3D product render combined with crisp flat UI and type.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. No logos or brand names of energy or telecom companies, no people.
+    The card never hides Buddy's eyes. Lots of calm empty space.
+  </constraints>
+</prompt>
+```
+
+### S12 · Maandagochtend
+- **Tekst in beeld:** "Maandagochtend." · "Je week staat al klaar." · agenda met drie rekeningen
+- **Primaire tekst:** Maandagochtend, koffie, en je ziet meteen wat er deze week betaald moet worden. Gewoon in je eigen agenda.
+- **Kop:** Je week staat al klaar.
+- **Landingspagina:** homepage
+
+```xml
+<prompt id="PM-173">
+  <role>You are a lifestyle photographer and designer making a calm, warm Instagram ad for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered.
+    Attached image 1 is the mascot Buddy (lowercase-b body, two tall oval eyes, no mouth, no arms).
+    Attached image 2 is a BetaalBuddy ad: use it for typography and card style only, ignore its text.
+  </context>
+  <instructions>
+    1. Top 30 percent: flat light #FAFBFF area with the headline, centered, two lines:
+       "Maandagochtend." in near-black and "Je week staat al klaar." in #013BFF.
+    2. Lower 70 percent: an overhead photo of a light wooden kitchen table in soft morning daylight.
+       Two hands (no face visible, neutral sleeves) hold a smartphone; next to it a white mug of coffee and a
+       folded newspaper without readable text. The top edge of the photo fades softly into the light area.
+    3. The phone screen shows a simple clean week calendar, Monday to Sunday, in a neutral white design
+       without any app logo. Three events are blue blocks in #013BFF with white text:
+       Tuesday "Zorgpremie", Thursday "Energie", Saturday "Gemeente". The other days are empty.
+    4. A small Buddy in #0046E2 with white eyes, matching attached image 1, sits on the rim of the mug,
+       looking at the phone.
+    5. Bottom right corner, small: lowercase wordmark "betaalbuddy" in #013BFF.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, natural photo look with crisp type, warm but clean colours.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. No face, no brand names or app logos on the phone, mug or paper.
+    Phone screen text must be sharp and readable.
+  </constraints>
+</prompt>
+```
+
+### S13 · 14 dagen
+- **Tekst in beeld:** "14" · "Veertien dagen. Welke dag is dat?" · kaartje "Betalen voor dinsdag 16 juni"
+- **Primaire tekst:** Op de meeste facturen staat 14 dagen. Buddy zet de echte datum in je agenda, zodat je niet hoeft te rekenen.
+- **Kop:** Veertien dagen. Welke dag is dat?
+- **Landingspagina:** homepage
+
+```xml
+<prompt id="PM-174">
+  <role>You are a 3D type designer making a bold, simple Instagram ad for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered. UI cards: white, large rounded corners, soft shadow, a light grey circle on the
+    left holding a small blue icon, black title, grey subtitle, small grey time on the right.
+    Attached image 1 is the mascot Buddy, here white body with blue eyes on blue.
+    Attached image 2 is a BetaalBuddy ad: use it for typography and card style only, ignore its text.
+  </context>
+  <instructions>
+    1. Background: solid brand blue #013BFF.
+    2. Top: headline, centered, two lines, white: "Veertien dagen." and "Welke dag is dat?" with the second
+       line in soft blue #B6C7FF.
+    3. Center: the number "14" as huge, chunky 3D numerals in glossy white and #B6C7FF, slightly rotated,
+       with soft studio light and a subtle shadow on the blue background. They fill about half the width.
+    4. White Buddy with #013BFF eyes, matching attached image 1, sits on top of the "1", legs over the edge.
+    5. Below the numerals: one white UI card. Title "Factuur", subtitle "Betalen voor dinsdag 16 juni",
+       time "nu". Calendar icon in the grey circle.
+    6. Bottom center: lowercase wordmark "betaalbuddy" with "betaal" in #B6C7FF and "buddy" in white.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, glossy 3D numerals with crisp flat UI and type.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. Exactly one number "14", no other digits floating around.
+    No other logos or brand names, no people.
+  </constraints>
+</prompt>
+```
+
+### S14 · De klus is klaar
+- **Tekst in beeld:** "De kraan is gemaakt." · "De factuur komt nog." · dossier met tabs "DE KLUS" / "DE FACTUUR" / "DE DATUM"
+- **Primaire tekst:** De loodgieter is weg, de factuur komt een week later per mail. Stuur hem door en vergeet hem gerust.
+- **Kop:** De klus is klaar. De factuur komt nog.
+- **Landingspagina:** homepage
+
+```xml
+<prompt id="PM-175">
+  <role>You are an editorial designer making a tidy, document-style Instagram ad for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered. UI cards: white, large rounded corners, soft shadow.
+    Attached image 1 is the mascot Buddy (lowercase-b body, two tall oval eyes, no mouth, no arms).
+    Attached image 2 is a BetaalBuddy ad: use it for typography and card style only, ignore its text.
+  </context>
+  <instructions>
+    1. Background: light #FAFBFF.
+    2. Top: headline, centered, two lines: "De kraan is gemaakt." in near-black and "De factuur komt nog." in #013BFF.
+    3. Center: three white rounded cards stacked like folders in a file, each slightly lower and offset to the right,
+       each with a small tab on top in a different shade: tab 1 #B6C7FF with "DE KLUS", tab 2 #2459FD with white
+       "DE FACTUUR", tab 3 #013BFF with white "DE DATUM".
+       Card 1 shows a small glossy blue 3D wrench and the line "Kraan vervangen, dinsdag".
+       Card 2 shows a small envelope icon and the line "Factuur volgt per mail".
+       Card 3, in front, shows a calendar icon, the line "Betalen voor 3 april" and the amount "€ 186,50".
+    4. Buddy in #0046E2 with white eyes, matching attached image 1, stands on the right edge of card 3,
+       looking at the date.
+    5. Bottom center: a #013BFF pill button with white text "Stuur door, Buddy onthoudt het" and a white circle with
+       a blue arrow at its left end.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, crisp flat design with small soft 3D accents.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. No company names, no logos, no people. Tabs fully readable.
+  </constraints>
+</prompt>
+```
+
+### S15 · Je rekeningenjaar
+- **Tekst in beeld:** "BEWAAR DEZE" · "Jouw rekeningenjaar." · 12 maandvakjes · "Of laat Buddy het onthouden."
+- **Primaire tekst:** Van zorgpremie tot jaarafrekening: zo ziet een rekeningenjaar eruit. Bewaar hem, of laat Buddy de datums onthouden.
+- **Kop:** Je rekeningenjaar op één pagina.
+- **Landingspagina:** homepage
+- **Let op:** dit is een voorbeeldjaar, de maanden verschillen per gemeente en leverancier. Zo staat het er ook ("bij de meeste mensen").
+
+```xml
+<prompt id="PM-176">
+  <role>You are an information designer making a save-worthy, very readable Instagram post for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered. Small text in a clean sans serif.
+    Attached image 1 is the mascot Buddy (lowercase-b body, two tall oval eyes, no mouth, no arms).
+    Attached image 2 is a BetaalBuddy ad: use it for typography style only, ignore its text.
+  </context>
+  <instructions>
+    1. Background: light #FAFBFF.
+    2. Top center: a thin #013BFF outlined pill with small capitals "BEWAAR DEZE".
+    3. Headline, centered: "Jouw rekeningenjaar." in near-black, with a small grey line below:
+       "zo gaat het bij de meeste mensen".
+    4. Below: a grid of 12 white rounded tiles, 3 columns by 4 rows, soft shadow. Each tile has the month in
+       small #013BFF capitals and one short line in near-black:
+       "JAN" "Zorgpremie", "FEB" "Gemeente", "MRT" "Waterschap", "APR" "Inboedel", "MEI" "Belastingdienst",
+       "JUN" "Vakantie", "JUL" "Wegenbelasting", "AUG" "Contributie", "SEP" "Schoolspullen", "OKT" "Tandarts",
+       "NOV" "Energie", "DEC" "Jaarafrekening".
+       The tiles for FEB, MEI and OKT are filled #013BFF with white text, to show variety.
+    5. Bottom center: Buddy in #0046E2 with white eyes, matching attached image 1, next to the line
+       "Of laat Buddy het onthouden." in #013BFF.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, clean flat infographic, high legibility on a phone.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly, every month exactly once. No logos or brand names, no people,
+    no icons that crowd the text.
+  </constraints>
+</prompt>
+```
+
+### S16 · Vriend mee (warm, alleen klanten)
+- **Tekst in beeld:** chatbubbels "Ik vergeet ze echt altijd" / "Stuur ze naar Buddy" / "Werkt dat?" / "Staat in je agenda." · "Vriend mee? Jullie allebei een maand." · kleine regel "Na de eerste betaalde maand van je vriend."
+- **Primaire tekst:** Ken je iemand die rekeningen ook vergeet? Neem een vriend mee, dan krijgen jullie allebei een maand.
+- **Kop:** Vriend mee. Jullie allebei een maand.
+- **Landingspagina:** in-app/klantmail (niet naar /vrienden/ linken, die geeft nog een fout)
+
+```xml
+<prompt id="PM-177">
+  <role>You are a designer making a friendly, conversational Instagram ad for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2,
+    blue mid #2459FD. Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter
+    spacing, line height 1.0, centered.
+    Attached image 1 is the mascot Buddy, here white body with blue eyes on blue.
+    Attached image 2 is a BetaalBuddy ad: use it for typography style only, ignore its text.
+  </context>
+  <instructions>
+    1. Background: solid brand blue #013BFF.
+    2. Upper two thirds: four large rounded chat bubbles, alternating left and right, like a chat between two
+       friends, without any app interface, names or avatars:
+       left, white bubble, black text: "Ik vergeet ze echt altijd"
+       right, #B6C7FF bubble, #013BFF text: "Stuur ze naar Buddy"
+       left, white bubble, black text: "Werkt dat?"
+       right, #B6C7FF bubble, #013BFF text: "Staat in je agenda."
+       The bubbles float slightly in 3D with soft shadows on the blue.
+    3. White Buddy with #013BFF eyes, matching attached image 1, peeks over the top of the last bubble.
+    4. Lower third: headline, centered, white, two lines: "Vriend mee?" and "Jullie allebei een maand."
+       with the second line in #B6C7FF.
+    5. Under the headline, small white text: "Na de eerste betaalde maand van je vriend."
+    6. Bottom center: lowercase wordmark "betaalbuddy" with "betaal" in #B6C7FF and "buddy" in white.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, crisp flat design with soft 3D depth on the bubbles.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. No messaging-app logos, interface elements or names, no people.
+  </constraints>
+</prompt>
+```
+
+### S17 · Op vakantie
+- **Tekst in beeld (op de abri-poster):** "Jij bent weg." · "Je rekeningen niet." · kaartje · "betaalbuddy"
+- **Primaire tekst:** Op vakantie komen er gewoon rekeningen binnen. Stuur ze door vanaf je ligbed, de datum staat dan in je agenda.
+- **Kop:** Jij bent weg. Je rekeningen niet.
+- **Landingspagina:** homepage · seizoen: juni/juli
+
+```xml
+<prompt id="PM-178">
+  <role>You are an advertising photographer creating a realistic out-of-home poster mock-up for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered. UI card: white, large rounded corners, soft shadow, a light grey circle on the
+    left holding a small blue icon, black title, grey subtitle, small grey time on the right.
+    Attached image 1 is the mascot Buddy, here white body with blue eyes on blue.
+    Attached image 2 is a BetaalBuddy ad: use it for typography and card style only, ignore its text.
+  </context>
+  <instructions>
+    1. Scene: a sunny seaside boulevard in summer, late afternoon light. Sand, a low wall, a few blurred
+       beach umbrellas in the distance, blue sky. Eye-level camera, shallow depth of field.
+    2. In the center, a glass bus-stop poster case (abri) with a backlit portrait poster, filling about
+       60 percent of the frame, slightly angled.
+    3. The poster: solid #013BFF background. Headline in white, two lines: "Jij bent weg." and
+       "Je rekeningen niet." with the second line in #B6C7FF. Below it one white UI card:
+       title "Zorgnota", subtitle "Betalen voor 24 juli", time "nu". At the bottom of the poster a white
+       Buddy with blue eyes, matching attached image 1, wearing small dark sunglasses, and the lowercase
+       wordmark "betaalbuddy" with "betaal" in #B6C7FF and "buddy" in white.
+    4. Subtle realistic reflections of the sea on the glass of the case, without hiding the text.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, photorealistic street photography with a perfectly sharp poster.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. No other ads, logos, brand names or readable signs in the scene.
+    No recognisable faces; people in the background only as soft blurred shapes, or none.
+  </constraints>
+</prompt>
+```
+
+### S18 · Zes keer fysio
+- **Tekst in beeld:** "Zes keer fysio." · "Eén nota." · telefoon in kader met kaartje "Nota fysiotherapie"
+- **Primaire tekst:** Zes behandelingen, één nota, een paar weken later. Stuur hem door en de vervaldatum staat in je agenda.
+- **Kop:** Zes keer fysio. Eén nota.
+- **Landingspagina:** homepage (zorgnota's)
+
+```xml
+<prompt id="PM-179">
+  <role>You are a designer making a calm, trustworthy Instagram ad for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered. UI cards: white, large rounded corners, soft shadow, a light grey circle on the
+    left holding a small blue icon, black title, grey subtitle, small grey time on the right.
+    Attached image 1 is the mascot Buddy, here white body with blue eyes on blue.
+    Attached image 2 is a BetaalBuddy ad: use it for typography and card style only, ignore its text.
+  </context>
+  <instructions>
+    1. Background: solid brand blue #013BFF.
+    2. Top: headline, centered, white, two lines: "Zes keer fysio." and "Eén nota." with the second line in #B6C7FF.
+    3. Center: a large rounded rectangle frame in #B6C7FF, like a picture frame with thick soft edges.
+       Inside the frame a modern smartphone, front view, slightly tilted, realistic, without any brand.
+    4. On the phone screen: a light #FAFBFF screen with a row of six small grey ticks labelled
+       "1" "2" "3" "4" "5" "6" at the top, and below it one white UI card: title "Nota fysiotherapie",
+       subtitle "6 behandelingen · betalen voor 2 mei", time "nu". Medical cross icon in the grey circle.
+    5. White Buddy with #013BFF eyes, matching attached image 1, sits on the top edge of the frame,
+       looking down at the phone.
+    6. Bottom center: lowercase wordmark "betaalbuddy" with "betaal" in #B6C7FF and "buddy" in white.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, clean product render of the phone with crisp UI and type.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. No practice names, no insurer or phone brands, no people,
+    no amounts on screen.
+  </constraints>
+</prompt>
+```
+
+### S19 · Elk ritme
+- **Tekst in beeld:** drie posters "Elke maand." / "Elk kwartaal." / "Eén keer per jaar." · "Buddy zet ze op de juiste dag."
+- **Primaire tekst:** Maandelijks, per kwartaal of één keer per jaar: elke rekening die je doorstuurt, staat op de juiste dag in je agenda.
+- **Kop:** Elk ritme op de juiste dag.
+- **Landingspagina:** homepage · ook als carrousel van drie (één poster per kaart)
+
+```xml
+<prompt id="PM-180">
+  <role>You are a poster designer creating a series of three matching posters for the Dutch brand BetaalBuddy, shown together.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered.
+    Attached image 1 is the mascot Buddy (lowercase-b body, two tall oval eyes, no mouth, no arms).
+    Attached image 2 is a BetaalBuddy ad: use it for typography style only, ignore its text.
+  </context>
+  <instructions>
+    1. Scene: three tall portrait posters hanging side by side on a smooth light grey wall, evenly spaced,
+       soft gallery light from above, subtle shadows. Camera straight on.
+    2. Poster 1: background #013BFF. White headline "Elke maand." Below it a small glossy 3D calendar page
+       in white with one date circled in #B6C7FF. White Buddy with blue eyes at the bottom.
+    3. Poster 2: background #FAFBFF. Near-black headline "Elk kwartaal." Below it four small glossy 3D calendar
+       pages in #B6C7FF in a row, the first one circled in #013BFF. Buddy in #0046E2 with white eyes at the bottom.
+    4. Poster 3: background #013BFF. White headline "Eén keer per jaar." Below it one large glossy 3D calendar
+       page in white with a single date circled in #B6C7FF. White Buddy with blue eyes at the bottom.
+    5. Under the three posters, on the wall, one line in #013BFF: "Buddy zet ze op de juiste dag."
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, photorealistic gallery mock-up with perfectly sharp poster type.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. No numbers or month names on the calendar pages.
+    No other logos or brand names, no people.
+  </constraints>
+</prompt>
+```
+
+### S20 · Niet meer zoeken
+- **Tekst in beeld:** "Waar was die factuur ook alweer?" · "In je agenda. Op de dag zelf." · kaartje met bedrag en datum
+- **Primaire tekst:** Waar was die factuur ook alweer? Buddy zet bedrag en datum in je agenda, dus je hoeft niet meer te zoeken.
+- **Kop:** Niet meer zoeken in je mail.
+- **Landingspagina:** homepage
+
+```xml
+<prompt id="PM-181">
+  <role>You are a premium 3D art director making a luxurious, minimal Instagram ad for the Dutch brand BetaalBuddy.</role>
+  <context>
+    BetaalBuddy: you forward a bill by e-mail and the due date appears in your own calendar.
+    Brand style, follow strictly: brand blue #013BFF, light #FAFBFF, soft blue #B6C7FF, mascot blue #0046E2.
+    Headlines in Space Grotesk Medium (or a very similar geometric grotesk), tight letter spacing,
+    line height 1.0, centered. UI card: white, large rounded corners, soft shadow, a light grey circle on the
+    left holding a small blue icon, black title, grey subtitle, small grey time on the right.
+    Attached image 1 is the mascot Buddy, here white body with blue eyes on blue.
+    Attached image 2 is a BetaalBuddy ad: use it for typography and card style only, ignore its text.
+  </context>
+  <instructions>
+    1. Background: deep brand blue #013BFF with a soft darker vignette and a gentle spotlight in the center.
+    2. Top: headline, centered, white, two lines: "Waar was die factuur" and "ook alweer?".
+    3. Center: a large, glossy magnifying glass made of polished white ceramic and clear glass, lying at an angle
+       on an invisible floor, with a soft reflection beneath it. Through the lens, slightly magnified, one white
+       UI card: title "Waterschapsbelasting", subtitle "€ 142,80 · betalen voor 31 maart", time "nu".
+    4. White Buddy with #013BFF eyes, matching attached image 1, leans against the handle of the magnifying glass.
+    5. Below the object: one line in #B6C7FF: "In je agenda. Op de dag zelf."
+    6. Bottom center: lowercase wordmark "betaalbuddy" with "betaal" in #B6C7FF and "buddy" in white.
+  </instructions>
+  <output_format>4:5 portrait, 1080×1350, high-end 3D render, soft studio lighting, crisp type and UI.</output_format>
+  <constraints>
+    Render only the quoted text, spelled exactly. No other logos or brand names, no people, no extra cards.
+  </constraints>
+</prompt>
+```
+
 ## 4. Testplan
 
 - **Koud, ronde 1:** S1 (tandarts), S5 (hoe onthoud jij) en S9 (komt altijd later) in plaats van de twee
@@ -462,4 +859,10 @@ Elk concept heeft een `utm_content` (`bb_s1_tandarts` t/m `bb_s10_dierenarts`) e
 2. **S8:** hebben betaalverzoeken van school en sportclub een leesbare vervaldatum? Dit stond al open in de changelog.
 3. **S3:** klopt "Dag 7, je eerste weekoverzicht" voor elk pakket?
 4. **S7:** foto's van mensen in ads wachten nog op Ricks keuze (PM-157). Tot dan S7 overslaan of als laatste testen.
-5. Er kwamen 10 van de 15 voorbeelden binnen; de andere vijf worden S11 t/m S15.
+5. Er kwamen 10 van de 15 voorbeelden binnen. S11 t/m S20 gebruiken dezelfde tien technieken opnieuw.
+6. **Besluiten van 13 december:** S8 richt zich op ouders, die zijn geen doelgroep meer: S8 vervalt.
+   S5 raakt aan "hoofd dat anders werkt": alleen organisch in ik-vorm, niet als advertentie.
+   S1 lijkt op het storyboard "De tandarts in oktober": kies er één.
+7. **S16:** vriendenprogramma alleen voor bestaande klanten. Niet naar /vrienden/ linken zolang die een fout geeft.
+8. **S15:** voorbeeldjaar, maanden verschillen per gemeente en leverancier. Daarom de regel "bij de meeste mensen".
+9. **S19:** Buddy zet elke doorgestuurde rekening op de juiste dag; hij herhaalt niet vanzelf. Kopij zegt daarom "die je doorstuurt".
